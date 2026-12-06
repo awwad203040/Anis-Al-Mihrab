@@ -85,13 +85,13 @@ export default function PrivacyPolicyPage() {
       ],
       childrenTitle: 'Children’s Privacy (COPPA Compliant)',
       childrenText:
-        'Noor Al-Quran is completely safe and suitable for all ages, including children and families. It contains no ads, collects no personal data, and complies fully with children’s online privacy standards.',
+        'Anis Al-Mihrab is completely safe and suitable for all ages, including children and families. It contains no ads, collects no personal data, and complies fully with children’s online privacy standards.',
       securityTitle: 'Third-Party Services & Security',
       securityText:
         'The application relies on trusted, verified Islamic non-profit sources including King Fahd Complex for Printing the Holy Quran, Quran Foundation, and EveryAyah. All network communications are encrypted via secure HTTPS protocols.',
       contactTitle: 'Contact & Inquiries',
       contactText:
-        'If you have any questions or feedback regarding this Privacy Policy or Noor Al-Quran, please contact us via email:',
+        'If you have any questions or feedback regarding this Privacy Policy or Anis Al-Mihrab, please contact us via email:',
       backHome: 'Return to Home Page',
     },
     ur: {
@@ -171,13 +171,13 @@ export default function PrivacyPolicyPage() {
       ],
       childrenTitle: 'Çocukların Gizliliği (COPPA Uyumlu)',
       childrenText:
-        'Noor Al-Quran çocuk dahil tüm aile bireyleri için tamamen güvenli ve uygundur. Hiçbir reklam içermez, veri toplamaz ve çocuk gizliliği standartlarına uygundur.',
+        'Enîsü’l-Mihrâb çocuk dahil tüm aile bireyleri için tamamen güvenli ve uygundur. Hiçbir reklam içermez, veri toplamaz ve çocuk gizliliği standartlarına uygundur.',
       securityTitle: 'Üçüncü Taraf Hizmetleri ve Güvenlik',
       securityText:
         'Uygulama, Kral Fehd Mushaf Basım Kompleksi, Quran Foundation ve EveryAyah gibi doğrulanmış güvenilir kaynakları kullanır. Tüm iletişim yüksek güvenlikli HTTPS ile şifrelenmiştir.',
       contactTitle: 'İletişim ve Sorular',
       contactText:
-        'Gizlilik politikası veya Noor Al-Quran hakkında herhangi bir sorunuz varsa bizimle iletişime geçebilirsiniz:',
+        'Gizlilik politikası veya Enîsü’l-Mihrâb hakkında herhangi bir sorunuz varsa bizimle iletişime geçebilirsiniz:',
       backHome: 'Ana Sayfaya Geri Dön',
     },
     fr: {
