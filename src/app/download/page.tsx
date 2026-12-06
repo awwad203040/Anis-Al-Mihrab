@@ -9,7 +9,7 @@ export default function DownloadPage() {
   const [downloadStarted, setDownloadStarted] = useState(false);
   const [countdown, setCountdown] = useState(2);
 
-  const APK_DOWNLOAD_URL = 'https://github.com/awwad203040/awwad2030/raw/main/public/Anis-AlMihrab.apk';
+  const APK_DOWNLOAD_URL = 'https://github.com/awwad203040/Anis-Al-Mihrab/raw/main/public/Anis-AlMihrab.apk';
 
   useEffect(() => {
     // Automatically trigger APK download after 1.5 seconds
