@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Verse } from '@/types/quran';
 import { triggerHaptic, announceToScreenReader } from '@/lib/accessibility';
+import { getArabicPageFromIDB, saveArabicPageToIDB } from '@/lib/quran-translations';
 
 interface MushafPageData {
   pageNumber: number;
@@ -71,6 +72,20 @@ export function useMushafPage(initialPage: number) {
     setData((prev) => ({ ...prev, isLoading: true, error: null }));
 
     try {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        const offlineVerses = await getArabicPageFromIDB(page);
+        if (offlineVerses) {
+          pageCache.set(page, offlineVerses);
+          setData({
+            pageNumber: page,
+            verses: offlineVerses,
+            isLoading: false,
+            error: null,
+          });
+          return;
+        }
+      }
+
       // 3.5s timeout prevents fetch from hanging indefinitely on offline/spotty mobile networks
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 3500);
@@ -85,8 +100,9 @@ export function useMushafPage(initialPage: number) {
       const rawVerses = json.verses || [];
       const verses = rawVerses.map(normalizeVerse);
       
-      // Cache the result
+      // Cache in memory + IndexedDB for offline reading
       pageCache.set(page, verses);
+      saveArabicPageToIDB(page, verses).catch(() => {});
       
       setData({
         pageNumber: page,
@@ -95,6 +111,18 @@ export function useMushafPage(initialPage: number) {
         error: null,
       });
     } catch (err) {
+      const offlineVerses = await getArabicPageFromIDB(page);
+      if (offlineVerses) {
+        pageCache.set(page, offlineVerses);
+        setData({
+          pageNumber: page,
+          verses: offlineVerses,
+          isLoading: false,
+          error: null,
+        });
+        return;
+      }
+
       const message = err instanceof Error ? err.message : 'Unknown error';
       setData((prev) => ({
         ...prev,
@@ -107,12 +135,14 @@ export function useMushafPage(initialPage: number) {
   // Prefetch next page
   const prefetchPage = useCallback(async (page: number) => {
     if (page >= 1 && page <= 604 && !pageCache.has(page)) {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
       try {
         const res = await fetch(`/api/quran/pages/${page}`);
         if (res.ok) {
           const json = await res.json() as { verses?: Record<string, unknown>[] };
           const verses = (json.verses || []).map(normalizeVerse);
           pageCache.set(page, verses);
+          saveArabicPageToIDB(page, verses).catch(() => {});
         }
       } catch {
         // Silent prefetch failure is ok

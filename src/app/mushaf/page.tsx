@@ -55,6 +55,13 @@ import { getPageFromIDB } from '@/lib/offline-manager';
 import { stopAccessibilitySpeech } from '@/lib/accessibility';
 import { useTranslation } from '@/lib/i18n';
 import { getLocalizedSurahName, formatSurahLabel, getLocalizedReciterName } from '@/lib/localized-data';
+import {
+  type TranslationDisplayMode,
+  getSavedTranslationDisplayMode,
+  saveTranslationDisplayMode,
+  isTranslationLanguage,
+} from '@/lib/quran-translations';
+import { usePageTranslation } from '@/hooks/usePageTranslation';
 
 // Helper to get the chapter number from a verse
 function getChapterNumber(verse: Verse): number {
@@ -197,6 +204,20 @@ function MushafReaderInner() {
   const [showCopyModal, setShowCopyModal] = useState(false);
   const [offlineBlobUrl, setOfflineBlobUrl] = useState<string | null>(null);
   const [stopMarkToast, setStopMarkToast] = useState<string | null>(null);
+  const [translationDisplayMode, setTranslationDisplayMode] = useState<TranslationDisplayMode>('both');
+
+  const handleChangeTranslationDisplayMode = useCallback((mode: TranslationDisplayMode) => {
+    setTranslationDisplayMode(mode);
+    saveTranslationDisplayMode(mode);
+  }, []);
+
+  const hasTranslationLang = isTranslationLanguage(lang);
+  const shouldShowVerseTranslationView = hasTranslationLang && translationDisplayMode !== 'arabic';
+  const showArabicVerse = !hasTranslationLang || translationDisplayMode !== 'translation';
+  const showTranslationText = hasTranslationLang && translationDisplayMode !== 'arabic';
+  const isShowingVerseList = settings.readingMode === 'verse' || shouldShowVerseTranslationView;
+
+  const pageTranslation = usePageTranslation(currentPage, lang, showTranslationText);
 
   const handleSetStopMark = useCallback(() => {
     setRealReadingPosition(currentPage, false);
@@ -419,6 +440,7 @@ function MushafReaderInner() {
     stopAccessibilitySpeech();
     setSettings(getSettings());
     setBookmarks(getBookmarks());
+    setTranslationDisplayMode(getSavedTranslationDisplayMode());
   }, []);
 
   // Save reading progress immediately whenever currentPage changes
@@ -998,7 +1020,7 @@ function MushafReaderInner() {
   const verseNumberBg = settings.nightMode ? '#C8A85B' : '#C8A85B';
 
   // Only show full skeleton in verse-by-verse mode; in mushaf page mode the authentic page image renders immediately
-  if (isLoading && verses.length === 0 && settings.readingMode === 'verse') {
+  if (isLoading && verses.length === 0 && isShowingVerseList) {
     return <MushafSkeleton />;
   }
 
@@ -1022,6 +1044,9 @@ function MushafReaderInner() {
               handleOpenCorrection(verses[0]);
             }
           }}
+          translationDisplayMode={translationDisplayMode}
+          onChangeTranslationDisplayMode={handleChangeTranslationDisplayMode}
+          translatorName={pageTranslation.translatorName}
         />
       )}
 
@@ -1044,7 +1069,7 @@ function MushafReaderInner() {
         role="main"
         aria-label={`صفحة ${currentPage} من المصحف`}
       >
-        {error && (settings.readingMode === 'verse' || pageImageError) ? (
+        {error && (isShowingVerseList || pageImageError) ? (
           /* Error State */
           <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
             <div
@@ -1086,14 +1111,60 @@ function MushafReaderInner() {
               </button>
             </div>
           </div>
-        ) : settings.readingMode === 'verse' ? (
-          /* Verse-by-Verse Mode */
-          <div className="space-y-1" dir="rtl">
+        ) : isShowingVerseList ? (
+          /* Verse-by-Verse Mode (Arabic only, Arabic + Translation, or Translation only) */
+          <div className="space-y-1" dir={isRtl ? 'rtl' : 'ltr'}>
+            {/* Translation attribution / offline unavailable banner when displaying translations */}
+            {showTranslationText && pageTranslation.isUnavailable && (
+              <div
+                data-testid="translation-unavailable-banner"
+                className="mb-4 p-4 rounded-2xl border border-[#C8A85B]/60 bg-[#C8A85B]/15 text-sm shadow-xs"
+                style={{ color: textColor, fontFamily: "'Tajawal', sans-serif" }}
+                dir={isRtl ? 'rtl' : 'ltr'}
+              >
+                <div className="flex items-start gap-2.5 mb-3">
+                  <span className="text-lg shrink-0">🌐</span>
+                  <p className="font-semibold leading-relaxed">{t('translation_unavailable_offline')}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={pageTranslation.refetchTranslation}
+                    className="px-3.5 py-1.5 rounded-xl bg-[#123B2A] text-white text-xs font-bold hover:bg-[#0B5B43] cursor-pointer"
+                  >
+                    {t('retry')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleChangeTranslationDisplayMode('arabic')}
+                    className="px-3.5 py-1.5 rounded-xl bg-white/80 text-[#123B2A] border border-[#C8A85B]/50 text-xs font-bold hover:bg-white cursor-pointer"
+                  >
+                    {t('switch_to_arabic')}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {showTranslationText && !pageTranslation.isUnavailable && pageTranslation.translatorName && (
+              <div
+                className="mb-2 px-3 py-1.5 rounded-xl bg-[#123B2A]/8 border border-[#C8A85B]/30 flex items-center justify-between text-xs"
+                style={{ color: settings.nightMode ? '#C8A85B' : '#123B2A', fontFamily: "'Tajawal', sans-serif" }}
+                dir={isRtl ? 'rtl' : 'ltr'}
+              >
+                <span className="font-bold">
+                  {t('translation_source_label')} {pageTranslation.translatorName}
+                </span>
+                {pageTranslation.isLoading && (
+                  <span className="opacity-75 text-[11px]">{t('translation_loading')}</span>
+                )}
+              </div>
+            )}
+
             {groupedVerses.map((group) => (
               <div key={group.chapterNumber}>
                 {/* Surah Header - show if verse 1 is on this page */}
                 {group.verses.some((v) => v.verseNumber === 1) && (
-                  <div className="surah-header my-6 p-4 rounded-2xl text-center shadow-sm border-2 border-[#C8A85B]/60">
+                  <div className="surah-header my-6 p-4 rounded-2xl text-center shadow-sm border-2 border-[#C8A85B]/60" dir={isRtl ? 'rtl' : 'ltr'}>
                     {/* Badges bar */}
                     {(() => {
                       const meta = getSurahMeta(group.chapterNumber);
@@ -1126,7 +1197,7 @@ function MushafReaderInner() {
 
                           {/* Bismillah - not shown for Surah 9 (At-Tawbah) or Surah 1 */}
                           {group.chapterNumber !== 9 && group.chapterNumber !== 1 && (
-                            <div className="bismillah mt-3 text-lg md:text-xl font-bold" style={{ fontFamily: "'Amiri', serif" }}>
+                            <div className="bismillah mt-3 text-lg md:text-xl font-bold" dir="rtl" style={{ fontFamily: "'Amiri', serif" }}>
                               بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
                             </div>
                           )}
@@ -1136,44 +1207,89 @@ function MushafReaderInner() {
                   </div>
                 )}
 
-                {group.verses.map((verse) => (
-                  <div
-                    key={verse.id || verse.verseKey}
-                    className="py-4 px-3 rounded-xl mb-2 cursor-pointer transition-colors hover:bg-[#123B2A]/5 select-text"
-                    style={{
-                      borderBottom: `1px solid ${settings.nightMode ? 'rgba(200,168,91,0.1)' : 'rgba(18,59,42,0.08)'}`,
-                    }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      const sel = typeof window !== 'undefined' ? window.getSelection()?.toString().trim() : '';
-                      if (!sel) {
-                        setSelectedVerse(verse);
-                      }
-                    }}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`الآية ${verse.verseKey}`}
-                  >
-                    <p
-                      className="quran-text select-text cursor-text"
+                {group.verses.map((verse) => {
+                  const translatedText = showTranslationText
+                    ? pageTranslation.translations[verse.verseKey]
+                    : undefined;
+                  return (
+                    <div
+                      key={verse.id || verse.verseKey}
+                      data-verse-card={verse.verseKey}
+                      className="py-4 px-3 rounded-xl mb-2 cursor-pointer transition-colors hover:bg-[#123B2A]/5 select-text"
                       style={{
-                        fontSize: `${Math.round((settings.fontSize * pageZoom) / 100)}px`,
-                        color: textColor,
-                        userSelect: 'text',
-                        WebkitUserSelect: 'text',
+                        borderBottom: `1px solid ${settings.nightMode ? 'rgba(200,168,91,0.1)' : 'rgba(18,59,42,0.08)'}`,
                       }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const sel = typeof window !== 'undefined' ? window.getSelection()?.toString().trim() : '';
+                        if (!sel) {
+                          setSelectedVerse(verse);
+                        }
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`${t('ayah')} ${verse.verseKey}`}
                     >
-                      {verse.textUthmani}
-                      <span className="verse-number select-none" style={{ backgroundColor: verseNumberBg }}>
-                        {verse.verseNumber}
-                      </span>
-                    </p>
-                  </div>
-                ))}
+                      {showArabicVerse && (
+                        <p
+                          dir="rtl"
+                          data-verse-arabic={verse.verseKey}
+                          className="quran-text select-text cursor-text text-right"
+                          style={{
+                            fontSize: `${Math.round((settings.fontSize * pageZoom) / 100)}px`,
+                            color: textColor,
+                            userSelect: 'text',
+                            WebkitUserSelect: 'text',
+                          }}
+                        >
+                          {verse.textUthmani}
+                          <span className="verse-number select-none" style={{ backgroundColor: verseNumberBg }}>
+                            {verse.verseNumber}
+                          </span>
+                        </p>
+                      )}
+
+                      {showTranslationText && (
+                        <div
+                          dir={pageTranslation.dir}
+                          data-verse-translation={verse.verseKey}
+                          className={`${showArabicVerse ? 'mt-2.5 pt-2.5 border-t border-[#C8A85B]/20' : ''} ${
+                            pageTranslation.dir === 'rtl' ? 'text-right leading-loose' : 'text-left leading-relaxed'
+                          } select-text cursor-text`}
+                          style={{
+                            fontSize: `${Math.max(15, Math.round((settings.fontSize * 0.58 * pageZoom) / 100))}px`,
+                            color: settings.nightMode ? '#D8D3C2' : '#2C3E35',
+                            fontFamily: "'Tajawal', sans-serif",
+                            userSelect: 'text',
+                            WebkitUserSelect: 'text',
+                          }}
+                        >
+                          {!showArabicVerse && (
+                            <span
+                              className="inline-flex items-center justify-center min-w-[1.6rem] h-[1.6rem] px-1.5 rounded-full text-xs font-bold select-none align-middle"
+                              style={{
+                                backgroundColor: verseNumberBg,
+                                color: '#123B2A',
+                                marginInlineEnd: '0.5rem',
+                              }}
+                            >
+                              {verse.verseNumber}
+                            </span>
+                          )}
+                          {pageTranslation.isLoading && !translatedText ? (
+                            <span className="text-xs opacity-60 italic">{t('translation_loading')}</span>
+                          ) : translatedText ? (
+                            <span>{translatedText}</span>
+                          ) : null}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             ))}
             {/* Quick Page Navigation for Verse Mode */}
-            <div className="w-full mt-6 flex items-center justify-between gap-3 text-xs font-bold pt-4 border-t border-[#C8A85B]/30">
+            <div className="w-full mt-6 flex items-center justify-between gap-3 text-xs font-bold pt-4 border-t border-[#C8A85B]/30" dir="rtl">
               <button
                 type="button"
                 onClick={nextPage}
@@ -1181,7 +1297,7 @@ function MushafReaderInner() {
                 className="flex-1 py-3 px-3 rounded-xl border border-[#C8A85B]/60 bg-[#123B2A] text-white hover:bg-[#0B5B43] active:scale-95 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed"
                 style={{ fontFamily: "'Tajawal', sans-serif", touchAction: 'manipulation' }}
               >
-                <span>◀ الصفحة التالية ({currentPage < 604 ? currentPage + 1 : 604})</span>
+                <span>◀ {t('next_page_label')} ({currentPage < 604 ? currentPage + 1 : 604})</span>
               </button>
               <button
                 type="button"
@@ -1190,7 +1306,7 @@ function MushafReaderInner() {
                 className="flex-1 py-3 px-3 rounded-xl border border-[#C8A85B]/60 bg-[#123B2A] text-white hover:bg-[#0B5B43] active:scale-95 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed"
                 style={{ fontFamily: "'Tajawal', sans-serif", touchAction: 'manipulation' }}
               >
-                <span>({currentPage > 1 ? currentPage - 1 : 1}) الصفحة السابقة ▶</span>
+                <span>({currentPage > 1 ? currentPage - 1 : 1}) {t('prev_page_label')} ▶</span>
               </button>
             </div>
           </div>

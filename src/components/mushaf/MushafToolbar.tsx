@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslation } from '@/lib/i18n';
+import type { TranslationDisplayMode } from '@/lib/quran-translations';
 import AnimatedLogo from '@/components/common/AnimatedLogo';
 
 interface MushafToolbarProps {
@@ -15,6 +16,9 @@ interface MushafToolbarProps {
   onOpenPageJump?: () => void;
   onOpenOfflineModal?: () => void;
   onOpenCopyModal?: () => void;
+  translationDisplayMode?: TranslationDisplayMode;
+  onChangeTranslationDisplayMode?: (mode: TranslationDisplayMode) => void;
+  translatorName?: string;
 }
 
 export default function MushafToolbar({
@@ -29,15 +33,25 @@ export default function MushafToolbar({
   onOpenPageJump,
   onOpenOfflineModal,
   onOpenCopyModal,
+  translationDisplayMode = 'both',
+  onChangeTranslationDisplayMode,
+  translatorName,
 }: MushafToolbarProps) {
-  const { t, isRtl } = useTranslation();
+  const { t, isRtl, lang } = useTranslation();
+
+  const translationModes: { mode: TranslationDisplayMode; label: string }[] = [
+    { mode: 'arabic', label: t('mushaf_mode_arabic_only') },
+    { mode: 'both', label: t('mushaf_mode_arabic_and_trans') },
+    { mode: 'translation', label: t('mushaf_mode_trans_only') },
+  ];
 
   return (
-    <header
-      className="sticky top-0 z-20 flex items-center justify-between px-3 sm:px-4 py-2.5 shadow-sm"
+    <div
+      className="sticky top-0 z-20 shadow-sm"
       style={{ backgroundColor: '#123B2A', color: 'white' }}
       dir={isRtl ? 'rtl' : 'ltr'}
     >
+      <header className="flex items-center justify-between px-3 sm:px-4 py-2.5">
       {/* Back button + Title + Horizontal Details */}
       <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
         <button
@@ -141,5 +155,47 @@ export default function MushafToolbar({
         </button>
       </div>
     </header>
+      {lang !== 'ar' && onChangeTranslationDisplayMode && (
+        <div
+          data-testid="translation-mode-bar"
+          className="flex items-center justify-between gap-2 px-3 sm:px-4 py-1.5 border-t border-white/10 bg-[#0D2D20]"
+        >
+          <div
+            className="inline-flex items-center gap-1 p-0.5 rounded-full bg-black/25 border border-[#C8A85B]/35 mx-auto sm:mx-0"
+            role="group"
+            aria-label={t('translation_source_label')}
+          >
+            {translationModes.map(({ mode, label }) => {
+              const active = translationDisplayMode === mode;
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  data-translation-mode={mode}
+                  aria-pressed={active}
+                  onClick={() => onChangeTranslationDisplayMode(mode)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-[#C8A85B] text-[#123B2A] shadow-xs'
+                      : 'text-white/85 hover:text-white hover:bg-white/10'
+                  }`}
+                  style={{ fontFamily: "'Tajawal', sans-serif" }}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+          {translatorName && translationDisplayMode !== 'arabic' && (
+            <span
+              className="hidden sm:inline-block text-[11px] text-[#C8A85B]/90 truncate max-w-[220px]"
+              style={{ fontFamily: "'Tajawal', sans-serif" }}
+            >
+              {t('translation_source_label')} {translatorName}
+            </span>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
