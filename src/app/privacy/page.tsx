@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
     ar: {
       title: 'سياسة الخصوصية — تطبيق أنيس المحراب - نور وهدى',
       subtitle: 'Privacy Policy — Anis Al-Mihrab Application',
-      lastUpdated: 'آخر تحديث: نوفمبر 2026',
+      lastUpdated: 'آخر تحديث: ديسمبر 2026',
       introTitle: 'مقدمة والتزامنا بالخصوصية',
       introText:
         'تطبيق «أنيس المحراب - نور وهدى» (Anis Al-Mihrab) هو تطبيق إسلامي مجاني بالكامل خالي من الإعلانات، تم تطويره كـ صدقة جارية لخدمة كتاب الله عز وجل والمسلمين حول العالم. نؤكد التزامنا التام بحماية خصوصية وأمان مستخدمينا، وتوضيح كيفية التعامل مع أي بيانات.',
@@ -39,6 +39,10 @@ export default function PrivacyPolicyPage() {
           name: '4. الميكروفون (RECORD_AUDIO - اختياري):',
           desc: 'يُستخدم فقط عند تفعيل المساعد الصوتي للمكفوفين لنطق اسم السورة لتشغيلها بصوتك، أو في ميزة تصحيح التلاوة. لا يتم حفظ أو تسجيل أي صوت، وتتم المعالجة فورياً ولا تُخزن المقاطع الصوتية على أي خادم.',
         },
+        {
+          name: '5. الموقع الجغرافي (ACCESS_FINE_LOCATION & ACCESS_COARSE_LOCATION - اختياري):',
+          desc: 'يُستخدم فقط عند طلبك لحساب مواقيت الصلاة بدقة حسب مدينتك وتحديد اتجاه القبلة. تتم المعالجة على جهازك، ولا يتم جمع موقعك أو تخزينه أو مشاركته مع أي جهة.',
+        },
       ],
       childrenTitle: 'خصوصية الأطفال (Children’s Privacy)',
       childrenText:
@@ -54,7 +58,7 @@ export default function PrivacyPolicyPage() {
     en: {
       title: 'Privacy Policy — Anis Al-Mihrab App',
       subtitle: 'Privacy Policy & User Data Protection',
-      lastUpdated: 'Last Updated: November 2026',
+      lastUpdated: 'Last Updated: December 2026',
       introTitle: 'Introduction & Our Privacy Commitment',
       introText:
         'Anis Al-Mihrab is a 100% free Islamic app with absolutely no advertisements, developed as an ongoing charity (Sadaqah Jariyah) to serve the Holy Quran and Muslims worldwide. We are completely committed to protecting the privacy and security of our users and being fully transparent about data handling.',
@@ -81,6 +85,10 @@ export default function PrivacyPolicyPage() {
         {
           name: '4. Microphone (RECORD_AUDIO - Optional):',
           desc: 'Used only when enabling the Blind Voice Assistant to search for Surahs with your voice or for recitation practice. Audio is processed on-device in real time; no recordings are stored or sent to remote servers.',
+        },
+        {
+          name: '5. Location (ACCESS_FINE_LOCATION & ACCESS_COARSE_LOCATION - Optional):',
+          desc: 'Used only at your request to calculate accurate prayer times for your city and determine the Qibla direction. Processing happens on your device; your location is never collected, stored, or shared with anyone.',
         },
       ],
       childrenTitle: 'Children’s Privacy (COPPA Compliant)',
@@ -125,6 +133,10 @@ export default function PrivacyPolicyPage() {
           name: '4. مائیکروفون (RECORD_AUDIO - اختیاری):',
           desc: 'صرف نابینا افراد کے وائس اسسٹنٹ اور تلاوت کی مشق میں آواز پہچاننے کے لیے۔ کوئی بھی آڈیو ریکارڈ نہیں کی جاتی اور نہ ہی کسی سرور پر محفوظ ہوتی ہے۔',
         },
+        {
+          name: '5. مقام (ACCESS_FINE_LOCATION & ACCESS_COARSE_LOCATION - اختیاری):',
+          desc: 'صرف آپ کی درخواست پر نماز کے اوقات اور قبلہ کی سمت معلوم کرنے کے لیے۔ مقام نہ جمع کیا جاتا ہے، نہ محفوظ اور نہ شیئر کیا جاتا ہے۔',
+        },
       ],
       childrenTitle: 'بچوں کی رازداری (Children’s Privacy)',
       childrenText:
@@ -168,6 +180,10 @@ export default function PrivacyPolicyPage() {
           name: '4. Mikrofon (RECORD_AUDIO - İsteğe Bağlı):',
           desc: 'Yalnızca Görme Engelli Sesli Asistan ve tilavet pratiği sırasında sesli komut algılama için kullanılır. Hiçbir ses kaydedilmez ve sunucularda saklanmaz.',
         },
+        {
+          name: '5. Konum (ACCESS_FINE_LOCATION & ACCESS_COARSE_LOCATION - İsteğe Bağlı):',
+          desc: 'Yalnızca isteğiniz üzerine namaz vakitlerini hesaplamak ve kıble yönünü belirlemek için kullanılır. Konumunuz toplanmaz, saklanmaz ve paylaşılmaz.',
+        },
       ],
       childrenTitle: 'Çocukların Gizliliği (COPPA Uyumlu)',
       childrenText:
@@ -210,6 +226,10 @@ export default function PrivacyPolicyPage() {
         {
           name: '4. Microphone (RECORD_AUDIO - Optionnel) :',
           desc: 'Utilisé uniquement lors de l’activation de l’assistant vocal pour non-voyants ou de la correction de récitation. Aucun enregistrement audio n’est stocké ni envoyé à des serveurs distants.',
+        },
+        {
+          name: '5. Localisation (ACCESS_FINE_LOCATION & ACCESS_COARSE_LOCATION - Optionnel) :',
+          desc: 'Utilisée uniquement à votre demande pour calculer les horaires de prière et la direction de la Qibla. Votre position n’est ni collectée, ni stockée, ni partagée.',
         },
       ],
       childrenTitle: 'Confidentialité des enfants (Conforme COPPA)',
