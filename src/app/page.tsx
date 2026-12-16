@@ -631,7 +631,10 @@ export default function HomePage() {
     } else {
       if (modalHistoryPushedRef.current) {
         modalHistoryPushedRef.current = false;
-        if (window.history.state && window.history.state.noorModalOpen) {
+        // Only pop the modal history entry while still on home; if the modal
+        // closed because we navigated away (e.g. opening a surah in the
+        // mushaf), history.back() would undo that navigation.
+        if (window.location.pathname === '/' && window.history.state && window.history.state.noorModalOpen) {
           window.history.back();
         }
       }
