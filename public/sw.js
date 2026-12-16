@@ -1,5 +1,5 @@
-// Anis Al-Mihrab - Noor & Huda Service Worker (PWA Offline Support & Instant Updates v45)
-const CACHE_NAME = 'anis-almihrab-v45';
+// Anis Al-Mihrab - Noor & Huda Service Worker (PWA Offline Support & Instant Updates v46)
+const CACHE_NAME = 'anis-almihrab-v46';
 const PAGES_CACHE_NAME = 'noor-mushaf-pages-v1';
 
 const CORE_ASSETS = [
