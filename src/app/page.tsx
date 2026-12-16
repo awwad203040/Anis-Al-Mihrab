@@ -41,6 +41,7 @@ import { forcePwaUpdate } from '@/components/PwaRegister';
 import { downloadAndInstallNativeUpdate } from '@/lib/adhan-native-bridge';
 import { requestNativePermissions } from '@/lib/athkar-native-bridge';
 import { requestNotificationPermission } from '@/lib/athkar-notifications';
+import DailyRemindersCard from '@/components/home/DailyRemindersCard';
 import { Capacitor } from '@capacitor/core';
 import { useTranslation } from '@/lib/i18n';
 import LanguageModal from '@/components/common/LanguageModal';
@@ -1284,6 +1285,7 @@ export default function HomePage() {
           </div>
         </div>
       </header>
+      <DailyRemindersCard />
 
       {/* Audio Control & Repetition Modal */}
       <AudioControlModal

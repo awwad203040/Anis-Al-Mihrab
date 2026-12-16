@@ -107,7 +107,7 @@ export async function syncBackgroundAthkarNotifications(
       const pending = await LocalNotifications.getPending();
       if (pending && pending.notifications && pending.notifications.length > 0) {
         await LocalNotifications.cancel({
-          notifications: pending.notifications.map((n) => ({ id: n.id })),
+          notifications: pending.notifications.filter((n) => n.id < 9100 || n.id > 9199).map((n) => ({ id: n.id })),
         });
       }
       return;
