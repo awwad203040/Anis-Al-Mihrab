@@ -1410,7 +1410,7 @@ function MushafReaderInner() {
                       setPageImageError(true);
                     }
                   }}
-                  className={`w-full h-auto scale-[1.18] ${
+                  className={`w-full h-auto contrast-[1.35] brightness-[0.97] ${
                     'max-h-none'
                   } object-contain transition-all duration-200 pointer-events-none landscape:max-h-none ${
                     settings.nightMode ? 'invert-[0.92] hue-rotate-180 brightness-95 contrast-125' : ''
