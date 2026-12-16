@@ -320,6 +320,7 @@ function MushafReaderInner() {
   }, []);
 
   const mushafHistoryPushedRef = useRef(false);
+  const suppressPopStateRef = useRef(false);
 
   // Push state to browser history whenever any sub-modal opens so phone back button pops it cleanly
   useEffect(() => {
@@ -334,6 +335,7 @@ function MushafReaderInner() {
       if (mushafHistoryPushedRef.current) {
         mushafHistoryPushedRef.current = false;
         if (window.history.state && window.history.state.noorMushafModal) {
+          suppressPopStateRef.current = true;
           window.history.back();
         }
       }
@@ -345,6 +347,10 @@ function MushafReaderInner() {
     if (typeof window === 'undefined') return;
 
     const handlePopState = () => {
+      if (suppressPopStateRef.current) {
+        suppressPopStateRef.current = false;
+        return;
+      }
       const s = mushafModalsRef.current;
       const anyOpen = Boolean(
         s.showTafsir ||
@@ -400,6 +406,7 @@ function MushafReaderInner() {
         if (mushafHistoryPushedRef.current) {
           mushafHistoryPushedRef.current = false;
           if (typeof window !== 'undefined' && window.history.state?.noorMushafModal) {
+            suppressPopStateRef.current = true;
             window.history.back();
           }
         }
