@@ -1071,7 +1071,7 @@ function MushafReaderInner() {
         className={`flex-1 ${
           isLandscape
             ? 'px-0 sm:px-1 py-1 max-w-none w-full'
-            : 'px-2 sm:px-4 py-2 sm:py-6 md:px-8 lg:px-16 max-w-4xl'
+            : 'px-1 sm:px-2 py-1 sm:py-3 max-w-none'
         } mx-auto w-full page-transition landscape:px-0 landscape:py-1 landscape:max-w-none`}
         role="main"
         aria-label={`صفحة ${currentPage} من المصحف`}
@@ -1372,7 +1372,7 @@ function MushafReaderInner() {
               onMouseUp={handleMouseUp}
               onClick={handlePageTap}
               className={`relative w-full ${
-                isLandscape ? 'max-w-none w-full rounded-none sm:rounded-2xl' : 'max-w-2xl rounded-2xl'
+                isLandscape ? 'max-w-none w-full rounded-none sm:rounded-2xl' : 'max-w-none w-full rounded-xl'
               } mx-auto flex items-center justify-center overflow-hidden shadow-2xl border-2 border-[#C8A85B]/50 bg-[#FBF8EF] landscape:max-w-none select-none ${
                 pageZoom > 100 ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''
               }`}
@@ -1411,7 +1411,7 @@ function MushafReaderInner() {
                     }
                   }}
                   className={`w-full h-auto ${
-                    isLandscape ? 'max-h-none' : 'max-h-[85vh]'
+                    'max-h-none'
                   } object-contain transition-all duration-200 pointer-events-none landscape:max-h-none ${
                     settings.nightMode ? 'invert-[0.92] hue-rotate-180 brightness-95 contrast-125' : ''
                   }`}
@@ -1421,7 +1421,7 @@ function MushafReaderInner() {
             </div>
 
             {/* Bottom Page Navigation Controls */}
-            <div className={`w-full ${isLandscape ? 'max-w-none' : 'max-w-2xl'} mt-3 flex items-center justify-between px-1 gap-2 text-xs font-bold landscape:max-w-none`}>
+            <div className={`w-full ${'max-w-none'} mt-3 flex items-center justify-between px-1 gap-2 text-xs font-bold landscape:max-w-none`}>
               {/* Next Page Button */}
               <button
                 type="button"
