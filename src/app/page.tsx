@@ -631,12 +631,10 @@ export default function HomePage() {
     } else {
       if (modalHistoryPushedRef.current) {
         modalHistoryPushedRef.current = false;
-        // Only pop the modal history entry while still on home; if the modal
-        // closed because we navigated away (e.g. opening a surah in the
-        // mushaf), history.back() would undo that navigation.
-        if (window.location.pathname === '/' && window.history.state && window.history.state.noorModalOpen) {
-          window.history.back();
-        }
+        // Do not history.back() here: when the modal closes because the user
+        // chose a surah/page, that back() races the navigation to /mushaf
+        // and cancels it, returning to home. Leaving the entry is harmless:
+        // the popstate handler below only closes modals.
       }
     }
   }, [isAnyHomeModalOpen]);
