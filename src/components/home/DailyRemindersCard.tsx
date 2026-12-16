@@ -6,7 +6,7 @@ export default function DailyRemindersCard() {
   const [on, setOn] = useState(true);
   useEffect(() => {
     setOn(dailyRemindersEnabled());
-    scheduleDailyReminders().catch(() => {});
+    scheduleDailyReminders(true).catch(() => {});
   }, []);
   return (
     <div className="max-w-xl mx-auto px-4 mt-3">

@@ -62,11 +62,15 @@ export async function scheduleDailyReminders(force = false): Promise<void> {
       if (req.display !== 'granted') return;
     }
     await LocalNotifications.createChannel({
-      id: 'anis_daily_reminders',
+      id: 'anis_daily_reminders_v2',
       name: 'تذكيرات أنيس المحراب اليومية',
       description: 'تذكير يومي مؤقت بمميزات التطبيق',
-      importance: 4,
+      importance: 5,
       visibility: 1,
+      sound: 'tasbeeh_azeem',
+      vibration: true,
+      lights: true,
+      lightColor: '#C8A85B',
     });
     if (!force) {
       const pending = await LocalNotifications.getPending();
@@ -84,7 +88,7 @@ export async function scheduleDailyReminders(force = false): Promise<void> {
           id: DAILY_ID_START + d * 2 + slot,
           title: 'أنيس المحراب 🌿',
           body: `${FEATURES[d]} تفاعلك مع معظم أيقونات التطبيق لمدة 14 يومًا يساعد على قبول التطبيق في Google Play وانتشاره، جزاك الله خيرًا. هذه الإشعارات مؤقتة حتى ينتشر التطبيق، ويمكنك إيقافها من بطاقة «الإشعارات اليومية» في الصفحة الرئيسية.`,
-          channelId: 'anis_daily_reminders',
+          channelId: 'anis_daily_reminders_v2',
           smallIcon: 'ic_launcher',
           iconColor: '#C8A85B',
           autoCancel: true,
