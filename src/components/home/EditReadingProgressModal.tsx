@@ -59,6 +59,10 @@ export default function EditReadingProgressModal({
       ? 'کیا آپ واقعی صفحہ 1 سے نیا ختمِ قرآن شروع کرنا چاہتے ہیں؟'
       : lang === 'fr'
       ? 'Êtes-vous sûr de vouloir commencer une nouvelle Khatmah à partir de la page 1 ?'
+      : lang === 'it'
+      ? 'Sei sicuro di voler iniziare una nuova Khatmah da pagina 1?'
+      : lang === 'de'
+      ? 'Möchten Sie wirklich eine neue Khatmah ab Seite 1 beginnen?'
       : 'هل أنت متأكد من بدء ختمة جديدة من الصفحة الأولى؟';
     if (confirm(confirmMsg)) {
       setRealReadingPosition(1, true);

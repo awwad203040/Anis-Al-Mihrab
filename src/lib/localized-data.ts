@@ -9,6 +9,8 @@ type LocalizedTuple = {
   ur: string;
   tr: string;
   fr: string;
+  it: string;
+  de: string;
 };
 
 function pickLang(entry: LocalizedTuple, lang: SupportedLanguage): string {
@@ -20,34 +22,34 @@ function pickLang(entry: LocalizedTuple, lang: SupportedLanguage): string {
 // ============================================================================
 
 export const LOCALIZED_CITIES: Record<string, LocalizedTuple> = {
-  makkah: { ar: 'مكة المكرمة', en: 'Makkah', ur: 'مکہ مکرمہ', tr: 'Mekke', fr: 'La Mecque' },
-  madinah: { ar: 'المدينة المنورة', en: 'Madinah', ur: 'مدینہ منورہ', tr: 'Medine', fr: 'Médine' },
-  riyadh: { ar: 'الرياض', en: 'Riyadh', ur: 'ریاض', tr: 'Riyad', fr: 'Riyad' },
-  jeddah: { ar: 'جدة', en: 'Jeddah', ur: 'جدہ', tr: 'Cidde', fr: 'Djeddah' },
-  dammam: { ar: 'الدمام والخبر', en: 'Dammam & Khobar', ur: 'دمام و خبر', tr: 'Dammam ve Huber', fr: 'Dammam et Khobar' },
-  cairo: { ar: 'القاهرة', en: 'Cairo', ur: 'قاہرہ', tr: 'Kahire', fr: 'Le Caire' },
-  alex: { ar: 'الإسكندرية', en: 'Alexandria', ur: 'اسکندریہ', tr: 'İskenderiye', fr: 'Alexandrie' },
-  jerusalem: { ar: 'القدس الشريف', en: 'Jerusalem (Al-Quds)', ur: 'القدس (بیت المقدس)', tr: 'Kudüs-i Şerif', fr: 'Jérusalem (Al-Quds)' },
-  dubai: { ar: 'دبي', en: 'Dubai', ur: 'دبئی', tr: 'Dubai', fr: 'Dubaï' },
-  abudhabi: { ar: 'أبوظبي', en: 'Abu Dhabi', ur: 'ابوظہبی', tr: 'Abu Dabi', fr: 'Abou Dabi' },
-  kuwait: { ar: 'الكويت', en: 'Kuwait City', ur: 'کویت سٹی', tr: 'Kuveyt', fr: 'Koweït' },
-  doha: { ar: 'الدوحة', en: 'Doha', ur: 'دوحہ', tr: 'Doha', fr: 'Doha' },
-  manama: { ar: 'المنامة', en: 'Manama', ur: 'منامہ', tr: 'Manama', fr: 'Manama' },
-  muscat: { ar: 'مسقط', en: 'Muscat', ur: 'مسقط', tr: 'Maskat', fr: 'Mascate' },
-  amman: { ar: 'عمّان', en: 'Amman', ur: 'عمّان', tr: 'Amman', fr: 'Amman' },
-  beirut: { ar: 'بيروت', en: 'Beirut', ur: 'بیروت', tr: 'Beyrut', fr: 'Beyrouth' },
-  damascus: { ar: 'دمشق', en: 'Damascus', ur: 'دمشق', tr: 'Şam', fr: 'Damas' },
-  baghdad: { ar: 'بغداد', en: 'Baghdad', ur: 'بغداد', tr: 'Bağdat', fr: 'Bagdad' },
-  sanaa: { ar: 'صنعاء', en: "Sana'a", ur: 'صنعاء', tr: "San'a", fr: 'Sanaa' },
-  tripoli: { ar: 'طرابلس', en: 'Tripoli', ur: 'طرابلس', tr: 'Trablus', fr: 'Tripoli' },
-  tunis: { ar: 'تونس', en: 'Tunis', ur: 'تیونس', tr: 'Tunus', fr: 'Tunis' },
-  algiers: { ar: 'الجزائر', en: 'Algiers', ur: 'الجزائر', tr: 'Cezayir', fr: 'Alger' },
-  rabat: { ar: 'الرباط', en: 'Rabat', ur: 'رباط', tr: 'Rabat', fr: 'Rabat' },
-  khartoum: { ar: 'الخرطوم', en: 'Khartoum', ur: 'خرطوم', tr: 'Hartum', fr: 'Khartoum' },
-  istanbul: { ar: 'إسطنبول', en: 'Istanbul', ur: 'استنبول', tr: 'İstanbul', fr: 'Istanbul' },
-  london: { ar: 'لندن', en: 'London', ur: 'لندن', tr: 'Londra', fr: 'Londres' },
-  paris: { ar: 'باريس', en: 'Paris', ur: 'پیرس', tr: 'Paris', fr: 'Paris' },
-  newyork: { ar: 'نيويورك', en: 'New York', ur: 'نیویورک', tr: 'New York', fr: 'New York' },
+  makkah: { ar: 'مكة المكرمة', en: 'Makkah', ur: 'مکہ مکرمہ', tr: 'Mekke', fr: 'La Mecque', it: 'La Mecca', de: 'Mekka' },
+  madinah: { ar: 'المدينة المنورة', en: 'Madinah', ur: 'مدینہ منورہ', tr: 'Medine', fr: 'Médine', it: 'Medina', de: 'Medina' },
+  riyadh: { ar: 'الرياض', en: 'Riyadh', ur: 'ریاض', tr: 'Riyad', fr: 'Riyad', it: 'Riad', de: 'Riad' },
+  jeddah: { ar: 'جدة', en: 'Jeddah', ur: 'جدہ', tr: 'Cidde', fr: 'Djeddah', it: 'Gedda', de: 'Dschidda' },
+  dammam: { ar: 'الدمام والخبر', en: 'Dammam & Khobar', ur: 'دمام و خبر', tr: 'Dammam ve Huber', fr: 'Dammam et Khobar', it: 'Dammam e Khobar', de: 'Dammam und Khobar' },
+  cairo: { ar: 'القاهرة', en: 'Cairo', ur: 'قاہرہ', tr: 'Kahire', fr: 'Le Caire', it: 'Il Cairo', de: 'Kairo' },
+  alex: { ar: 'الإسكندرية', en: 'Alexandria', ur: 'اسکندریہ', tr: 'İskenderiye', fr: 'Alexandrie', it: 'Alessandria', de: 'Alexandria' },
+  jerusalem: { ar: 'القدس الشريف', en: 'Jerusalem (Al-Quds)', ur: 'القدس (بیت المقدس)', tr: 'Kudüs-i Şerif', fr: 'Jérusalem (Al-Quds)', it: 'Gerusalemme (Al-Quds)', de: 'Jerusalem (Al-Quds)' },
+  dubai: { ar: 'دبي', en: 'Dubai', ur: 'دبئی', tr: 'Dubai', fr: 'Dubaï', it: 'Dubai', de: 'Dubai' },
+  abudhabi: { ar: 'أبوظبي', en: 'Abu Dhabi', ur: 'ابوظہبی', tr: 'Abu Dabi', fr: 'Abou Dabi', it: 'Abu Dhabi', de: 'Abu Dhabi' },
+  kuwait: { ar: 'الكويت', en: 'Kuwait City', ur: 'کویت سٹی', tr: 'Kuveyt', fr: 'Koweït', it: 'Città del Kuwait', de: 'Kuwait-Stadt' },
+  doha: { ar: 'الدوحة', en: 'Doha', ur: 'دوحہ', tr: 'Doha', fr: 'Doha', it: 'Doha', de: 'Doha' },
+  manama: { ar: 'المنامة', en: 'Manama', ur: 'منامہ', tr: 'Manama', fr: 'Manama', it: 'Manama', de: 'Manama' },
+  muscat: { ar: 'مسقط', en: 'Muscat', ur: 'مسقط', tr: 'Maskat', fr: 'Mascate', it: 'Mascate', de: 'Maskat' },
+  amman: { ar: 'عمّان', en: 'Amman', ur: 'عمّان', tr: 'Amman', fr: 'Amman', it: 'Amman', de: 'Amman' },
+  beirut: { ar: 'بيروت', en: 'Beirut', ur: 'بیروت', tr: 'Beyrut', fr: 'Beyrouth', it: 'Beirut', de: 'Beirut' },
+  damascus: { ar: 'دمشق', en: 'Damascus', ur: 'دمشق', tr: 'Şam', fr: 'Damas', it: 'Damasco', de: 'Damaskus' },
+  baghdad: { ar: 'بغداد', en: 'Baghdad', ur: 'بغداد', tr: 'Bağdat', fr: 'Bagdad', it: 'Baghdad', de: 'Bagdad' },
+  sanaa: { ar: 'صنعاء', en: "Sana'a", ur: 'صنعاء', tr: "San'a", fr: 'Sanaa', it: 'Sanaa', de: 'Sanaa' },
+  tripoli: { ar: 'طرابلس', en: 'Tripoli', ur: 'طرابلس', tr: 'Trablus', fr: 'Tripoli', it: 'Tripoli', de: 'Tripolis' },
+  tunis: { ar: 'تونس', en: 'Tunis', ur: 'تیونس', tr: 'Tunus', fr: 'Tunis', it: 'Tunisi', de: 'Tunis' },
+  algiers: { ar: 'الجزائر', en: 'Algiers', ur: 'الجزائر', tr: 'Cezayir', fr: 'Alger', it: 'Algeri', de: 'Algier' },
+  rabat: { ar: 'الرباط', en: 'Rabat', ur: 'رباط', tr: 'Rabat', fr: 'Rabat', it: 'Rabat', de: 'Rabat' },
+  khartoum: { ar: 'الخرطوم', en: 'Khartoum', ur: 'خرطوم', tr: 'Hartum', fr: 'Khartoum', it: 'Khartoum', de: 'Khartum' },
+  istanbul: { ar: 'إسطنبول', en: 'Istanbul', ur: 'استنبول', tr: 'İstanbul', fr: 'Istanbul', it: 'Istanbul', de: 'Istanbul' },
+  london: { ar: 'لندن', en: 'London', ur: 'لندن', tr: 'Londra', fr: 'Londres', it: 'Londra', de: 'London' },
+  paris: { ar: 'باريس', en: 'Paris', ur: 'پیرس', tr: 'Paris', fr: 'Paris', it: 'Parigi', de: 'Paris' },
+  newyork: { ar: 'نيويورك', en: 'New York', ur: 'نیویورک', tr: 'New York', fr: 'New York', it: 'New York', de: 'New York' },
 };
 
 const MY_LOCATION_TAG: LocalizedTuple = {
@@ -56,6 +58,8 @@ const MY_LOCATION_TAG: LocalizedTuple = {
   ur: 'میرا مقام',
   tr: 'Konumum',
   fr: 'Ma position',
+  it: 'La mia posizione',
+  de: 'Mein Standort',
 };
 
 const AUTO_DETECT_TAG: LocalizedTuple = {
@@ -64,6 +68,8 @@ const AUTO_DETECT_TAG: LocalizedTuple = {
   ur: 'خودکار تعین',
   tr: 'Otomatik Konum',
   fr: 'Détection auto',
+  it: 'Rilevamento automatico',
+  de: 'Automatisch erkannt',
 };
 
 export function getLocalizedCityName(cityIdOrName: string, lang: SupportedLanguage): string {
@@ -75,7 +81,7 @@ export function getLocalizedCityName(cityIdOrName: string, lang: SupportedLangua
 
   let working = cityIdOrName.trim();
   let hasAutoTag = false;
-  const trailingAutoMatch = working.match(/\s*\((تحديد تلقائي|Auto-detected|خودکار تعین|Otomatik Konum|Détection auto)\)$/);
+  const trailingAutoMatch = working.match(/\s*\((تحديد تلقائي|Auto-detected|خودکار تعین|Otomatik Konum|Détection auto|Rilevamento automatico|Automatisch erkannt)\)$/);
   if (trailingAutoMatch) {
     hasAutoTag = true;
     working = working.slice(0, working.length - trailingAutoMatch[0].length).trim();
@@ -88,18 +94,18 @@ export function getLocalizedCityName(cityIdOrName: string, lang: SupportedLangua
   }
 
   // Handle saved GPS names like "القاهرة (موقعي)"
-  const myLocMatch = working.match(/^(.+?)\s*\((موقعي|My Location|میرا مقام|Konumum|Ma position)\)$/);
+  const myLocMatch = working.match(/^(.+?)\s*\((موقعي|My Location|میرا مقام|Konumum|Ma position|La mia posizione|Mein Standort)\)$/);
   if (myLocMatch) {
     const baseRaw = myLocMatch[1].trim();
     const matchedEntry = Object.values(LOCALIZED_CITIES).find(
-      (c) => c.ar === baseRaw || c.en === baseRaw || c.ur === baseRaw || c.tr === baseRaw || c.fr === baseRaw
+      (c) => c.ar === baseRaw || c.en === baseRaw || c.ur === baseRaw || c.tr === baseRaw || c.fr === baseRaw || c.it === baseRaw || c.de === baseRaw
     );
     const localizedBase = matchedEntry ? pickLang(matchedEntry, lang) : baseRaw;
     return `${localizedBase} (${pickLang(MY_LOCATION_TAG, lang)})${suffixAuto}`;
   }
 
   const matchedByArabic = Object.values(LOCALIZED_CITIES).find(
-    (c) => c.ar === working || c.en === working || c.ur === working || c.tr === working || c.fr === working
+    (c) => c.ar === working || c.en === working || c.ur === working || c.tr === working || c.fr === working || c.it === working || c.de === working
   );
   if (matchedByArabic) {
     return `${pickLang(matchedByArabic, lang)}${suffixAuto}`;
@@ -126,6 +132,8 @@ export const LOCALIZED_METHODS: Record<CalculationMethod, LocalizedTuple> = {
     ur: 'ام القریٰ کیلنڈر، مکہ مکرمہ (سعودی عرب و خلیج)',
     tr: "Ümmü'l-Kurâ Takvimi (Suudi Arabistan ve Körfez)",
     fr: 'Université Umm Al-Qura, La Mecque (Arabie Saoudite & Golfe)',
+    it: 'Università Umm Al-Qura, La Mecca (Arabia Saudita e Golfo)',
+    de: 'Umm-al-Qura-Universität, Mekka (Saudi-Arabien und Golf)',
   },
   egyptian: {
     ar: 'الهيئة المصرية العامة للمساحة (مصر والعالم العربي)',
@@ -133,6 +141,8 @@ export const LOCALIZED_METHODS: Record<CalculationMethod, LocalizedTuple> = {
     ur: 'مصری جنرل اتھارٹی آف سروے (مصر و عالم عرب)',
     tr: 'Mısır Genel Ölçüm Kurumu (Mısır ve Arap Dünyası)',
     fr: 'Autorité générale égyptienne d’arpentage (Égypte & Monde arabe)',
+    it: 'Autorità generale egiziana di rilevamento (Egitto e mondo arabo)',
+    de: 'Ägyptische Allgemeine Vermessungsbehörde (Ägypten und arabische Welt)',
   },
   morocco: {
     ar: 'وزارة الأوقاف والشؤون الإسلامية (المغرب العربي)',
@@ -140,6 +150,8 @@ export const LOCALIZED_METHODS: Record<CalculationMethod, LocalizedTuple> = {
     ur: 'وزارتِ اوقاف و اسلامی امور (مغرب)',
     tr: 'Fas Evkaf ve İslami İşler Bakanlığı (Mağrib)',
     fr: 'Ministère des Habous et des Affaires islamiques (Maroc & Maghreb)',
+    it: 'Ministero degli Habous e degli Affari islamici (Marocco e Maghreb)',
+    de: 'Ministerium für Habous und islamische Angelegenheiten (Marokko und Maghreb)',
   },
   gulf: {
     ar: 'دائرة الشؤون الإسلامية بدبي والإمارات',
@@ -147,6 +159,8 @@ export const LOCALIZED_METHODS: Record<CalculationMethod, LocalizedTuple> = {
     ur: 'دبئی و امارات محکمہ اسلامی امور',
     tr: 'Dubai ve BAE İslami İşler Dairesi',
     fr: 'Département des Affaires islamiques (Dubaï & EAU)',
+    it: 'Dipartimento per gli Affari islamici e le attività benefiche (Dubai ed Emirati Arabi Uniti)',
+    de: 'Abteilung für islamische Angelegenheiten und Wohltätigkeit (Dubai und VAE)',
   },
   kuwait: {
     ar: 'وزارة الأوقاف بدولة الكويت',
@@ -154,6 +168,8 @@ export const LOCALIZED_METHODS: Record<CalculationMethod, LocalizedTuple> = {
     ur: 'وزارتِ اوقاف (کویت)',
     tr: 'Kuveyt Evkaf ve İslami İşler Bakanlığı',
     fr: 'Ministère des Awqaf et des Affaires islamiques (Koweït)',
+    it: 'Ministero degli Awqaf e degli Affari islamici (Kuwait)',
+    de: 'Ministerium für Awqaf und islamische Angelegenheiten (Kuwait)',
   },
   qatar: {
     ar: 'وزارة الأوقاف والشؤون الإسلامية بقطر',
@@ -161,6 +177,8 @@ export const LOCALIZED_METHODS: Record<CalculationMethod, LocalizedTuple> = {
     ur: 'وزارتِ اوقاف و اسلامی امور (قطر)',
     tr: 'Katar Evkaf ve İslami İşler Bakanlığı',
     fr: 'Ministère des Awqaf et des Affaires islamiques (Qatar)',
+    it: 'Ministero degli Awqaf e degli Affari islamici (Qatar)',
+    de: 'Ministerium für Awqaf und islamische Angelegenheiten (Katar)',
   },
   mwl: {
     ar: 'رابطة العالم الإسلامي (أوروبا وأمريكا والعالم)',
@@ -168,6 +186,8 @@ export const LOCALIZED_METHODS: Record<CalculationMethod, LocalizedTuple> = {
     ur: 'رابطہ عالمِ اسلامی (یورپ، امریکہ اور دنیا)',
     tr: 'Dünya İslam Birliği / MWL (Avrupa, Amerika ve Dünya)',
     fr: 'Ligue islamique mondiale / MWL (Europe, Amériques & Monde)',
+    it: 'Lega islamica mondiale (Europa, Americhe e mondo)',
+    de: 'Islamische Weltliga (Europa, Amerika und weltweit)',
   },
   karachi: {
     ar: 'جامعة العلوم الإسلامية بكراتشي (شبه القارة)',
@@ -175,6 +195,8 @@ export const LOCALIZED_METHODS: Record<CalculationMethod, LocalizedTuple> = {
     ur: 'جامعۃ العلوم الاسلامیہ کراچی (برصغیر)',
     tr: 'Karaçi İslam İlimleri Üniversitesi (Güney Asya)',
     fr: 'Université des sciences islamiques de Karachi (Asie du Sud)',
+    it: 'Università di Scienze islamiche, Karachi (Asia meridionale)',
+    de: 'Universität für Islamische Wissenschaften, Karatschi (Südasien)',
   },
   isna: {
     ar: 'الجمعية الإسلامية لأمريكا الشمالية (ISNA)',
@@ -182,6 +204,8 @@ export const LOCALIZED_METHODS: Record<CalculationMethod, LocalizedTuple> = {
     ur: 'اسلامک سوسائٹی آف نارتھ امریکہ (ISNA)',
     tr: 'Kuzey Amerika İslam Cemiyeti (ISNA)',
     fr: 'Société islamique d’Amérique du Nord (ISNA)',
+    it: 'Società islamica del Nord America (ISNA)',
+    de: 'Islamische Gesellschaft Nordamerikas (ISNA)',
   },
 };
 
@@ -197,12 +221,12 @@ export function getLocalizedMethodName(methodId: CalculationMethod, lang: Suppor
 export type PrayerKey = 'fajr' | 'sunrise' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
 
 export const LOCALIZED_PRAYERS: Record<PrayerKey, LocalizedTuple> = {
-  fajr: { ar: 'الفجر', en: 'Fajr', ur: 'فجر', tr: 'İmsak', fr: 'Fajr' },
-  sunrise: { ar: 'الشروق', en: 'Sunrise', ur: 'طلوع آفتاب', tr: 'Güneş', fr: 'Chourouq' },
-  dhuhr: { ar: 'الظهر', en: 'Dhuhr', ur: 'ظہر', tr: 'Öğle', fr: 'Dhuhr' },
-  asr: { ar: 'العصر', en: 'Asr', ur: 'عصر', tr: 'İkindi', fr: 'Asr' },
-  maghrib: { ar: 'المغرب', en: 'Maghrib', ur: 'مغرب', tr: 'Akşam', fr: 'Maghrib' },
-  isha: { ar: 'العشاء', en: 'Isha', ur: 'عشاء', tr: 'Yatsı', fr: 'Isha' },
+  fajr: { ar: 'الفجر', en: 'Fajr', ur: 'فجر', tr: 'İmsak', fr: 'Fajr', it: 'Fajr', de: 'Fadschr' },
+  sunrise: { ar: 'الشروق', en: 'Sunrise', ur: 'طلوع آفتاب', tr: 'Güneş', fr: 'Chourouq', it: 'Alba', de: 'Sonnenaufgang' },
+  dhuhr: { ar: 'الظهر', en: 'Dhuhr', ur: 'ظہر', tr: 'Öğle', fr: 'Dhuhr', it: 'Dhuhr', de: 'Dhuhr' },
+  asr: { ar: 'العصر', en: 'Asr', ur: 'عصر', tr: 'İkindi', fr: 'Asr', it: 'Asr', de: 'Asr' },
+  maghrib: { ar: 'المغرب', en: 'Maghrib', ur: 'مغرب', tr: 'Akşam', fr: 'Maghrib', it: 'Maghrib', de: 'Maghrib' },
+  isha: { ar: 'العشاء', en: 'Isha', ur: 'عشاء', tr: 'Yatsı', fr: 'Isha', it: 'Isha', de: 'Ischa' },
 };
 
 export function getLocalizedPrayerName(key: PrayerKey, lang: SupportedLanguage): string {
@@ -220,6 +244,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'محمود علی البنا (مرتل)',
     tr: 'Mahmud Ali el-Bennâ (Mürattel)',
     fr: 'Mahmoud Ali Al-Banna (Murattal)',
+    it: 'Mahmoud Ali Al-Banna (Murattal)',
+    de: 'Mahmoud Ali Al-Banna (Murattal)',
   },
   116: {
     ar: 'محمود علي البنا (مجود)',
@@ -227,6 +253,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'محمود علی البنا (مجود)',
     tr: 'Mahmud Ali el-Bennâ (Mücevved)',
     fr: 'Mahmoud Ali Al-Banna (Mujawwad)',
+    it: 'Mahmoud Ali Al-Banna (Mujawwad)',
+    de: 'Mahmoud Ali Al-Banna (Mujawwad)',
   },
   100: {
     ar: 'محمد صديق المنشاوي (المصحف المعلم)',
@@ -234,6 +262,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'محمد صدیق المنشاوی (معلم قرآن)',
     tr: 'Muhammed Sıddık el-Minşâvî (Eğitim / Muallim)',
     fr: 'Mohamed Siddiq Al-Minshawi (Maître / Muallim)',
+    it: 'Mohamed Siddiq Al-Minshawi (Maestro / Muallim)',
+    de: 'Mohamed Siddiq Al-Minshawi (Lehrer / Muallim)',
   },
   9: {
     ar: 'محمد صديق المنشاوي (مرتل)',
@@ -241,6 +271,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'محمد صدیق المنشاوی (مرتل)',
     tr: 'Muhammed Sıddık el-Minşâvî (Mürattel)',
     fr: 'Mohamed Siddiq Al-Minshawi (Murattal)',
+    it: 'Mohamed Siddiq Al-Minshawi (Murattal)',
+    de: 'Mohamed Siddiq Al-Minshawi (Murattal)',
   },
   101: {
     ar: 'محمد صديق المنشاوي (مجود)',
@@ -248,6 +280,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'محمد صدیق المنشاوی (مجود)',
     tr: 'Muhammed Sıddık el-Minşâvî (Mücevved)',
     fr: 'Mohamed Siddiq Al-Minshawi (Mujawwad)',
+    it: 'Mohamed Siddiq Al-Minshawi (Mujawwad)',
+    de: 'Mohamed Siddiq Al-Minshawi (Mujawwad)',
   },
   102: {
     ar: 'محمود خليل الحصري (المصحف المعلم)',
@@ -255,6 +289,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'محمود خلیل الحصری (معلم قرآن)',
     tr: 'Mahmud Halil el-Husarî (Eğitim / Muallim)',
     fr: 'Mahmoud Khalil Al-Husary (Maître / Muallim)',
+    it: 'Mahmoud Khalil Al-Husary (Maestro / Muallim)',
+    de: 'Mahmoud Khalil Al-Husary (Lehrer / Muallim)',
   },
   6: {
     ar: 'محمود خليل الحصري (مرتل)',
@@ -262,6 +298,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'محمود خلیل الحصری (مرتل)',
     tr: 'Mahmud Halil el-Husarî (Mürattel)',
     fr: 'Mahmoud Khalil Al-Husary (Murattal)',
+    it: 'Mahmoud Khalil Al-Husary (Murattal)',
+    de: 'Mahmoud Khalil Al-Husary (Murattal)',
   },
   103: {
     ar: 'محمود خليل الحصري (مجود)',
@@ -269,6 +307,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'محمود خلیل الحصری (مجود)',
     tr: 'Mahmud Halil el-Husarî (Mücevved)',
     fr: 'Mahmoud Khalil Al-Husary (Mujawwad)',
+    it: 'Mahmoud Khalil Al-Husary (Mujawwad)',
+    de: 'Mahmoud Khalil Al-Husary (Mujawwad)',
   },
   7: {
     ar: 'مشاري راشد العفاسي',
@@ -276,6 +316,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'مشاری راشد العفاسی',
     tr: 'Mişari Râşid el-Afâsî',
     fr: 'Mishary Rashid Alafasy',
+    it: 'Mishary Rashid Alafasy',
+    de: 'Mishary Rashid Alafasy',
   },
   1: {
     ar: 'عبد الباسط عبد الصمد (مرتل)',
@@ -283,6 +325,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'عبد الباسط عبد الصمد (مرتل)',
     tr: 'Abdülbâsıt Abdüssamed (Mürattel)',
     fr: 'Abdul Basit Abdul Samad (Murattal)',
+    it: 'Abdul Basit Abdul Samad (Murattal)',
+    de: 'Abdul Basit Abdul Samad (Murattal)',
   },
   2: {
     ar: 'عبد الباسط عبد الصمد (مجود)',
@@ -290,6 +334,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'عبد الباسط عبد الصمد (مجود)',
     tr: 'Abdülbâsıt Abdüssamed (Mücevved)',
     fr: 'Abdul Basit Abdul Samad (Mujawwad)',
+    it: 'Abdul Basit Abdul Samad (Mujawwad)',
+    de: 'Abdul Basit Abdul Samad (Mujawwad)',
   },
   104: {
     ar: 'ياسر الدوسري',
@@ -297,6 +343,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'یاسر الدوسری',
     tr: 'Yâsir ed-Devserî',
     fr: 'Yasser Al-Dosari',
+    it: 'Yasser Al-Dosari',
+    de: 'Yasser Al-Dosari',
   },
   8: {
     ar: 'ماهر المعيقلي',
@@ -304,6 +352,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'ماہر المعیقلی',
     tr: 'Mâhir el-Muaykılî',
     fr: 'Maher Al-Muaiqly',
+    it: 'Maher Al-Muaiqly',
+    de: 'Maher Al-Muaiqly',
   },
   3: {
     ar: 'عبد الرحمن السديس',
@@ -311,6 +361,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'عبد الرحمن السدیس',
     tr: 'Abdurrahman es-Sudeys',
     fr: 'Abdur-Rahman As-Sudais',
+    it: 'Abdur-Rahman As-Sudais',
+    de: 'Abdur-Rahman As-Sudais',
   },
   10: {
     ar: 'سعود الشريم',
@@ -318,6 +370,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'سعود الشریم',
     tr: 'Suûd eş-Şureym',
     fr: 'Saud Al-Shuraim',
+    it: 'Saud Al-Shuraim',
+    de: 'Saud Al-Shuraim',
   },
   105: {
     ar: 'أحمد بن علي العجمي',
@@ -325,6 +379,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'احمد بن علی العجمی',
     tr: 'Ahmed bin Ali el-Acemî',
     fr: 'Ahmad bin Ali Al-Ajmi',
+    it: 'Ahmad bin Ali Al-Ajmi',
+    de: 'Ahmad bin Ali Al-Ajmi',
   },
   12: {
     ar: 'سعد الغامدي',
@@ -332,6 +388,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'سعد الغامدی',
     tr: 'Saad el-Ğâmidî',
     fr: 'Saad Al-Ghamdi',
+    it: 'Saad Al-Ghamdi',
+    de: 'Saad Al-Ghamdi',
   },
   106: {
     ar: 'فارس عباد',
@@ -339,6 +397,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'فارس عباد',
     tr: 'Fâris Abbâd',
     fr: 'Fares Abbad',
+    it: 'Fares Abbad',
+    de: 'Fares Abbad',
   },
   107: {
     ar: 'ناصر القطامي',
@@ -346,6 +406,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'ناصر القطامی',
     tr: 'Nâsır el-Katâmî',
     fr: 'Nasser Al-Qatami',
+    it: 'Nasser Al-Qatami',
+    de: 'Nasser Al-Qatami',
   },
   108: {
     ar: 'علي عبد الرحمن الحذيفي',
@@ -353,6 +415,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'علی عبد الرحمن الحذیفی',
     tr: 'Ali Abdurrahman el-Huzeyfî',
     fr: 'Ali Abdur-Rahman Al-Hudhaifi',
+    it: 'Ali Abdur-Rahman Al-Hudhaifi',
+    de: 'Ali Abdur-Rahman Al-Hudhaifi',
   },
   109: {
     ar: 'علي عبد الله جابر (إمام الحرم المكي)',
@@ -360,6 +424,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'علی عبد اللہ جابر (امامِ حرمِ مکی)',
     tr: 'Ali Abdullah Câbir (Mescid-i Harâm İmamı)',
     fr: 'Ali Abdullah Jaber (Imam de Masjid Al-Haram)',
+    it: 'Ali Abdullah Jaber (Imam di Masjid Al-Haram)',
+    de: 'Ali Abdullah Jaber (Imam der Masjid Al-Haram)',
   },
   110: {
     ar: 'عبد الله بصفر',
@@ -367,6 +433,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'عبد اللہ بصفر',
     tr: 'Abdullah Basfar',
     fr: 'Abdullah Basfar',
+    it: 'Abdullah Basfar',
+    de: 'Abdullah Basfar',
   },
   111: {
     ar: 'إدريس أبكر',
@@ -374,6 +442,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'ادریس ابکر',
     tr: 'İdrîs Ebker',
     fr: 'Idrees Abkar',
+    it: 'Idrees Abkar',
+    de: 'Idrees Abkar',
   },
   112: {
     ar: 'محمد أيوب (إمام المسجد النبوي)',
@@ -381,6 +451,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'محمد ایوب (امامِ مسجدِ نبوی)',
     tr: 'Muhammed Eyyûb (Mescid-i Nebevî İmamı)',
     fr: 'Muhammad Ayyub (Imam de la Mosquée du Prophète)',
+    it: 'Muhammad Ayyub (Imam di Al-Masjid an-Nabawi)',
+    de: 'Muhammad Ayyub (Imam der Al-Masjid an-Nabawi)',
   },
   113: {
     ar: 'محمد جبريل',
@@ -388,6 +460,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'محمد جبریل',
     tr: 'Muhammed Cibrîl',
     fr: 'Muhammad Jibreel',
+    it: 'Muhammad Jibreel',
+    de: 'Muhammad Jibreel',
   },
   114: {
     ar: 'محمد رفعت (التسجيلات الإذاعية النادرة - 31 سورة)',
@@ -395,6 +469,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'محمد رفعت (نادر ریڈیو ریکارڈنگز - 31 سورتیں)',
     tr: 'Muhammed Rifat (Nadir Radyo Arşivi - 31 Sure)',
     fr: 'Muhammad Rifat (Archives radio rares - 31 sourates)',
+    it: 'Muhammad Rifat (Archivio radiofonico raro - 31 sure)',
+    de: 'Muhammad Rifat (Seltenes Radioarchiv - 31 Suren)',
   },
   4: {
     ar: 'أبو بكر الشاطري',
@@ -402,6 +478,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'ابو بکر الشاطری',
     tr: 'Ebû Bekir eş-Şâtırî',
     fr: 'Abu Bakr Al-Shatri',
+    it: 'Abu Bakr Al-Shatri',
+    de: 'Abu Bakr Al-Shatri',
   },
   5: {
     ar: 'هاني الرفاعي',
@@ -409,6 +487,8 @@ export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
     ur: 'ہانی الرفاعی',
     tr: 'Hânî er-Rifâî',
     fr: 'Hani Ar-Rifai',
+    it: 'Hani Ar-Rifai',
+    de: 'Hani Ar-Rifai',
   },
 };
 
@@ -426,11 +506,11 @@ export function getLocalizedReciterName(
     }
     return reciter.englishName || reciter.name || `Reciter ${id}`;
   }
-  return lang === 'ar' ? `قارئ ${id}` : lang === 'ur' ? `قاری ${id}` : lang === 'tr' ? `Kari ${id}` : lang === 'fr' ? `Récitateur ${id}` : `Reciter ${id}`;
+  return lang === 'ar' ? `قارئ ${id}` : lang === 'ur' ? `قاری ${id}` : lang === 'tr' ? `Kari ${id}` : lang === 'fr' ? `Récitateur ${id}` : lang === 'it' ? `Recitatore ${id}` : lang === 'de' ? `Rezitator ${id}` : `Reciter ${id}`;
 }
 
 // ============================================================================
-// 5. SURAH NAMES (All 114 Surahs in ar, en, ur, tr)
+// 5. SURAH NAMES (All 114 Surahs in ar, en, ur, tr, fr, it, de)
 // ============================================================================
 
 const SURAH_URDU_NAMES: Record<number, string> = {
@@ -543,6 +623,50 @@ const SURAH_FRENCH_NAMES: Record<number, string> = {
   109: 'Al-Kafirun', 110: 'An-Nasr', 111: 'Al-Masad', 112: 'Al-Ikhlas', 113: 'Al-Falaq', 114: 'An-Nas',
 };
 
+const SURAH_ITALIAN_NAMES: Record<number, string> = {
+  1: 'Al-Fatihah', 2: 'Al-Baqarah', 3: 'Aal-i-Imran', 4: 'An-Nisa', 5: "Al-Ma'idah", 6: "Al-An'am",
+  7: "Al-A'raf", 8: 'Al-Anfal', 9: 'At-Tawbah', 10: 'Yunus', 11: 'Hud', 12: 'Yusuf',
+  13: "Ar-Ra'd", 14: 'Ibrahim', 15: 'Al-Hijr', 16: 'An-Nahl', 17: 'Al-Isra', 18: 'Al-Kahf',
+  19: 'Maryam', 20: 'Ta-Ha', 21: 'Al-Anbiya', 22: 'Al-Hajj', 23: "Al-Mu'minun", 24: 'An-Nur',
+  25: 'Al-Furqan', 26: "Ash-Shu'ara", 27: 'An-Naml', 28: 'Al-Qasas', 29: 'Al-Ankabut', 30: 'Ar-Rum',
+  31: 'Luqman', 32: 'As-Sajdah', 33: 'Al-Ahzab', 34: 'Saba', 35: 'Fatir', 36: 'Ya-Sin',
+  37: 'As-Saffat', 38: 'Sad', 39: 'Az-Zumar', 40: 'Ghafir', 41: 'Fussilat', 42: 'Ash-Shura',
+  43: 'Az-Zukhruf', 44: 'Ad-Dukhan', 45: 'Al-Jathiyah', 46: 'Al-Ahqaf', 47: 'Muhammad', 48: 'Al-Fath',
+  49: 'Al-Hujurat', 50: 'Qaf', 51: 'Adh-Dhariyat', 52: 'At-Tur', 53: 'An-Najm', 54: 'Al-Qamar',
+  55: 'Ar-Rahman', 56: "Al-Waqi'ah", 57: 'Al-Hadid', 58: 'Al-Mujadila', 59: 'Al-Hashr', 60: 'Al-Mumtahanah',
+  61: 'As-Saff', 62: "Al-Jumu'ah", 63: 'Al-Munafiqun', 64: 'At-Taghabun', 65: 'At-Talaq', 66: 'At-Tahrim',
+  67: 'Al-Mulk', 68: 'Al-Qalam', 69: 'Al-Haqqah', 70: "Al-Ma'arij", 71: 'Nuh', 72: 'Al-Jinn',
+  73: 'Al-Muzzammil', 74: 'Al-Muddaththir', 75: 'Al-Qiyamah', 76: 'Al-Insan', 77: 'Al-Mursalat', 78: 'An-Naba',
+  79: "An-Nazi'at", 80: 'Abasa', 81: 'At-Takwir', 82: 'Al-Infitar', 83: 'Al-Mutaffifin', 84: 'Al-Inshiqaq',
+  85: 'Al-Buruj', 86: 'At-Tariq', 87: "Al-A'la", 88: 'Al-Ghashiyah', 89: 'Al-Fajr', 90: 'Al-Balad',
+  91: 'Ash-Shams', 92: 'Al-Layl', 93: 'Ad-Duha', 94: 'Ash-Sharh', 95: 'At-Tin', 96: 'Al-Alaq',
+  97: 'Al-Qadr', 98: 'Al-Bayyinah', 99: 'Az-Zalzalah', 100: 'Al-Adiyat', 101: "Al-Qari'ah", 102: 'At-Takathur',
+  103: 'Al-Asr', 104: 'Al-Humazah', 105: 'Al-Fil', 106: 'Quraysh', 107: "Al-Ma'un", 108: 'Al-Kawthar',
+  109: 'Al-Kafirun', 110: 'An-Nasr', 111: 'Al-Masad', 112: 'Al-Ikhlas', 113: 'Al-Falaq', 114: 'An-Nas',
+};
+
+const SURAH_GERMAN_NAMES: Record<number, string> = {
+  1: 'Al-Fatihah', 2: 'Al-Baqarah', 3: 'Aal-i-Imran', 4: 'An-Nisa', 5: "Al-Ma'idah", 6: "Al-An'am",
+  7: "Al-A'raf", 8: 'Al-Anfal', 9: 'At-Tawbah', 10: 'Yunus', 11: 'Hud', 12: 'Yusuf',
+  13: "Ar-Ra'd", 14: 'Ibrahim', 15: 'Al-Hijr', 16: 'An-Nahl', 17: 'Al-Isra', 18: 'Al-Kahf',
+  19: 'Maryam', 20: 'Ta-Ha', 21: 'Al-Anbiya', 22: 'Al-Hajj', 23: "Al-Mu'minun", 24: 'An-Nur',
+  25: 'Al-Furqan', 26: "Ash-Shu'ara", 27: 'An-Naml', 28: 'Al-Qasas', 29: 'Al-Ankabut', 30: 'Ar-Rum',
+  31: 'Luqman', 32: 'As-Sajdah', 33: 'Al-Ahzab', 34: 'Saba', 35: 'Fatir', 36: 'Ya-Sin',
+  37: 'As-Saffat', 38: 'Sad', 39: 'Az-Zumar', 40: 'Ghafir', 41: 'Fussilat', 42: 'Ash-Shura',
+  43: 'Az-Zukhruf', 44: 'Ad-Dukhan', 45: 'Al-Jathiyah', 46: 'Al-Ahqaf', 47: 'Muhammad', 48: 'Al-Fath',
+  49: 'Al-Hujurat', 50: 'Qaf', 51: 'Adh-Dhariyat', 52: 'At-Tur', 53: 'An-Najm', 54: 'Al-Qamar',
+  55: 'Ar-Rahman', 56: "Al-Waqi'ah", 57: 'Al-Hadid', 58: 'Al-Mujadila', 59: 'Al-Hashr', 60: 'Al-Mumtahanah',
+  61: 'As-Saff', 62: "Al-Jumu'ah", 63: 'Al-Munafiqun', 64: 'At-Taghabun', 65: 'At-Talaq', 66: 'At-Tahrim',
+  67: 'Al-Mulk', 68: 'Al-Qalam', 69: 'Al-Haqqah', 70: "Al-Ma'arij", 71: 'Nuh', 72: 'Al-Jinn',
+  73: 'Al-Muzzammil', 74: 'Al-Muddaththir', 75: 'Al-Qiyamah', 76: 'Al-Insan', 77: 'Al-Mursalat', 78: 'An-Naba',
+  79: "An-Nazi'at", 80: 'Abasa', 81: 'At-Takwir', 82: 'Al-Infitar', 83: 'Al-Mutaffifin', 84: 'Al-Inshiqaq',
+  85: 'Al-Buruj', 86: 'At-Tariq', 87: "Al-A'la", 88: 'Al-Ghashiyah', 89: 'Al-Fajr', 90: 'Al-Balad',
+  91: 'Ash-Shams', 92: 'Al-Layl', 93: 'Ad-Duha', 94: 'Ash-Sharh', 95: 'At-Tin', 96: 'Al-Alaq',
+  97: 'Al-Qadr', 98: 'Al-Bayyinah', 99: 'Az-Zalzalah', 100: 'Al-Adiyat', 101: "Al-Qari'ah", 102: 'At-Takathur',
+  103: 'Al-Asr', 104: 'Al-Humazah', 105: 'Al-Fil', 106: 'Quraysh', 107: "Al-Ma'un", 108: 'Al-Kawthar',
+  109: 'Al-Kafirun', 110: 'An-Nasr', 111: 'Al-Masad', 112: 'Al-Ikhlas', 113: 'Al-Falaq', 114: 'An-Nas',
+};
+
 export function getLocalizedSurahName(
   surahOrNum: number | { number: number; name?: string; englishName?: string },
   lang: SupportedLanguage
@@ -554,6 +678,14 @@ export function getLocalizedSurahName(
   }
   if (lang === 'fr') {
     if (SURAH_FRENCH_NAMES[num]) return SURAH_FRENCH_NAMES[num];
+    if (typeof surahOrNum !== 'number' && surahOrNum.englishName) return surahOrNum.englishName;
+  }
+  if (lang === 'it') {
+    if (SURAH_ITALIAN_NAMES[num]) return SURAH_ITALIAN_NAMES[num];
+    if (typeof surahOrNum !== 'number' && surahOrNum.englishName) return surahOrNum.englishName;
+  }
+  if (lang === 'de') {
+    if (SURAH_GERMAN_NAMES[num]) return SURAH_GERMAN_NAMES[num];
     if (typeof surahOrNum !== 'number' && surahOrNum.englishName) return surahOrNum.englishName;
   }
   if (lang === 'ur' && SURAH_URDU_NAMES[num]) {
@@ -574,6 +706,8 @@ export function formatSurahLabel(
   const name = getLocalizedSurahName(surahOrNum, lang);
   if (lang === 'en') return `Surah ${name}`;
   if (lang === 'fr') return `Sourate ${name}`;
+  if (lang === 'it') return `Sura ${name}`;
+  if (lang === 'de') return `Sure ${name}`;
   if (lang === 'ur') return `سورۃ ${name}`;
   if (lang === 'tr') return `${name} Suresi`;
   return `سورة ${name}`;
@@ -597,14 +731,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'قرآن کریم ریڈیو - قاہرہ',
       tr: 'Kur’an-ı Kerim Radyosu - Kahire',
       fr: 'Radio du Saint Coran - Le Caire',
+      it: 'Radio del Sacro Corano - Il Cairo',
+      de: 'Radio des Heiligen Korans - Kairo',
     },
-    country: { ar: 'مصر', en: 'Egypt', ur: 'مصر', tr: 'Mısır', fr: 'Égypte' },
+    country: { ar: 'مصر', en: 'Egypt', ur: 'مصر', tr: 'Mısır', fr: 'Égypte', it: 'Egitto', de: 'Ägypten' },
     description: {
       ar: 'البث المباشر لإذاعة القرآن الكريم من القاهرة، تلاوات نادرة، قرآن الفجر والمغرب، وابتهالات كبار القراء.',
       en: 'Live broadcast from Cairo Quran Radio featuring rare recitations, Dawn & Maghrib recitations, and classic supplications.',
       ur: 'قاہرہ قرآن ریڈیو کی براہِ راست نشریات، نادر تلاوتیں، فجر و مغرب کا قرآن اور کبار قراء کی دعائیں۔',
       tr: 'Kahire Kur’an Radyosu’nun nadir tilavetler, sabah-akşam okumaları ve ibtihallerle canlı yayını.',
       fr: 'Diffusion en direct de la Radio du Coran du Caire : récitations rares, prières de l’aube et du crépuscule et invocations.',
+      it: 'Trasmissione in diretta della Radio del Corano del Cairo con recitazioni rare, recitazioni dell’alba e del Maghrib e suppliche classiche.',
+      de: 'Live-Übertragung des Kairoer Koranradios mit seltenen Rezitationen, Rezitationen zur Morgendämmerung und zum Maghrib sowie klassischen Bittgebeten.',
     },
   },
   'saudi-mix': {
@@ -614,14 +752,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'قرآن کریم ریڈیو - سعودی عرب',
       tr: 'Kur’an-ı Kerim Radyosu - Suudi Arabistan',
       fr: 'Radio du Saint Coran - Arabie Saoudite',
+      it: 'Radio del Sacro Corano - Arabia Saudita',
+      de: 'Radio des Heiligen Korans - Saudi-Arabien',
     },
-    country: { ar: 'السعودية', en: 'Saudi Arabia', ur: 'سعودی عرب', tr: 'Suudi Arabistan', fr: 'Arabie Saoudite' },
+    country: { ar: 'السعودية', en: 'Saudi Arabia', ur: 'سعودی عرب', tr: 'Suudi Arabistan', fr: 'Arabie Saoudite', it: 'Arabia Saudita', de: 'Saudi-Arabien' },
     description: {
       ar: 'بث حي ومباشر لتلاوات الحرمين الشريفين والبرامج الإيمانية من مكة المكرمة والرياض.',
       en: 'Live broadcast of recitations from the Two Holy Mosques and Islamic programs from Makkah and Riyadh.',
       ur: 'مکہ مکرمہ اور ریاض سے حرمین شریفین کی تلاوتوں اور ایمانی پروگراموں کی براہِ راست نشریات۔',
       tr: 'Mekke ve Riyad’dan Haremeyn tilavetleri ve dini programların canlı yayını.',
       fr: 'Diffusion en direct des récitations des Deux Saintes Mosquées et programmes religieux de La Mecque et Riyad.',
+      it: 'Trasmissione in diretta di recitazioni dalle due Moschee Sacre e programmi islamici dalla Mecca e da Riad.',
+      de: 'Live-Übertragung von Rezitationen aus den beiden Heiligen Moscheen und islamischen Programmen aus Mekka und Riad.',
     },
   },
   'sharjah-uae': {
@@ -631,14 +773,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'قرآن کریم ریڈیو - شارجہ',
       tr: 'Kur’an-ı Kerim Radyosu - Şarika',
       fr: 'Radio du Saint Coran - Sharjah',
+      it: 'Radio del Sacro Corano - Sharjah',
+      de: 'Radio des Heiligen Korans - Schardscha',
     },
-    country: { ar: 'الإمارات', en: 'UAE', ur: 'متحدہ عرب امارات', tr: 'BAE', fr: 'Émirats Arabes Unis' },
+    country: { ar: 'الإمارات', en: 'UAE', ur: 'متحدہ عرب امارات', tr: 'BAE', fr: 'Émirats Arabes Unis', it: 'Emirati Arabi Uniti', de: 'VAE' },
     description: {
       ar: 'إذاعة القرآن الكريم من هيئة الشارقة للإذاعة والتلفزيون بدولة الإمارات العربية المتحدة.',
       en: 'Holy Quran Radio from Sharjah Broadcasting Authority in the United Arab Emirates.',
       ur: 'متحدہ عرب امارات کی شارجہ براڈکاسٹنگ اتھارٹی سے قرآن کریم ریڈیو کی نشریات۔',
       tr: 'Birleşik Arap Emirlikleri Şarika Yayın Kurumu Kur’an-ı Kerim Radyosu.',
       fr: 'Radio du Saint Coran de l’Autorité de radiodiffusion de Sharjah aux Émirats Arabes Unis.',
+      it: 'Radio del Sacro Corano dell’Autorità radiotelevisiva di Sharjah negli Emirati Arabi Uniti.',
+      de: 'Radio des Heiligen Korans der Rundfunkbehörde von Schardscha in den Vereinigten Arabischen Emiraten.',
     },
   },
   'kuwait-quran': {
@@ -648,14 +794,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'قرآن کریم ریڈیو - کویت',
       tr: 'Kur’an-ı Kerim Radyosu - Kuveyt',
       fr: 'Radio du Saint Coran - Koweït',
+      it: 'Radio del Sacro Corano - Kuwait',
+      de: 'Radio des Heiligen Korans - Kuwait',
     },
-    country: { ar: 'الكويت', en: 'Kuwait', ur: 'کویت', tr: 'Kuveyt', fr: 'Koweït' },
+    country: { ar: 'الكويت', en: 'Kuwait', ur: 'کویت', tr: 'Kuveyt', fr: 'Koweït', it: 'Kuwait', de: 'Kuwait' },
     description: {
       ar: 'البث الإذاعي المتواصل للقرآن الكريم من دولة الكويت على مدار الساعة.',
       en: '24/7 continuous Holy Quran radio broadcast from the State of Kuwait.',
       ur: 'ریاستِ کویت سے چوبیس گھنٹے قرآن کریم کی مسلسل ریڈیو نشریات۔',
       tr: 'Kuveyt Devleti’nden 24 saat kesintisiz Kur’an-ı Kerim radyo yayını.',
       fr: 'Diffusion radio continue du Saint Coran 24h/24 depuis l’État du Koweït.',
+      it: 'Trasmissione radiofonica continua 24 ore su 24 del Sacro Corano dallo Stato del Kuwait.',
+      de: 'Durchgehende 24/7-Radioübertragung des Heiligen Korans aus dem Staat Kuwait.',
     },
   },
   'palestine-nablus': {
@@ -665,14 +815,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'قرآن کریم ریڈیو - فلسطین (نابلس)',
       tr: 'Kur’an-ı Kerim Radyosu - Filistin (Nablus)',
       fr: 'Radio du Saint Coran - Palestine (Naplouse)',
+      it: 'Radio del Sacro Corano - Palestina (Nablus)',
+      de: 'Radio des Heiligen Korans - Palästina (Nablus)',
     },
-    country: { ar: 'فلسطين', en: 'Palestine', ur: 'فلسطین', tr: 'Filistin', fr: 'Palestine' },
+    country: { ar: 'فلسطين', en: 'Palestine', ur: 'فلسطین', tr: 'Filistin', fr: 'Palestine', it: 'Palestina', de: 'Palästina' },
     description: {
       ar: 'إذاعة القرآن الكريم الأولى في فلسطين من مدينة نابلس بالضفة الغربية وتبث للقدس وكافة الأرجاء.',
       en: 'Palestine’s premier Quran Radio broadcasting from Nablus to Jerusalem and across the land.',
       ur: 'فلسطین کا اولین قرآن کریم ریڈیو جو نابلس سے القدس اور پورے خطے میں نشر ہوتا ہے۔',
       tr: 'Nablus’tan Kudüs ve tüm bölgeye yayın yapan Filistin’in ilk Kur’an-ı Kerim Radyosu.',
       fr: 'Première radio coranique de Palestine émettant depuis Naplouse vers Jérusalem et toute la région.',
+      it: 'La principale radio coranica della Palestina, in onda da Nablus a Gerusalemme e in tutto il paese.',
+      de: 'Palästinas führendes Koranradio, das von Nablus nach Jerusalem und im ganzen Land sendet.',
     },
   },
   'jordan-quran': {
@@ -682,14 +836,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'قرآن کریم ریڈیو - اردن 93.1 FM',
       tr: 'Kur’an-ı Kerim Radyosu - Ürdün 93.1 FM',
       fr: 'Radio du Saint Coran - Jordanie 93.1 FM',
+      it: 'Radio del Sacro Corano - Giordania 93.1 FM',
+      de: 'Radio des Heiligen Korans - Jordanien 93.1 FM',
     },
-    country: { ar: 'الأردن', en: 'Jordan', ur: 'اردن', tr: 'Ürdün', fr: 'Jordanie' },
+    country: { ar: 'الأردن', en: 'Jordan', ur: 'اردن', tr: 'Ürdün', fr: 'Jordanie', it: 'Giordania', de: 'Jordanien' },
     description: {
       ar: 'إذاعة القرآن الكريم التابعة لمؤسسة الإذاعة والتلفزيون الأردنية من عمّان 93.1 FM.',
       en: 'Holy Quran Radio from Jordan Radio and Television Corporation in Amman on 93.1 FM.',
       ur: 'اردن ریڈیو اور ٹیلی ویژن کارپوریشن عمّان سے 93.1 FM پر قرآن کریم کی نشریات۔',
       tr: 'Amman’dan 93.1 FM frekansında yayın yapan Ürdün Devlet Kur’an-ı Kerim Radyosu.',
       fr: 'Radio du Saint Coran de la radiodiffusion jordanienne à Amman sur 93.1 FM.',
+      it: 'Radio del Sacro Corano della Jordan Radio and Television Corporation ad Amman sui 93.1 FM.',
+      de: 'Radio des Heiligen Korans der Jordan Radio and Television Corporation in Amman auf 93.1 FM.',
     },
   },
   'bahrain-quran': {
@@ -699,14 +857,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'قرآن کریم ریڈیو - بحرین 106.1 FM',
       tr: 'Kur’an-ı Kerim Radyosu - Bahreyn 106.1 FM',
       fr: 'Radio du Saint Coran - Bahreïn 106.1 FM',
+      it: 'Radio del Sacro Corano - Bahrein 106.1 FM',
+      de: 'Radio des Heiligen Korans - Bahrain 106.1 FM',
     },
-    country: { ar: 'البحرين', en: 'Bahrain', ur: 'بحرین', tr: 'Bahreyn', fr: 'Bahreïn' },
+    country: { ar: 'البحرين', en: 'Bahrain', ur: 'بحرین', tr: 'Bahreyn', fr: 'Bahreïn', it: 'Bahrein', de: 'Bahrain' },
     description: {
       ar: 'البث المباشر لإذاعة القرآن الكريم من وزارة شؤون الإعلام بمملكة البحرين 106.1 FM.',
       en: 'Live broadcast from the Kingdom of Bahrain Ministry of Information Quran Radio on 106.1 FM.',
       ur: 'مملکتِ بحرین کی وزارتِ اطلاعات سے 106.1 FM پر قرآن کریم کی براہِ راست نشریات۔',
       tr: 'Bahreyn Krallığı Enformasyon Bakanlığı Kur’an-ı Kerim Radyosu 106.1 FM canlı yayını.',
       fr: 'Diffusion en direct du Ministère de l’Information du Royaume de Bahreïn sur 106.1 FM.',
+      it: 'Trasmissione in diretta della Radio del Corano del Ministero dell’Informazione del Regno del Bahrein sui 106.1 FM.',
+      de: 'Live-Übertragung des Koranradios des Informationsministeriums des Königreichs Bahrain auf 106.1 FM.',
     },
   },
   'reciter-abdulbasit': {
@@ -716,14 +878,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ عبد الباسط عبد الصمد ریڈیو',
       tr: 'Şeyh Abdülbâsıt Abdüssamed Radyosu',
       fr: 'Radio Cheikh Abdul Basit Abdul Samad',
+      it: 'Radio dello sceicco Abdul Basit Abdul Samad',
+      de: 'Radio von Scheich Abdul Basit Abdul Samad',
     },
-    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses' },
+    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses', it: 'Recitazioni riverenti', de: 'Ehrfürchtige Rezitationen' },
     description: {
       ar: 'بث متواصل على مدار 24 ساعة لأندر تلاوات الشيخ عبد الباسط عبد الصمد المرتلة والمجودة.',
       en: '24/7 continuous stream of the rarest Murattal and Mujawwad recitations by Sheikh Abdul Basit Abdul Samad.',
       ur: 'شیخ عبد الباسط عبد الصمد کی نادر مرتل اور مجود تلاوتوں کی 24 گھنٹے مسلسل نشریات۔',
       tr: 'Şeyh Abdülbâsıt Abdüssamed’in en nadir mürattel ve mücevved tilavetlerinin 24 saat kesintisiz yayını.',
       fr: 'Diffusion continue 24h/24 des plus rares récitations Murattal et Mujawwad de Cheikh Abdul Basit Abdul Samad.',
+      it: 'Streaming continuo 24 ore su 24 delle più rare recitazioni Murattal e Mujawwad dello sceicco Abdul Basit Abdul Samad.',
+      de: 'Durchgehender 24/7-Stream der seltensten Murattal- und Mujawwad-Rezitationen von Scheich Abdul Basit Abdul Samad.',
     },
   },
   'reciter-minshawi': {
@@ -733,14 +899,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ محمد صدیق المنشاوی ریڈیو',
       tr: 'Şeyh Muhammed Sıddık el-Minşâvî Radyosu',
       fr: 'Radio Cheikh Mohamed Siddiq Al-Minshawi',
+      it: 'Radio dello sceicco Mohamed Siddiq Al-Minshawi',
+      de: 'Radio von Scheich Mohamed Siddiq Al-Minshawi',
     },
-    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses' },
+    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses', it: 'Recitazioni riverenti', de: 'Ehrfürchtige Rezitationen' },
     description: {
       ar: 'بث إذاعي مستمر لتلاوات الصوت الباكي الشيخ محمد صديق المنشاوي بالمصحف المرتل والمجود.',
       en: 'Continuous stream of the deeply moving Murattal and Mujawwad recitations of Sheikh Al-Minshawi.',
       ur: 'رُلا دینے والی آواز، شیخ محمد صدیق المنشاوی کے مرتل اور مجود قرآن کی مسلسل نشریات۔',
       tr: 'Şeyh el-Minşâvî’nin etkileyici mürattel ve mücevved hatim tilavetlerinin kesintisiz yayını.',
       fr: 'Diffusion continue des récitations émouvantes Murattal et Mujawwad de Cheikh Al-Minshawi.',
+      it: 'Streaming continuo delle toccanti recitazioni Murattal e Mujawwad dello sceicco Al-Minshawi.',
+      de: 'Durchgehender Stream der tief bewegenden Murattal- und Mujawwad-Rezitationen von Scheich Al-Minshawi.',
     },
   },
   'reciter-hussary': {
@@ -750,14 +920,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ محمود خلیل الحصری ریڈیو',
       tr: 'Şeyh Mahmud Halil el-Husarî Radyosu',
       fr: 'Radio Cheikh Mahmoud Khalil Al-Husary',
+      it: 'Radio dello sceicco Mahmoud Khalil Al-Husary',
+      de: 'Radio von Scheich Mahmoud Khalil Al-Husary',
     },
-    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses' },
+    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses', it: 'Recitazioni riverenti', de: 'Ehrfürchtige Rezitationen' },
     description: {
       ar: 'إذاعة خاصة بتلاوات شيخ المقارئ المصرية محمود خليل الحصري برواية حفص عن عاصم.',
       en: 'Dedicated radio featuring recitations by Sheikh Mahmoud Khalil Al-Husary in Hafs an Asim.',
       ur: 'شیخ المقارئ محمود خلیل الحصری کی روایتِ حفص عن عاصم میں تلاوتوں کی خصوصی نشریات۔',
       tr: 'Mısır kurrâ şeyhi Mahmud Halil el-Husarî’nin Hafs an Âsım rivayetiyle özel tilavet yayını.',
       fr: 'Radio dédiée aux récitations de Cheikh Mahmoud Khalil Al-Husary selon la lecture Hafs an Asim.',
+      it: 'Radio dedicata alle recitazioni dello sceicco Mahmoud Khalil Al-Husary secondo la lettura Hafs an Asim.',
+      de: 'Radio mit Rezitationen von Scheich Mahmoud Khalil Al-Husary in der Lesart Hafs an Asim.',
     },
   },
   'reciter-mueaqly': {
@@ -767,14 +941,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ ماہر المعیقلی ریڈیو',
       tr: 'Şeyh Mâhir el-Muaykılî Radyosu',
       fr: 'Radio Cheikh Maher Al-Muaiqly',
+      it: 'Radio dello sceicco Maher Al-Muaiqly',
+      de: 'Radio von Scheich Maher Al-Muaiqly',
     },
-    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées' },
+    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées', it: 'Imam delle due Moschee Sacre', de: 'Imame der beiden Heiligen Moscheen' },
     description: {
       ar: 'تلاوات متواصلة على مدار الساعة بصوت إمام المسجد الحرام الشيخ ماهر المعيقلي.',
       en: '24/7 recitations in the soothing voice of Masjid Al-Haram Imam, Sheikh Maher Al-Muaiqly.',
       ur: 'امامِ مسجدِ حرام شیخ ماہر المعیقلی کی آواز میں چوبیس گھنٹے مسلسل تلاوت۔',
       tr: 'Mescid-i Harâm İmamı Şeyh Mâhir el-Muaykılî’nin sesinden 24 saat kesintisiz tilavetler.',
       fr: 'Récitations 24h/24 par la voix apaisante de Cheikh Maher Al-Muaiqly, Imam de Masjid Al-Haram.',
+      it: 'Recitazioni 24 ore su 24 con la voce rasserenante dell’imam di Masjid Al-Haram, lo sceicco Maher Al-Muaiqly.',
+      de: '24/7-Rezitationen mit der beruhigenden Stimme des Imams der Masjid Al-Haram, Scheich Maher Al-Muaiqly.',
     },
   },
   'reciter-afasy': {
@@ -784,14 +962,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ مشاری راشد العفاسی ریڈیو',
       tr: 'Şeyh Mişari Râşid el-Afâsî Radyosu',
       fr: 'Radio Cheikh Mishary Rashid Alafasy',
+      it: 'Radio dello sceicco Mishary Rashid Alafasy',
+      de: 'Radio von Scheich Mishary Rashid Alafasy',
     },
-    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses' },
+    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses', it: 'Recitazioni riverenti', de: 'Ehrfürchtige Rezitationen' },
     description: {
       ar: 'بث إذاعي متواصل لأعذب تلاوات الشيخ مشاري راشد العفاسي لجميع سور القرآن الكريم.',
       en: 'Continuous broadcast of Sheikh Mishary Rashid Alafasy’s melodious recitations of the entire Quran.',
       ur: 'شیخ مشاری راشد العفاسی کی دلکش آواز میں مکمل قرآن کریم کی مسلسل نشریات۔',
       tr: 'Şeyh Mişari Râşid el-Afâsî’nin tüm surelerden eşsiz tilavetlerinin kesintisiz yayını.',
       fr: 'Diffusion continue des douces récitations de tout le Saint Coran par Cheikh Mishary Rashid Alafasy.',
+      it: 'Trasmissione continua delle melodiche recitazioni dell’intero Corano dello sceicco Mishary Rashid Alafasy.',
+      de: 'Durchgehende Übertragung der melodischen Rezitationen des gesamten Korans von Scheich Mishary Rashid Alafasy.',
     },
   },
   'reciter-sudais': {
@@ -801,14 +983,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ عبد الرحمن السدیس ریڈیو',
       tr: 'Şeyh Abdurrahman es-Sudeys Radyosu',
       fr: 'Radio Cheikh Abdur-Rahman As-Sudais',
+      it: 'Radio dello sceicco Abdur-Rahman As-Sudais',
+      de: 'Radio von Scheich Abdur-Rahman As-Sudais',
     },
-    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées' },
+    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées', it: 'Imam delle due Moschee Sacre', de: 'Imame der beiden Heiligen Moscheen' },
     description: {
       ar: 'تلاوات خاشعة من صلوات التراويح والحرم المكي الشريف بصوت الشيخ عبد الرحمن السديس.',
       en: 'Reverent Taraweeh and Masjid Al-Haram recitations by Sheikh Abdur-Rahman As-Sudais.',
       ur: 'مسجدِ حرام اور نمازِ تراویح سے شیخ عبد الرحمن السدیس کی پُرخشوع تلاوتیں۔',
       tr: 'Şeyh Abdurrahman es-Sudeys’ten Mescid-i Harâm ve Teravih namazlarından huşû dolu tilavetler.',
       fr: 'Récitations pieuses des prières de Tarawih et de Masjid Al-Haram par Cheikh Abdur-Rahman As-Sudais.',
+      it: 'Recitazioni riverenti del Tarawih e di Masjid Al-Haram dello sceicco Abdur-Rahman As-Sudais.',
+      de: 'Ehrfürchtige Taraweeh- und Masjid-Al-Haram-Rezitationen von Scheich Abdur-Rahman As-Sudais.',
     },
   },
   'reciter-shuraim': {
@@ -818,14 +1004,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ سعود الشریم ریڈیو',
       tr: 'Şeyh Suûd eş-Şureym Radyosu',
       fr: 'Radio Cheikh Saud Al-Shuraim',
+      it: 'Radio dello sceicco Saud Al-Shuraim',
+      de: 'Radio von Scheich Saud Al-Shuraim',
     },
-    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées' },
+    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées', it: 'Imam delle due Moschee Sacre', de: 'Imame der beiden Heiligen Moscheen' },
     description: {
       ar: 'تلاوات عطرة ومؤثرة من محراب المسجد الحرام بصوت الشيخ سعود الشريم.',
       en: 'Heartfelt recitations from the Mihrab of Masjid Al-Haram by Sheikh Saud Al-Shuraim.',
       ur: 'محرابِ مسجدِ حرام سے شیخ سعود الشریم کی پُراثر اور خوبصورت تلاوتیں۔',
       tr: 'Mescid-i Harâm mihrabından Şeyh Suûd eş-Şureym’in etkileyici tilavetleri.',
       fr: 'Récitations touchantes depuis le Mihrab de Masjid Al-Haram par Cheikh Saud Al-Shuraim.',
+      it: 'Recitazioni sentite dal mihrab di Masjid Al-Haram dello sceicco Saud Al-Shuraim.',
+      de: 'Herzliche Rezitationen aus dem Mihrab der Masjid Al-Haram von Scheich Saud Al-Shuraim.',
     },
   },
   'reciter-dosari': {
@@ -835,14 +1025,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ یاسر الدوسری ریڈیو',
       tr: 'Şeyh Yâsir ed-Devserî Radyosu',
       fr: 'Radio Cheikh Yasser Al-Dosari',
+      it: 'Radio dello sceicco Yasser Al-Dosari',
+      de: 'Radio von Scheich Yasser Al-Dosari',
     },
-    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées' },
+    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées', it: 'Imam delle due Moschee Sacre', de: 'Imame der beiden Heiligen Moscheen' },
     description: {
       ar: 'تلاوات الحرم المكي الشريف الخاشعة بصوت إمام الحرم الشيخ ياسر الدوسري.',
       en: 'Reverent Makkah Grand Mosque recitations by Haram Imam Sheikh Yasser Al-Dosari.',
       ur: 'امامِ حرم شیخ یاسر الدوسری کی آواز میں حرمِ مکی کی پُرخشوع تلاوتیں۔',
       tr: 'Harem İmamı Şeyh Yâsir ed-Devserî’nin Mescid-i Harâm’dan huşû dolu tilavetleri.',
       fr: 'Récitations pieuses de la Grande Mosquée de La Mecque par Cheikh Yasser Al-Dosari.',
+      it: 'Recitazioni riverenti della Grande Moschea della Mecca dell’imam dell’Haram, lo sceicco Yasser Al-Dosari.',
+      de: 'Ehrfürchtige Rezitationen aus der Großen Moschee in Mekka von Haram-Imam Scheich Yasser Al-Dosari.',
     },
   },
   'reciter-huthaifi': {
@@ -852,14 +1046,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ علی الحذیفی ریڈیو',
       tr: 'Şeyh Ali el-Huzeyfî Radyosu',
       fr: 'Radio Cheikh Ali Al-Hudhaifi',
+      it: 'Radio dello sceicco Ali Al-Hudhaifi',
+      de: 'Radio von Scheich Ali Al-Hudhaifi',
     },
-    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées' },
+    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées', it: 'Imam delle due Moschee Sacre', de: 'Imame der beiden Heiligen Moscheen' },
     description: {
       ar: 'تلاوات متقنة وهادئة من رحاب المسجد النبوي الشريف بصوت الشيخ علي الحذيفي.',
       en: 'Measured, tranquil recitations from Al-Masjid an-Nabawi by Sheikh Ali Al-Hudhaifi.',
       ur: 'مسجدِ نبوی شریف سے شیخ علی الحذیفی کی پُرسکون اور متقن تلاوتیں۔',
       tr: 'Mescid-i Nebevî’den Şeyh Ali el-Huzeyfî’nin sakin ve ölçülü tilavetleri.',
       fr: 'Récitations posées et apaisantes de la Mosquée du Prophète par Cheikh Ali Al-Hudhaifi.',
+      it: 'Recitazioni pacate e serene da Al-Masjid an-Nabawi dello sceicco Ali Al-Hudhaifi.',
+      de: 'Ruhige, besonnene Rezitationen aus der Al-Masjid an-Nabawi von Scheich Ali Al-Hudhaifi.',
     },
   },
   'reciter-minshawi-molem': {
@@ -869,14 +1067,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ محمد صدیق المنشاوی ریڈیو (معلم قرآن)',
       tr: 'Şeyh el-Minşâvî Radyosu (Eğitim / Muallim)',
       fr: 'Radio Cheikh Al-Minshawi (Maître / Muallim)',
+      it: 'Radio dello sceicco Al-Minshawi (Maestro / Muallim)',
+      de: 'Radio von Scheich Al-Minshawi (Lehrer / Muallim)',
     },
-    country: { ar: 'تعليم وترديد', en: 'Teaching & Repetition', ur: 'تعلیم و تکرار', tr: 'Eğitim ve Tekrar', fr: 'Apprentissage & Répétition' },
+    country: { ar: 'تعليم وترديد', en: 'Teaching & Repetition', ur: 'تعلیم و تکرار', tr: 'Eğitim ve Tekrar', fr: 'Apprentissage & Répétition', it: 'Insegnamento e ripetizione', de: 'Lehren und Wiederholen' },
     description: {
       ar: 'بث متواصل على مدار 24 ساعة للمصحف المعلم بصوت الشيخ محمد صديق المنشاوي مع ترديد الأطفال لتعليم القراءة الصحيحة.',
       en: '24/7 Mushaf Al-Muallim broadcast by Sheikh Al-Minshawi with children repeating for proper Tajweed learning.',
       ur: 'درست قراءت سکھانے کے لیے بچوں کے دہرانے کے ساتھ شیخ المنشاوی کا 24 گھنٹے معلم قرآن۔',
       tr: 'Çocukların tekrarıyla doğru okuyuş öğretimi için Şeyh el-Minşâvî’den 24 saat Muallim Hatmi yayını.',
       fr: 'Diffusion continue 24h/24 du Mushaf Muallim de Cheikh Al-Minshawi avec répétition des enfants pour apprendre le Tajwid.',
+      it: 'Trasmissione 24 ore su 24 del Mushaf Al-Muallim dello sceicco Al-Minshawi, con bambini che ripetono per imparare correttamente il Tajweed.',
+      de: '24/7-Übertragung des Mushaf Al-Muallim von Scheich Al-Minshawi, bei der Kinder zum Erlernen des richtigen Tadschwid wiederholen.',
     },
   },
   'reciter-hussary-molem': {
@@ -886,14 +1088,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ محمود خلیل الحصری ریڈیو (معلم قرآن)',
       tr: 'Şeyh el-Husarî Radyosu (Eğitim / Muallim)',
       fr: 'Radio Cheikh Al-Husary (Maître / Muallim)',
+      it: 'Radio dello sceicco Al-Husary (Maestro / Muallim)',
+      de: 'Radio von Scheich Al-Husary (Lehrer / Muallim)',
     },
-    country: { ar: 'تعليم وترديد', en: 'Teaching & Repetition', ur: 'تعلیم و تکرار', tr: 'Eğitim ve Tekrar', fr: 'Apprentissage & Répétition' },
+    country: { ar: 'تعليم وترديد', en: 'Teaching & Repetition', ur: 'تعلیم و تکرار', tr: 'Eğitim ve Tekrar', fr: 'Apprentissage & Répétition', it: 'Insegnamento e ripetizione', de: 'Lehren und Wiederholen' },
     description: {
       ar: 'بث مباشر للمصحف المعلم لشيخ المقارئ المصرية محمود خليل الحصري وإتقان مخارج الحروف.',
       en: 'Live broadcast of Sheikh Al-Husary’s Teacher Mushaf for mastering Quranic articulation and Tajweed.',
       ur: 'مخارجِ حروف کی مہارت کے لیے شیخ محمود خلیل الحصری کے معلم قرآن کی براہِ راست نشریات۔',
       tr: 'Harflerin mahreçlerini öğretmek için Şeyh el-Husarî’nin Muallim Hatmi canlı yayını.',
       fr: 'Diffusion en direct du Mushaf éducatif de Cheikh Al-Husary pour maîtriser la prononciation et le Tajwid.',
+      it: 'Trasmissione in diretta del Mushaf didattico dello sceicco Al-Husary per padroneggiare l’articolazione coranica e il Tajweed.',
+      de: 'Live-Übertragung des Lehr-Mushafs von Scheich Al-Husary zur Beherrschung der koranischen Artikulation und des Tadschwid.',
     },
   },
   'reciter-ajmi': {
@@ -903,14 +1109,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ احمد بن علی العجمی ریڈیو',
       tr: 'Şeyh Ahmed el-Acemî Radyosu',
       fr: 'Radio Cheikh Ahmad Al-Ajmi',
+      it: 'Radio dello sceicco Ahmad Al-Ajmi',
+      de: 'Radio von Scheich Ahmad Al-Ajmi',
     },
-    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses' },
+    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses', it: 'Recitazioni riverenti', de: 'Ehrfürchtige Rezitationen' },
     description: {
       ar: 'بث متواصل لتلاوات الشيخ أحمد بن علي العجمي بصوته الندي والمؤثر لجميع سور القرآن الكريم.',
       en: 'Continuous stream of Sheikh Ahmad Al-Ajmi’s sweet and moving recitations of all Quran surahs.',
       ur: 'شیخ احمد بن علی العجمی کی پُراثر اور شیریں آواز میں تمام سورتوں کی مسلسل نشریات۔',
       tr: 'Şeyh Ahmed el-Acemî’nin tüm surelerden dokunaklı tilavetlerinin kesintisiz yayını.',
       fr: 'Diffusion continue des récitations émouvantes de toutes les sourates du Coran par Cheikh Ahmad Al-Ajmi.',
+      it: 'Streaming continuo delle dolci e toccanti recitazioni di tutte le sure del Corano dello sceicco Ahmad Al-Ajmi.',
+      de: 'Durchgehender Stream der sanften und bewegenden Rezitationen aller Koransuren von Scheich Ahmad Al-Ajmi.',
     },
   },
   'reciter-fares': {
@@ -920,14 +1130,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ فارس عباد ریڈیو',
       tr: 'Şeyh Fâris Abbâd Radyosu',
       fr: 'Radio Cheikh Fares Abbad',
+      it: 'Radio dello sceicco Fares Abbad',
+      de: 'Radio von Scheich Fares Abbad',
     },
-    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses' },
+    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses', it: 'Recitazioni riverenti', de: 'Ehrfürchtige Rezitationen' },
     description: {
       ar: 'تلاوات خاشعة ومهدئة للنفوس بصوت القارئ اليمني الشيخ فارس عباد برواية حفص عن عاصم.',
       en: 'Calming and reverent recitations by Yemeni reciter Sheikh Fares Abbad in Hafs an Asim.',
       ur: 'یمنی قاری شیخ فارس عباد کی پُرسکون اور پُرخشوع آواز میں روایتِ حفص کی تلاوتیں۔',
       tr: 'Yemenli karî Şeyh Fâris Abbâd’ın Hafs an Âsım rivayetiyle huzur veren tilavetleri.',
       fr: 'Récitations apaisantes et pieuses du récitateur yéménite Cheikh Fares Abbad en Hafs an Asim.',
+      it: 'Recitazioni rasserenanti e riverenti del recitatore yemenita sceicco Fares Abbad secondo la lettura Hafs an Asim.',
+      de: 'Beruhigende und ehrfürchtige Rezitationen des jemenitischen Rezitators Scheich Fares Abbad in der Lesart Hafs an Asim.',
     },
   },
   'reciter-ghamdi': {
@@ -937,14 +1151,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ سعد الغامدی ریڈیو',
       tr: 'Şeyh Saad el-Ğâmidî Radyosu',
       fr: 'Radio Cheikh Saad Al-Ghamdi',
+      it: 'Radio dello sceicco Saad Al-Ghamdi',
+      de: 'Radio von Scheich Saad Al-Ghamdi',
     },
-    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses' },
+    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses', it: 'Recitazioni riverenti', de: 'Ehrfürchtige Rezitationen' },
     description: {
       ar: 'بث مباشر على مدار 24 ساعة للقرآن الكريم كاملاً بصوت الشيخ سعد الغامدي.',
       en: '24/7 live stream of the complete Holy Quran recited by Sheikh Saad Al-Ghamdi.',
       ur: 'شیخ سعد الغامدی کی آواز میں مکمل قرآن کریم کی 24 گھنٹے براہِ راست نشریات۔',
       tr: 'Şeyh Saad el-Ğâmidî’nin sesinden 24 saat kesintisiz Kur’an-ı Kerim canlı yayını.',
       fr: 'Diffusion en direct 24h/24 du Saint Coran complet récité par Cheikh Saad Al-Ghamdi.',
+      it: 'Streaming in diretta 24 ore su 24 dell’intero Sacro Corano recitato dallo sceicco Saad Al-Ghamdi.',
+      de: '24/7-Livestream des vollständigen Heiligen Korans, rezitiert von Scheich Saad Al-Ghamdi.',
     },
   },
   'reciter-qatami': {
@@ -954,14 +1172,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ ناصر القطامی ریڈیو',
       tr: 'Şeyh Nâsır el-Katâmî Radyosu',
       fr: 'Radio Cheikh Nasser Al-Qatami',
+      it: 'Radio dello sceicco Nasser Al-Qatami',
+      de: 'Radio von Scheich Nasser Al-Qatami',
     },
-    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses' },
+    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses', it: 'Recitazioni riverenti', de: 'Ehrfürchtige Rezitationen' },
     description: {
       ar: 'تلاوات صلوات القيام والتراويح الخاشعة والباكية بصوت الشيخ ناصر القطامي.',
       en: 'Deeply moving Qiyam and Taraweeh night prayer recitations by Sheikh Nasser Al-Qatami.',
       ur: 'قیام اللیل اور تراویح کی پُرخشوع و رقت انگیز تلاوتیں، شیخ ناصر القطامی کی آواز میں۔',
       tr: 'Şeyh Nâsır el-Katâmî’den teheccüd ve teravih namazlarının huşû dolu tilavetleri.',
       fr: 'Récitations émouvantes des prières nocturnes de Qiyam et Tarawih par Cheikh Nasser Al-Qatami.',
+      it: 'Recitazioni profondamente toccanti delle preghiere notturne Qiyam e Tarawih dello sceicco Nasser Al-Qatami.',
+      de: 'Tief bewegende Rezitationen der Nachtgebete Qiyam und Taraweeh von Scheich Nasser Al-Qatami.',
     },
   },
   'reciter-jaber': {
@@ -971,14 +1193,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ علی عبد اللہ جابر ریڈیو',
       tr: 'Şeyh Ali Abdullah Câbir Radyosu',
       fr: 'Radio Cheikh Ali Abdullah Jaber',
+      it: 'Radio dello sceicco Ali Abdullah Jaber',
+      de: 'Radio von Scheich Ali Abdullah Jaber',
     },
-    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées' },
+    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées', it: 'Imam delle due Moschee Sacre', de: 'Imame der beiden Heiligen Moscheen' },
     description: {
       ar: 'تلاوات الحرم المكي الشريف التاريخية والنادرة بصوت إمام المسجد الحرام الشيخ علي جابر رحمه الله.',
       en: 'Historic and rare Masjid Al-Haram recitations by late Imam Sheikh Ali Jaber (may Allah have mercy on him).',
       ur: 'امامِ مسجدِ حرام شیخ علی جابر رحمہ اللہ کی تاریخی اور نادر حرمِ مکی تلاوتیں۔',
       tr: 'Mescid-i Harâm eski imamı merhum Şeyh Ali Câbir’in tarihi ve nadir tilavetleri.',
       fr: 'Récitations historiques et rares de Masjid Al-Haram par le regretté Imam Cheikh Ali Jaber.',
+      it: 'Recitazioni storiche e rare di Masjid Al-Haram del defunto imam sceicco Ali Jaber (che Allah abbia misericordia di lui).',
+      de: 'Historische und seltene Masjid-Al-Haram-Rezitationen des verstorbenen Imams Scheich Ali Jaber (möge Allah ihm barmherzig sein).',
     },
   },
   'reciter-abkar': {
@@ -988,14 +1214,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ ادریس ابکر ریڈیو',
       tr: 'Şeyh İdrîs Ebker Radyosu',
       fr: 'Radio Cheikh Idrees Abkar',
+      it: 'Radio dello sceicco Idrees Abkar',
+      de: 'Radio von Scheich Idrees Abkar',
     },
-    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses' },
+    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses', it: 'Recitazioni riverenti', de: 'Ehrfürchtige Rezitationen' },
     description: {
       ar: 'تلاوات خاشعة ومؤثرة جداً بصوت القارئ الشيخ إدريس أبكر.',
       en: 'Deeply emotional and reverent Quran recitations by Sheikh Idrees Abkar.',
       ur: 'قاری شیخ ادریس ابکر کی آواز میں انتہائی پُراثر اور پُرخشوع تلاوتیں۔',
       tr: 'Karî Şeyh İdrîs Ebker’in sesinden çok etkileyici ve huşû dolu tilavetler.',
       fr: 'Récitations du Coran très émouvantes et pieuses par Cheikh Idrees Abkar.',
+      it: 'Recitazioni coraniche profondamente emozionanti e riverenti dello sceicco Idrees Abkar.',
+      de: 'Tief emotionale und ehrfürchtige Koranrezitationen von Scheich Idrees Abkar.',
     },
   },
   'reciter-ayyub': {
@@ -1005,14 +1235,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ محمد ایوب ریڈیو',
       tr: 'Şeyh Muhammed Eyyûb Radyosu',
       fr: 'Radio Cheikh Muhammad Ayyub',
+      it: 'Radio dello sceicco Muhammad Ayyub',
+      de: 'Radio von Scheich Muhammad Ayyub',
     },
-    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées' },
+    country: { ar: 'أئمة الحرمين', en: 'Imams of Al-Haramain', ur: 'ائمہ حرمین', tr: 'Haremeyn İmamları', fr: 'Imams des Deux Saintes Mosquées', it: 'Imam delle due Moschee Sacre', de: 'Imame der beiden Heiligen Moscheen' },
     description: {
       ar: 'تلاوات محراب المسجد النبوي الشريف الشجية بصوت إمام الحرم النبوي الشيخ محمد أيوب رحمه الله.',
       en: 'Soulful recitations from Al-Masjid an-Nabawi by late Imam Sheikh Muhammad Ayyub.',
       ur: 'امامِ مسجدِ نبوی شیخ محمد ایوب رحمہ اللہ کی آواز میں محرابِ نبوی کی دلنشین تلاوتیں۔',
       tr: 'Mescid-i Nebevî merhum imamı Şeyh Muhammed Eyyûb’un mihrabdan içli tilavetleri.',
       fr: 'Récitations profondes depuis la Mosquée du Prophète par le regretté Imam Cheikh Muhammad Ayyub.',
+      it: 'Recitazioni intense da Al-Masjid an-Nabawi del defunto imam sceicco Muhammad Ayyub.',
+      de: 'Seelenvolle Rezitationen aus der Al-Masjid an-Nabawi vom verstorbenen Imam Scheich Muhammad Ayyub.',
     },
   },
   'reciter-jibreel': {
@@ -1022,14 +1256,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'شیخ محمد جبریل ریڈیو',
       tr: 'Şeyh Muhammed Cibrîl Radyosu',
       fr: 'Radio Cheikh Muhammad Jibreel',
+      it: 'Radio dello sceicco Muhammad Jibreel',
+      de: 'Radio von Scheich Muhammad Jibreel',
     },
-    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses' },
+    country: { ar: 'تلاوات خاشعة', en: 'Reverent Recitations', ur: 'پُرخشوع تلاوتیں', tr: 'Huşû Dolu Tilavetler', fr: 'Récitations pieuses', it: 'Recitazioni riverenti', de: 'Ehrfürchtige Rezitationen' },
     description: {
       ar: 'تلاوات ودعاء ختم القرآن الكريم التاريخية من جامع عمرو بن العاص بصوت الشيخ محمد جبريل.',
       en: 'Historic Quran recitations and Khatm Al-Quran supplications from Amr ibn al-As Mosque by Sheikh Muhammad Jibreel.',
       ur: 'جامع عمرو بن العاص سے شیخ محمد جبریل کی تاریخی تلاوتیں اور دعائے ختمِ قرآن۔',
       tr: 'Amr bin el-Âs Camii’nden Şeyh Muhammed Cibrîl’in tarihi hatim tilavetleri ve duaları.',
       fr: 'Récitations historiques et invocations de clôture du Coran de la mosquée Amr ibn al-As par Cheikh Muhammad Jibreel.',
+      it: 'Recitazioni coraniche storiche e suppliche di Khatm Al-Quran dalla moschea di Amr ibn al-As dello sceicco Muhammad Jibreel.',
+      de: 'Historische Koranrezitationen und Khatm-al-Koran-Bittgebete aus der Amr-ibn-al-As-Moschee von Scheich Muhammad Jibreel.',
     },
   },
   'tafsir-quran': {
@@ -1039,14 +1277,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'تفسیرِ قرآن کریم ریڈیو',
       tr: 'Kur’an-ı Kerim Tefsiri Radyosu',
       fr: 'Radio Tafsir & Exégèse du Coran',
+      it: 'Radio Tafsir ed esegesi del Sacro Corano',
+      de: 'Radio für Tafsir und Exegese des Heiligen Korans',
     },
-    country: { ar: 'علوم القرآن', en: 'Quranic Sciences', ur: 'علومِ قرآن', tr: 'Kur’an İlimleri', fr: 'Sciences du Coran' },
+    country: { ar: 'علوم القرآن', en: 'Quranic Sciences', ur: 'علومِ قرآن', tr: 'Kur’an İlimleri', fr: 'Sciences du Coran', it: 'Scienze coraniche', de: 'Koranwissenschaften' },
     description: {
       ar: 'بث متواصل لشرح وتفسير آيات القرآن الكريم وتدبر معانيها.',
       en: 'Continuous broadcast explaining the verses of the Holy Quran and reflecting on their meanings.',
       ur: 'قرآن کریم کی آیات کی شرح و تفسیر اور معانی پر تدبر کی مسلسل نشریات۔',
       tr: 'Kur’an-ı Kerim ayetlerinin tefsiri, açıklaması ve tefekkürü üzerine kesintisiz yayın.',
       fr: 'Diffusion continue expliquant les versets du Saint Coran et méditant sur leurs significations.',
+      it: 'Trasmissione continua che spiega i versetti del Sacro Corano e riflette sui loro significati.',
+      de: 'Durchgehende Übertragung, die die Verse des Heiligen Korans erklärt und über ihre Bedeutungen nachdenkt.',
     },
   },
   'athkar-sabah-masa': {
@@ -1056,14 +1298,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'صبح و شام اور شب و روز کے اذکار ریڈیو',
       tr: 'Sabah, Akşam ve Günlük Zikirler Radyosu',
       fr: 'Radio Invocations du matin, soir et quotidiennes',
+      it: 'Radio degli adhkar del mattino, della sera e quotidiani',
+      de: 'Radio für Morgen-, Abend- und tägliche Adhkar',
     },
-    country: { ar: 'أذكار وأدعية', en: 'Athkar & Supplications', ur: 'اذکار و دعائیں', tr: 'Zikir ve Dualar', fr: 'Invocations & Douas' },
+    country: { ar: 'أذكار وأدعية', en: 'Athkar & Supplications', ur: 'اذکار و دعائیں', tr: 'Zikir ve Dualar', fr: 'Invocations & Douas', it: 'Adhkar e suppliche', de: 'Adhkar und Bittgebete' },
     description: {
       ar: 'أذكار الصباح والمساء وأدعية اليوم والليلة الصحيحة المأثورة عن النبي ﷺ.',
       en: 'Authentic morning, evening, and daily remembrances narrated from the Prophet ﷺ.',
       ur: 'نبی کریم ﷺ سے ثابت شدہ صحیح صبح و شام کے اذکار اور شب و روز کی دعائیں۔',
       tr: 'Peygamber Efendimiz’den (sav) sahih sabah, akşam ve günlük zikir ve dualar.',
       fr: 'Invocations authentiques du matin, du soir et du quotidien rapportées du Prophète ﷺ.',
+      it: 'Ricordi autentici del mattino, della sera e quotidiani tramandati dal Profeta ﷺ.',
+      de: 'Authentische Morgen-, Abend- und tägliche Gedenkworte, überliefert vom Propheten ﷺ.',
     },
   },
   'roqiah-shariah': {
@@ -1073,14 +1319,18 @@ export const LOCALIZED_RADIOS: Record<string, LocalizedRadioMeta> = {
       ur: 'رقیہ شرعیہ ریڈیو',
       tr: 'Şer’î Rukye Radyosu',
       fr: 'Radio Roqya Chariya',
+      it: 'Radio Ruqyah Shariah',
+      de: 'Radio Ruqyah Scharia',
     },
-    country: { ar: 'شفاء وسكينة', en: 'Healing & Tranquility', ur: 'شفا و سکون', tr: 'Şifa ve Sekînet', fr: 'Guérison & Sérénité' },
+    country: { ar: 'شفاء وسكينة', en: 'Healing & Tranquility', ur: 'شفا و سکون', tr: 'Şifa ve Sekînet', fr: 'Guérison & Sérénité', it: 'Guarigione e serenità', de: 'Heilung und Ruhe' },
     description: {
       ar: 'الرقية الشرعية الكاملة من القرآن الكريم وصحيح السنة النبوية للسكينة والشفاء.',
       en: 'Complete Islamic Ruqyah from the Holy Quran and authentic Sunnah for peace and healing.',
       ur: 'سکون اور شفا کے لیے قرآن کریم اور صحیح سنتِ نبوی سے مکمل رقیہ شرعیہ۔',
       tr: 'Huzur ve şifa için Kur’an-ı Kerim ve sahih Sünnet’ten eksiksiz Şer’î Rukye.',
       fr: 'Roqya légiférée complète tirée du Saint Coran et de la Sunna authentique pour la paix et la guérison.',
+      it: 'Ruqyah islamica completa dal Sacro Corano e dalla Sunna autentica per pace e guarigione.',
+      de: 'Vollständige islamische Ruqyah aus dem Heiligen Koran und der authentischen Sunna für Frieden und Heilung.',
     },
   },
 };
@@ -1112,6 +1362,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'التفسیر المیسر (آسان تفسیر)',
       tr: 'et-Tefsîru’l-Müyesser (Kolaylaştırılmış Tefsir)',
       fr: 'At-Tafsir Al-Muyassar (Simplifié)',
+      it: 'Al-Tafsir Al-Muyassar (Semplificato)',
+      de: 'Al-Tafsir Al-Muyassar (Vereinfacht)',
     },
     author: {
       ar: 'مجمع الملك فهد لطباعة المصحف الشريف',
@@ -1119,6 +1371,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'شاہ فہد قرآن پرنٹنگ کمپلیکس',
       tr: 'Kral Fahd Mushaf Basım Kompleksi',
       fr: 'Complexe du Roi Fahd pour l’impression du Saint Coran',
+      it: 'Complesso del Re Fahd per la stampa del Sacro Corano',
+      de: 'König-Fahd-Komplex für den Druck des Heiligen Korans',
     },
   },
   91: {
@@ -1128,6 +1382,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'تفسیر السعدی',
       tr: 'es-Sa’dî Tefsiri',
       fr: 'Tafsir As-Sa’di',
+      it: 'Tafsir As-Sa’di',
+      de: 'Tafsir As-Sa’di',
     },
     author: {
       ar: 'الشيخ عبد الرحمن بن ناصر السعدي',
@@ -1135,6 +1391,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'شیخ عبد الرحمن بن ناصر السعدی',
       tr: 'Şeyh Abdurrahman bin Nâsır es-Sa’dî',
       fr: 'Cheikh Abdur-Rahman bin Nasir As-Sa’di',
+      it: 'Sceicco Abdur-Rahman bin Nasir As-Sa’di',
+      de: 'Scheich Abdur-Rahman bin Nasir As-Sa’di',
     },
   },
   14: {
@@ -1144,6 +1402,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'تفسیر ابن کثیر',
       tr: 'İbn Kesîr Tefsiri',
       fr: 'Tafsir Ibn Kathir',
+      it: 'Tafsir Ibn Kathir',
+      de: 'Tafsir Ibn Kathir',
     },
     author: {
       ar: 'الإمام الحافظ ابن كثير',
@@ -1151,6 +1411,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'امام حافظ ابن کثیر',
       tr: 'İmam Hafız İbn Kesîr',
       fr: 'Imam Al-Hafiz Ibn Kathir',
+      it: 'Imam Al-Hafiz Ibn Kathir',
+      de: 'Imam Al-Hafiz Ibn Kathir',
     },
   },
   15: {
@@ -1160,6 +1422,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'تفسیر الطبری',
       tr: 'et-Taberî Tefsiri',
       fr: 'Tafsir At-Tabari',
+      it: 'Tafsir At-Tabari',
+      de: 'Tafsir At-Tabari',
     },
     author: {
       ar: 'الإمام محمد بن جرير الطبري',
@@ -1167,6 +1431,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'امام محمد بن جریر الطبری',
       tr: 'İmam Muhammed bin Cerîr et-Taberî',
       fr: 'Imam Muhammad ibn Jarir At-Tabari',
+      it: 'Imam Muhammad ibn Jarir At-Tabari',
+      de: 'Imam Muhammad ibn Jarir At-Tabari',
     },
   },
   90: {
@@ -1176,6 +1442,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'تفسیر القرطبی',
       tr: 'el-Kurtubî Tefsiri',
       fr: 'Tafsir Al-Qurtubi',
+      it: 'Tafsir Al-Qurtubi',
+      de: 'Tafsir Al-Qurtubi',
     },
     author: {
       ar: 'الإمام شمس الدين القرطبي',
@@ -1183,6 +1451,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'امام شمس الدین القرطبی',
       tr: 'İmam Şemseddin el-Kurtubî',
       fr: 'Imam Shamsud-Din Al-Qurtubi',
+      it: 'Imam Shamsud-Din Al-Qurtubi',
+      de: 'Imam Shamsud-Din Al-Qurtubi',
     },
   },
   94: {
@@ -1192,6 +1462,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'تفسیر البغوی',
       tr: 'el-Begavî Tefsiri',
       fr: 'Tafsir Al-Baghawi',
+      it: 'Tafsir Al-Baghawi',
+      de: 'Tafsir Al-Baghawi',
     },
     author: {
       ar: 'الإمام الحسين بن مسعود البغوي',
@@ -1199,6 +1471,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'امام حسین بن مسعود البغوی',
       tr: 'İmam el-Hüseyin bin Mes’ûd el-Begavî',
       fr: 'Imam Al-Husayn ibn Mas’ud Al-Baghawi',
+      it: 'Imam Al-Husayn ibn Mas’ud Al-Baghawi',
+      de: 'Imam Al-Husayn ibn Mas’ud Al-Baghawi',
     },
   },
   93: {
@@ -1208,6 +1482,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'التفسیر الوسیط',
       tr: 'et-Tefsîru’l-Vasît',
       fr: 'Al-Tafsir Al-Wasit',
+      it: 'Al-Tafsir Al-Wasit',
+      de: 'Al-Tafsir Al-Wasit',
     },
     author: {
       ar: 'د. محمد سيد طنطاوي',
@@ -1215,6 +1491,8 @@ export const LOCALIZED_TAFSIRS: Record<number, { name: LocalizedTuple; author: L
       ur: 'ڈاکٹر محمد سید طنطاوی',
       tr: 'Dr. Muhammed Seyyid Tantâvî',
       fr: 'Dr. Muhammad Sayyid Tantawi',
+      it: 'Dott. Muhammad Sayyid Tantawi',
+      de: 'Dr. Muhammad Sayyid Tantawi',
     },
   },
 };
@@ -1240,13 +1518,15 @@ const LOCALIZED_THIKR_META: Record<
   { categoryName: LocalizedTuple; meaning: LocalizedTuple; virtue: LocalizedTuple }
 > = {
   'tasbeeh-azeem': {
-    categoryName: { ar: 'التسبيح', en: 'Tasbeeh (Glorification)', ur: 'تسبیح', tr: 'Tesbih (Yüceltme)', fr: 'Tasbih (Glorification)' },
+    categoryName: { ar: 'التسبيح', en: 'Tasbeeh (Glorification)', ur: 'تسبیح', tr: 'Tesbih (Yüceltme)', fr: 'Tasbih (Glorification)', it: 'Tasbih (Glorificazione)', de: 'Tasbih (Verherrlichung)' },
     meaning: {
       ar: 'سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ',
       en: 'Glory and praise be to my Lord, the Supreme.',
       ur: 'پاک ہے میرا ربِ عظیم اور اس کی حمد ہے۔',
       tr: 'Yüce Rabbimi hamd ile tesbih ve tenzih ederim.',
       fr: 'Gloire et louange à mon Seigneur, l’Immense.',
+      it: 'Gloria e lode al mio Signore, il Supremo.',
+      de: 'Ehre und Lob sei meinem Herrn, dem Erhabenen.',
     },
     virtue: {
       ar: '«سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ - تَعْظِيمٌ لِلَّهِ وَتَنْزِيهٌ لَهُ سُبْحَانَهُ»',
@@ -1254,16 +1534,20 @@ const LOCALIZED_THIKR_META: Record<
       ur: '«سبحان ربی العظیم وبحمدہ» — اللہ سبحانہ وتعالیٰ کی تعظیم اور پاکیزگی کا بیان۔',
       tr: '«Subhâne Rabbiye’l-Azîm ve bihamdihî» — Yüce Allah’ı noksanlıklardan tenzih ve tazim etmektir.',
       fr: '« Subhana Rabbiyal-Azim wa bihamdihi » — Glorifier et exalter Allah le Tout-Puissant.',
+      it: '«Subhana Rabbiyal-Azim wa bihamdihi» — Glorificare ed esaltare Allah l’Onnipotente.',
+      de: '„Subhana Rabbiyal-Azim wa bihamdihi“ — Allah, den Allmächtigen, verherrlichen und preisen.',
     },
   },
   'tawheed-1': {
-    categoryName: { ar: 'التهليل والتوحيد', en: 'Tawheed (Oneness of Allah)', ur: 'تہلیل و توحید', tr: 'Tehîl ve Tevhid', fr: 'Tahlil & Unicité (Tawhid)' },
+    categoryName: { ar: 'التهليل والتوحيد', en: 'Tawheed (Oneness of Allah)', ur: 'تہلیل و توحید', tr: 'Tehîl ve Tevhid', fr: 'Tahlil & Unicité (Tawhid)', it: 'Tawhid (Unicità di Allah)', de: 'Tauhid (Einheit Allahs)' },
     meaning: {
       ar: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
       en: 'None has the right to be worshipped but Allah alone without partner; to Him belongs all sovereignty and praise, and He is Omnipotent over all things.',
       ur: 'اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے اس کا کوئی شریک نہیں، اسی کے لیے بادشاہی اور تمام تعریفیں ہیں، اور وہ ہر چیز پر قادر ہے۔',
       tr: 'Allah’tan başka ilah yoktur; O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır ve O her şeye kadirdir.',
       fr: 'Nulle divinité ne mérite d’être adorée hormis Allah seul sans associé ; à Lui appartient la royauté et la louange, et Il est Omnipotent.',
+      it: 'Nessuno ha il diritto di essere adorato se non Allah solo, senza associati; a Lui appartengono la sovranità e la lode, ed Egli è onnipotente su ogni cosa.',
+      de: 'Niemand hat das Recht, angebetet zu werden, außer Allah allein, ohne Teilhaber; Ihm gehören die Herrschaft und das Lob, und Er ist allmächtig über alle Dinge.',
     },
     virtue: {
       ar: 'قال ﷺ: «خَيْرُ مَا قُلْتُ أَنَا وَالنَّبِيُّونَ مِنْ قَبْلِي: لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ...»',
@@ -1271,16 +1555,20 @@ const LOCALIZED_THIKR_META: Record<
       ur: 'نبی ﷺ نے فرمایا: «سب سے بہترین کلمہ جو میں نے اور مجھ سے پہلے نبیوں نے کہا: لا الہ الا اللہ وحدہ لا شریک لہ...»',
       tr: 'Peygamber ﷺ şöyle buyurdu: «Benim ve benden önceki peygamberlerin söylediği en hayırlı söz: Lâ ilâhe illallâhu vahdehû lâ şerîke leh...»',
       fr: 'Le Prophète ﷺ a dit : « La meilleure parole que j’ai dite ainsi que les Prophètes avant moi est : La ilaha illallahu wahdahu la sharika lah... »',
+      it: 'Il Profeta ﷺ disse: «La migliore supplica che io e i Profeti prima di me abbiamo pronunciato è: La ilaha illallahu wahdahu la sharika lah...»',
+      de: 'Der Prophet ﷺ sagte: „Das beste Bittgebet, das ich und die Propheten vor mir gesprochen haben, ist: La ilaha illallahu wahdahu la sharika lah...“',
     },
   },
   'hawqala-1': {
-    categoryName: { ar: 'الحوقلة', en: 'Hawqalah', ur: 'حوقلہ', tr: 'Havkale', fr: 'Hawqalah' },
+    categoryName: { ar: 'الحوقلة', en: 'Hawqalah', ur: 'حوقلہ', tr: 'Havkale', fr: 'Hawqalah', it: 'Hawqalah', de: 'Hawqalah' },
     meaning: {
       ar: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
       en: 'There is neither might nor power except through Allah.',
       ur: 'نیکی کرنے کی طاقت اور برائی سے بچنے کی قوت صرف اللہ ہی کی توفیق سے ہے۔',
       tr: 'Güç ve kuvvet yalnızca Allah iledir.',
       fr: 'Il n’y a de force ni de puissance que par Allah.',
+      it: 'Non vi è forza né potenza se non per mezzo di Allah.',
+      de: 'Es gibt weder Macht noch Kraft außer durch Allah.',
     },
     virtue: {
       ar: 'قال ﷺ: «أَلَا أَدُلُّكَ عَلَى كَلِمَةٍ هِيَ كَنْزٌ مِنْ كُنُوزِ الْجَنَّةِ؟: لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ»',
@@ -1288,16 +1576,20 @@ const LOCALIZED_THIKR_META: Record<
       ur: 'نبی ﷺ نے فرمایا: «کیا میں تمہیں جنت کے خزانوں میں سے ایک خزانہ نہ بتاؤں؟ لا حول ولا قوۃ الا باللہ»',
       tr: 'Peygamber ﷺ buyurdu: «Sana cennet hazinelerinden bir hazine göstereyim mi? Lâ havle ve lâ kuvvete illâ billâh.»',
       fr: 'Le Prophète ﷺ a dit : « Ne t’indiquerais-je pas un trésor parmi les trésors du Paradis ? La hawla wa la quwwata illa billah. »',
+      it: 'Il Profeta ﷺ disse: «Non vuoi che ti indichi un tesoro tra i tesori del Paradiso? La hawla wa la quwwata illa billah.»',
+      de: 'Der Prophet ﷺ sagte: „Soll ich dich nicht auf einen Schatz unter den Schätzen des Paradieses hinweisen? La hawla wa la quwwata illa billah.“',
     },
   },
   'salawat-nabi': {
-    categoryName: { ar: 'الصلاة على النبي ﷺ', en: 'Salawat upon the Prophet ﷺ', ur: 'درود شریف ﷺ', tr: 'Peygamber Efendimize Salavat ﷺ', fr: 'Salawat sur le Prophète ﷺ' },
+    categoryName: { ar: 'الصلاة على النبي ﷺ', en: 'Salawat upon the Prophet ﷺ', ur: 'درود شریف ﷺ', tr: 'Peygamber Efendimize Salavat ﷺ', fr: 'Salawat sur le Prophète ﷺ', it: 'Salawat sul Profeta ﷺ', de: 'Salawat auf den Propheten ﷺ' },
     meaning: {
       ar: 'صَلِّ عَلَى النَّبِيِّ مُحَمَّد ﷺ',
       en: 'Send peace and blessings upon the Prophet Muhammad ﷺ.',
       ur: 'نبی کریم حضرت محمد ﷺ پر درود و سلام بھیجیں۔',
       tr: 'Peygamberimiz Hz. Muhammed’e (sav) salat ve selam getir.',
       fr: 'Priez et envoyez la paix sur le Prophète Muhammad ﷺ.',
+      it: 'Invia pace e benedizioni sul Profeta Muhammad ﷺ.',
+      de: 'Sende Frieden und Segen auf den Propheten Muhammad ﷺ.',
     },
     virtue: {
       ar: 'قال ﷺ: «مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا»',
@@ -1305,16 +1597,20 @@ const LOCALIZED_THIKR_META: Record<
       ur: 'نبی ﷺ نے فرمایا: «جو مجھ پر ایک بار درود بھیجتا ہے، اللہ اس پر دس رحمتیں نازل فرماتا ہے»',
       tr: 'Peygamber ﷺ buyurdu: «Kim bana bir defa salat getirirse, Allah ona on rahmet eder.»',
       fr: 'Le Prophète ﷺ a dit : « Quiconque prie sur moi une fois, Allah prie sur lui dix fois. »',
+      it: 'Il Profeta ﷺ disse: «Chi invia benedizioni su di me una volta, Allah invierà benedizioni su di lui dieci volte.»',
+      de: 'Der Prophet ﷺ sagte: „Wer einmal Segen auf mich sendet, dem sendet Allah zehnfach Segen.“',
     },
   },
   'tasbeeh-quddoos': {
-    categoryName: { ar: 'التسبيح والتقديس', en: 'Glorifying the Most Holy', ur: 'تسبیح و تقدیس', tr: 'Tesbih ve Takdis', fr: 'Glorification du Très-Saint' },
+    categoryName: { ar: 'التسبيح والتقديس', en: 'Glorifying the Most Holy', ur: 'تسبیح و تقدیس', tr: 'Tesbih ve Takdis', fr: 'Glorification du Très-Saint', it: 'Glorificazione del Santissimo', de: 'Verherrlichung des Allerheiligsten' },
     meaning: {
       ar: 'سُبْحَانَ الْمَلِكِ الْقُدُّوسِ',
       en: 'Glory be to the Sovereign, the Most Holy.',
       ur: 'پاک ہے وہ بادشاہ جو نہایت مقدس ہے۔',
       tr: 'Mülkün sahibi ve her türlü noksanlıktan münezzeh olan Kudüs Allah’ı tesbih ederim.',
       fr: 'Gloire au Souverain, le Très-Saint.',
+      it: 'Gloria al Sovrano, il Santissimo.',
+      de: 'Ehre sei dem Herrscher, dem Allerheiligsten.',
     },
     virtue: {
       ar: '«كَانَ رَسُولُ اللَّهِ ﷺ إِذَا سَلَّمَ مِنَ الْوِتْرِ قَالَ: سُبْحَانَ الْمَلِكِ الْقُدُّوسِ»',
@@ -1322,16 +1618,20 @@ const LOCALIZED_THIKR_META: Record<
       ur: '«رسول اللہ ﷺ جب وتر سے سلام پھیرتے تو فرماتے: سبحان الملک القدوس»',
       tr: '«Resûlullah ﷺ vitir namazından selam verdiğinde: Subhâne’l-Meliki’l-Kuddûs derdi.»',
       fr: '« Lorsque le Messager d’Allah ﷺ achevait la prière du Witr, il disait : Subhanal-Malikil-Quddoos. »',
+      it: '«Quando il Messaggero di Allah ﷺ terminava la preghiera del Witr, diceva: Subhanal-Malikil-Quddoos.»',
+      de: '„Wenn der Gesandte Allahs ﷺ das Witr-Gebet beendet hatte, sagte er: Subhanal-Malikil-Quddoos.“',
     },
   },
   'baqiyat-1': {
-    categoryName: { ar: 'الباقيات الصالحات', en: 'Everlasting Good Deeds', ur: 'باقیاتِ صالحات', tr: 'Bâkiyât-ı Sâlihât', fr: 'Œuvres durables (Baqiyat)' },
+    categoryName: { ar: 'الباقيات الصالحات', en: 'Everlasting Good Deeds', ur: 'باقیاتِ صالحات', tr: 'Bâkiyât-ı Sâlihât', fr: 'Œuvres durables (Baqiyat)', it: 'Opere buone durature', de: 'Bleibende gute Taten' },
     meaning: {
       ar: 'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ',
       en: 'Glory be to Allah, praise be to Allah, there is no god but Allah, and Allah is the Greatest.',
       ur: 'اللہ پاک ہے، تمام تعریف اللہ کے لیے ہے، اور اللہ سب سے بڑا ہے۔',
       tr: 'Allah’ı tesbih ederim, hamd Allah’a mahsustur ve Allah en büyüktür.',
       fr: 'Gloire à Allah, louange à Allah, il n’y a de dieu qu’Allah, et Allah est le Plus Grand.',
+      it: 'Gloria ad Allah, lode ad Allah, non vi è dio se non Allah, e Allah è il Più Grande.',
+      de: 'Ehre sei Allah, Lob sei Allah, es gibt keinen Gott außer Allah, und Allah ist der Größte.',
     },
     virtue: {
       ar: '«أَحَبُّ الْكَلَامِ إِلَى اللَّهِ أَرْبَعٌ: سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ»',
@@ -1339,16 +1639,20 @@ const LOCALIZED_THIKR_META: Record<
       ur: '«اللہ کو سب سے زیادہ محبوب چار کلمات ہیں: سبحان اللہ، الحمد للہ، لا الہ الا اللہ، اور اللہ اکبر»',
       tr: '«Allah’a en sevimli gelen söz dört tanedir: Subhânallâh, Elhamdülillâh, Lâ ilâhe illallâh ve Allâhu Ekber.»',
       fr: '« Les paroles les plus aimées d’Allah sont quatre : SubhanAllah, Alhamdulillah, La ilaha illAllah et Allahu Akbar. »',
+      it: '«Le parole più amate da Allah sono quattro: SubhanAllah, Alhamdulillah, La ilaha illAllah e Allahu Akbar.»',
+      de: '„Die von Allah am meisten geliebten Worte sind vier: SubhanAllah, Alhamdulillah, La ilaha illAllah und Allahu Akbar.“',
     },
   },
   'istighfar-custom': {
-    categoryName: { ar: 'الاستغفار', en: 'Seeking Forgiveness (Istighfar)', ur: 'استغفار', tr: 'İstiğfar (Bağışlanma Dileme)', fr: 'Demande de pardon (Istighfar)' },
+    categoryName: { ar: 'الاستغفار', en: 'Seeking Forgiveness (Istighfar)', ur: 'استغفار', tr: 'İstiğfar (Bağışlanma Dileme)', fr: 'Demande de pardon (Istighfar)', it: 'Chiedere perdono (Istighfar)', de: 'Um Vergebung bitten (Istighfar)' },
     meaning: {
       ar: 'أَسْتَغْفِرُ اللَّهَ',
       en: 'I seek the forgiveness of Allah.',
       ur: 'میں اللہ سے معافی مانگتا ہوں۔',
       tr: 'Allah’tan bağışlanma dilerim.',
       fr: 'Je demande pardon à Allah.',
+      it: 'Chiedo perdono ad Allah.',
+      de: 'Ich bitte Allah um Vergebung.',
     },
     virtue: {
       ar: 'قال ﷺ: «مَنْ لَزِمَ الِاسْتِغْفَارَ جَعَلَ اللَّهُ لَهُ مِنْ كُلِّ ضِيقٍ مَخْرَجًا»',
@@ -1356,6 +1660,8 @@ const LOCALIZED_THIKR_META: Record<
       ur: 'نبی ﷺ نے فرمایا: «جو استغفار کو لازم پکڑ لے، اللہ اس کے لیے ہر تنگی سے نکلنے کا راستہ بنا دیتا ہے»',
       tr: 'Peygamber ﷺ buyurdu: «Kim istiğfara devam ederse, Allah ona her darlıktan bir çıkış yolu açar.»',
       fr: 'Le Prophète ﷺ a dit : « Quiconque persévère dans l’Istighfar, Allah lui accordera une issue à toute détresse. »',
+      it: 'Il Profeta ﷺ disse: «Chi persevera nel chiedere perdono, Allah gli aprirà una via d’uscita da ogni difficoltà.»',
+      de: 'Der Prophet ﷺ sagte: „Wer beharrlich um Vergebung bittet, dem wird Allah einen Ausweg aus jeder Not schaffen.“',
     },
   },
 };
@@ -1380,12 +1686,12 @@ export function getLocalizedThikr(
 }
 
 const LOCALIZED_ATHKAR_INTERVALS: Record<number, LocalizedTuple> = {
-  1: { ar: 'كل دقيقة (للتجربة السريعة)', en: 'Every 1 minute (Quick test)', ur: 'ہر 1 منٹ بعد (فوری تجربہ)', tr: 'Her 1 dakikada (Hızlı test)', fr: 'Toutes les 1 minute (Test rapide)' },
-  5: { ar: 'كل 5 دقائق', en: 'Every 5 minutes', ur: 'ہر 5 منٹ بعد', tr: 'Her 5 dakikada', fr: 'Toutes les 5 minutes' },
-  10: { ar: 'كل 10 دقائق (موصى به)', en: 'Every 10 minutes (Recommended)', ur: 'ہر 10 منٹ بعد (تجویز کردہ)', tr: 'Her 10 dakikada (Önerilen)', fr: 'Toutes les 10 minutes (Recommandé)' },
-  15: { ar: 'كل 15 دقيقة', en: 'Every 15 minutes', ur: 'ہر 15 منٹ بعد', tr: 'Her 15 dakikada', fr: 'Toutes les 15 minutes' },
-  30: { ar: 'كل 30 دقيقة', en: 'Every 30 minutes', ur: 'ہر 30 منٹ بعد', tr: 'Her 30 dakikada', fr: 'Toutes les 30 minutes' },
-  60: { ar: 'كل ساعة', en: 'Every hour', ur: 'ہر گھنٹے بعد', tr: 'Her saatte bir', fr: 'Toutes les heures' },
+  1: { ar: 'كل دقيقة (للتجربة السريعة)', en: 'Every 1 minute (Quick test)', ur: 'ہر 1 منٹ بعد (فوری تجربہ)', tr: 'Her 1 dakikada (Hızlı test)', fr: 'Toutes les 1 minute (Test rapide)', it: 'Ogni 1 minuto (Test rapido)', de: 'Jede 1 Minute (Schnelltest)' },
+  5: { ar: 'كل 5 دقائق', en: 'Every 5 minutes', ur: 'ہر 5 منٹ بعد', tr: 'Her 5 dakikada', fr: 'Toutes les 5 minutes', it: 'Ogni 5 minuti', de: 'Alle 5 Minuten' },
+  10: { ar: 'كل 10 دقائق (موصى به)', en: 'Every 10 minutes (Recommended)', ur: 'ہر 10 منٹ بعد (تجویز کردہ)', tr: 'Her 10 dakikada (Önerilen)', fr: 'Toutes les 10 minutes (Recommandé)', it: 'Ogni 10 minuti (Consigliato)', de: 'Alle 10 Minuten (Empfohlen)' },
+  15: { ar: 'كل 15 دقيقة', en: 'Every 15 minutes', ur: 'ہر 15 منٹ بعد', tr: 'Her 15 dakikada', fr: 'Toutes les 15 minutes', it: 'Ogni 15 minuti', de: 'Alle 15 Minuten' },
+  30: { ar: 'كل 30 دقيقة', en: 'Every 30 minutes', ur: 'ہر 30 منٹ بعد', tr: 'Her 30 dakikada', fr: 'Toutes les 30 minutes', it: 'Ogni 30 minuti', de: 'Alle 30 Minuten' },
+  60: { ar: 'كل ساعة', en: 'Every hour', ur: 'ہر گھنٹے بعد', tr: 'Her saatte bir', fr: 'Toutes les heures', it: 'Ogni ora', de: 'Jede Stunde' },
 };
 
 export function getLocalizedAthkarIntervalLabel(minutes: number, lang: SupportedLanguage): string {
@@ -1393,6 +1699,8 @@ export function getLocalizedAthkarIntervalLabel(minutes: number, lang: Supported
   if (entry) return pickLang(entry, lang);
   if (lang === 'en') return `Every ${minutes} min`;
   if (lang === 'fr') return `Toutes les ${minutes} min`;
+  if (lang === 'it') return `Ogni ${minutes} min`;
+  if (lang === 'de') return `Alle ${minutes} Min.`;
   if (lang === 'ur') return `ہر ${minutes} منٹ`;
   if (lang === 'tr') return `Her ${minutes} dk`;
   return `كل ${minutes} دقيقة`;

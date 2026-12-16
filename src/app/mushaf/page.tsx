@@ -1183,8 +1183,8 @@ function MushafReaderInner() {
                             </span>
                             <span className="px-3 py-1 rounded-full bg-[#C8A85B]/25 text-[#123B2A]">
                               {meta?.revelationPlace === 'makkah'
-                                ? (lang === 'en' ? 'Meccan 🕋' : lang === 'tr' ? 'Mekkî 🕋' : lang === 'ur' ? 'مکی 🕋' : lang === 'fr' ? 'Mecquoise 🕋' : 'مكية 🕋')
-                                : (lang === 'en' ? 'Medinan 🕌' : lang === 'tr' ? 'Medenî 🕌' : lang === 'ur' ? 'مدنی 🕌' : lang === 'fr' ? 'Médinoise 🕌' : 'مدنية 🕌')}
+                                ? (lang === 'en' ? 'Meccan 🕋' : lang === 'tr' ? 'Mekkî 🕋' : lang === 'ur' ? 'مکی 🕋' : lang === 'fr' ? 'Mecquoise 🕋' : lang === 'it' ? 'Meccana 🕋' : lang === 'de' ? 'Mekkanisch 🕋' : 'مكية 🕋')
+                                : (lang === 'en' ? 'Medinan 🕌' : lang === 'tr' ? 'Medenî 🕌' : lang === 'ur' ? 'مدنی 🕌' : lang === 'fr' ? 'Médinoise 🕌' : lang === 'it' ? 'Medinese 🕌' : lang === 'de' ? 'Medinensisch 🕌' : 'مدنية 🕌')}
                             </span>
                             <span className="px-3 py-1 rounded-full bg-[#123B2A]/10 text-[#123B2A]">
                               {meta?.versesCount || group.verses.length} {t('ayah')}
@@ -1675,6 +1675,10 @@ function MushafReaderInner() {
                 ? `سورۃ ${getLocalizedSurahName(surahNum, lang)} شیخ محمد رفعت کی نایاب ریڈیو ریکارڈنگز میں دستیاب نہیں ہے (صرف 31 سورتیں دستیاب ہیں)۔`
                 : lang === 'fr'
                 ? `La sourate ${getLocalizedSurahName(surahNum, lang)} n'est pas disponible dans les archives radio rares de Cheikh Muhammad Rifat (31 sourates disponibles).`
+                : lang === 'it'
+                ? `La sura ${getLocalizedSurahName(surahNum, lang)} non è disponibile nelle rare registrazioni radiofoniche dello Sceicco Muhammad Rifat (sono disponibili solo 31 sure).`
+                : lang === 'de'
+                ? `Sure ${getLocalizedSurahName(surahNum, lang)} ist in den seltenen Radioaufnahmen von Scheich Muhammad Rifat nicht verfügbar (nur 31 Suren sind verfügbar).`
                 : `سورة ${getLocalizedSurahName(surahNum, 'ar')} غير متوفرة ضمن التسجيلات الإذاعية النادرة للشيخ محمد رفعت (متوفر 31 سورة فقط).`;
               alert(localizedRifatMsg);
               return;

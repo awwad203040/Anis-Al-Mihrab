@@ -46,6 +46,10 @@ export default function BlindVoiceAssistantModal({
       ? 'میں سن رہا ہوں... سورۃ یا ریڈیو کا نام بولیں'
       : lang === 'fr'
       ? 'À l’écoute... dites le nom d’une sourate ou radio'
+      : lang === 'it'
+      ? 'In ascolto... pronuncia il nome di una sura o di una radio'
+      : lang === 'de'
+      ? 'Ich höre zu... nennen Sie den Namen einer Sure oder eines Radiosenders'
       : 'أنا أستمع إليك الآن... تفضل بنطق اسم السورة أو الإذاعة'
   );
   const [permissionGranted, setPermissionGranted] = useState<boolean>(true);
@@ -82,6 +86,8 @@ export default function BlindVoiceAssistantModal({
     if (lang === 'tr') return 'Dinliyorum... Bir sure veya radyo adı söyleyin';
     if (lang === 'ur') return 'میں سن رہا ہوں... سورۃ یا ریڈیو کا نام بولیں';
     if (lang === 'fr') return 'À l’écoute... dites le nom d’une sourate ou radio';
+    if (lang === 'it') return 'In ascolto... pronuncia il nome di una sura o di una radio';
+    if (lang === 'de') return 'Ich höre zu... nennen Sie den Namen einer Sure oder eines Radiosenders';
     return 'أنا أستمع إليك الآن... تفضل بنطق اسم السورة أو الإذاعة';
   }, [lang]);
 
@@ -90,6 +96,8 @@ export default function BlindVoiceAssistantModal({
     if (lang === 'tr') return 'Sesli konuşma penceresi açılıyor...';
     if (lang === 'ur') return 'بولنے کے لیے ونڈو کھل رہی ہے...';
     if (lang === 'fr') return 'Ouverture de la saisie vocale...';
+    if (lang === 'it') return 'Apertura dell’input vocale...';
+    if (lang === 'de') return 'Spracheingabe wird geöffnet...';
     return 'جاري فتح نافذة التحدث...';
   }, [lang]);
 
@@ -98,6 +106,8 @@ export default function BlindVoiceAssistantModal({
     if (lang === 'tr') return 'İsteğiniz başarıyla tanındı';
     if (lang === 'ur') return 'آپ کی درخواست کی کامیابی سے شناخت ہو گئی ہے';
     if (lang === 'fr') return 'Votre demande a été reconnue avec succès';
+    if (lang === 'it') return 'La tua richiesta è stata riconosciuta con successo';
+    if (lang === 'de') return 'Ihre Anfrage wurde erfolgreich erkannt';
     return 'تم التعرف على طلبك بنجاح';
   }, [lang]);
 
@@ -156,6 +166,10 @@ export default function BlindVoiceAssistantModal({
             ? 'بات کرنے کے لیے مائیکروفون کی اجازت دیں'
             : lang === 'fr'
             ? 'Veuillez autoriser le microphone pour parler'
+            : lang === 'it'
+            ? 'Consenti l’uso del microfono per parlare'
+            : lang === 'de'
+            ? 'Bitte erlauben Sie das Mikrofon, um zu sprechen'
             : 'يرجى منح صلاحية الميكروفون للتحدث';
           setStatusText(permMsg);
         } else {
@@ -171,25 +185,25 @@ export default function BlindVoiceAssistantModal({
 
     if (!started) {
       setIsListening(false);
-      setStatusText(lang === 'en' ? 'Click microphone to speak' : lang === 'tr' ? 'Konuşmak için mikrofona tıklayın' : lang === 'ur' ? 'بولنے کے لیے مائیکروفون دبائیں' : lang === 'fr' ? 'Appuyez sur le micro pour parler' : 'انقر على الميكروفون للتحدث');
+      setStatusText(lang === 'en' ? 'Click microphone to speak' : lang === 'tr' ? 'Konuşmak için mikrofona tıklayın' : lang === 'ur' ? 'بولنے کے لیے مائیکروفون دبائیں' : lang === 'fr' ? 'Appuyez sur le micro pour parler' : lang === 'it' ? 'Tocca il microfono per parlare' : lang === 'de' ? 'Tippen Sie auf das Mikrofon, um zu sprechen' : 'انقر على الميكروفون للتحدث');
     }
   }, [lang, getListeningPrompt, getOpeningPrompt, getRecognizedPrompt]);
 
   const handleRequestPermission = useCallback(async () => {
     triggerHaptic('tap');
-    const reqMsg = lang === 'en' ? 'Requesting microphone permission...' : lang === 'tr' ? 'Mikrofon izni isteniyor...' : lang === 'ur' ? 'مائیکروفون کی اجازت طلب کی جا رہی ہے...' : lang === 'fr' ? 'Demande d’autorisation du microphone...' : 'جاري طلب صلاحية الميكروفون...';
+    const reqMsg = lang === 'en' ? 'Requesting microphone permission...' : lang === 'tr' ? 'Mikrofon izni isteniyor...' : lang === 'ur' ? 'مائیکروفون کی اجازت طلب کی جا رہی ہے...' : lang === 'fr' ? 'Demande d’autorisation du microphone...' : lang === 'it' ? 'Richiesta di autorizzazione del microfono...' : lang === 'de' ? 'Mikrofonberechtigung wird angefordert...' : 'جاري طلب صلاحية الميكروفون...';
     speakAccessibility(reqMsg);
     const granted = await requestNativeAudioPermission();
     if (granted) {
       setPermissionGranted(true);
       triggerHaptic('success');
-      const actMsg = lang === 'en' ? 'Microphone enabled, listening now...' : lang === 'tr' ? 'Mikrofon etkinleştirildi, dinliyorum...' : lang === 'ur' ? 'مائیکروفون فعال ہو گیا، سن رہا ہوں...' : lang === 'fr' ? 'Microphone activé, à l’écoute...' : 'تم تفعيل الميكروفون بنجاح، أستمع إليك الآن...';
+      const actMsg = lang === 'en' ? 'Microphone enabled, listening now...' : lang === 'tr' ? 'Mikrofon etkinleştirildi, dinliyorum...' : lang === 'ur' ? 'مائیکروفون فعال ہو گیا، سن رہا ہوں...' : lang === 'fr' ? 'Microphone activé, à l’écoute...' : lang === 'it' ? 'Microfono attivo, in ascolto...' : lang === 'de' ? 'Mikrofon aktiviert, ich höre zu...' : 'تم تفعيل الميكروفون بنجاح، أستمع إليك الآن...';
       setStatusText(actMsg);
       speakAccessibility(actMsg, { force: true });
       startListeningSession(true);
     } else {
       setPermissionGranted(false);
-      const denMsg = lang === 'en' ? 'Please enable microphone permission in device settings' : lang === 'tr' ? 'Lütfen cihaz ayarlarından mikrofon iznini etkinleştirin' : lang === 'ur' ? 'براہ کرم ڈیوائس سیٹنگز سے مائیکروفون فعال کریں' : lang === 'fr' ? 'Veuillez activer le microphone dans les paramètres' : 'يرجى تفعيل صلاحية الميكروفون من إعدادات الهاتف';
+      const denMsg = lang === 'en' ? 'Please enable microphone permission in device settings' : lang === 'tr' ? 'Lütfen cihaz ayarlarından mikrofon iznini etkinleştirin' : lang === 'ur' ? 'براہ کرم ڈیوائس سیٹنگز سے مائیکروفون فعال کریں' : lang === 'fr' ? 'Veuillez activer le microphone dans les paramètres' : lang === 'it' ? 'Attiva l’autorizzazione del microfono nelle impostazioni del dispositivo' : lang === 'de' ? 'Bitte aktivieren Sie die Mikrofonberechtigung in den Geräteeinstellungen' : 'يرجى تفعيل صلاحية الميكروفون من إعدادات الهاتف';
       setStatusText(denMsg);
       speakAccessibility(denMsg);
       await openNativeAppSettings();
@@ -209,6 +223,10 @@ export default function BlindVoiceAssistantModal({
         ? 'نابینا افراد کے لیے صوتی معاون کھول دیا گیا ہے'
         : lang === 'fr'
         ? 'Assistant vocal pour non-voyants ouvert'
+        : lang === 'it'
+        ? 'Assistente vocale per non vedenti aperto'
+        : lang === 'de'
+        ? 'Sprachassistent für Blinde geöffnet'
         : 'تم فتح المساعد الصوتي للمكفوفين';
       const greetingSpeech = lang === 'en'
         ? 'Voice assistant: please speak a Surah or Quran Radio name'
@@ -218,6 +236,10 @@ export default function BlindVoiceAssistantModal({
         ? 'صوتی معاون: برائے مہربانی سورۃ یا قرآن ریڈیو کا نام بولیں'
         : lang === 'fr'
         ? 'Assistant vocal : veuillez dire le nom d’une sourate ou radio'
+        : lang === 'it'
+        ? 'Assistente vocale: pronuncia il nome di una sura o di una radio del Corano'
+        : lang === 'de'
+        ? 'Sprachassistent: Bitte nennen Sie den Namen einer Sure oder eines Koranradios'
         : 'المساعد الصوتي، تفضل بنطق اسم السورة أو إذاعة القرآن الكريم';
 
       announceToScreenReader(openAnnouncement, true);
@@ -237,6 +259,10 @@ export default function BlindVoiceAssistantModal({
             ? 'مائیکروفون چلانے کے لیے براہ کرم اجازت دینے والے بٹن پر کلک کریں'
             : lang === 'fr'
             ? 'Veuillez appuyer sur Autoriser pour activer le microphone'
+            : lang === 'it'
+            ? 'Tocca Consenti per attivare il microfono'
+            : lang === 'de'
+            ? 'Bitte tippen Sie auf Zulassen, um das Mikrofon zu aktivieren'
             : 'يرجى النقر على زر منح الصلاحية لتشغيل الميكروفون';
           setStatusText(permReq);
           speakAccessibility(permReq, { force: true });
@@ -290,12 +316,16 @@ export default function BlindVoiceAssistantModal({
     ? ['سورۃ الکہف', 'مصر قرآن ریڈیو', 'سعودی قرآن ریڈیو', 'سورۃ یس قاری عفاسی', 'قرآن ریڈیو', 'میں کہاں رکا تھا']
     : lang === 'fr'
     ? ['Sourate Al-Kahf', 'Radio Coran Égypte', 'Radio Coran Arabie', 'Sourate Ya-Sin par Alafasy', 'Radios du Coran', 'Où me suis-je arrêté']
+    : lang === 'it'
+    ? ['Sura Al-Kahf', 'Radio Corano Egitto', 'Radio Corano Arabia Saudita', 'Sura Ya-Sin di Alafasy', 'Radio del Corano', 'Dove mi ero fermato']
+    : lang === 'de'
+    ? ['Sure Al-Kahf', 'Koranradio Ägypten', 'Koranradio Saudi-Arabien', 'Sure Ya-Sin von Alafasy', 'Koranradios', 'Wo habe ich aufgehört']
     : ['سورة الكهف', 'إذاعة القرآن الكريم مصر', 'إذاعة السعودية', 'سورة يس بصوت العفاسي', 'إذاعات القرآن الكريم', 'أين توقفت'];
 
   const handleSampleClick = (cmd: string) => {
     stopVoiceListening();
     triggerHaptic('tap');
-    const reqPrompt = lang === 'en' ? `Requesting: ${cmd}` : lang === 'tr' ? `İsteniyor: ${cmd}` : lang === 'ur' ? `درخواست کی جا رہی ہے: ${cmd}` : lang === 'fr' ? `Demande : ${cmd}` : `جاري طلب: ${cmd}`;
+    const reqPrompt = lang === 'en' ? `Requesting: ${cmd}` : lang === 'tr' ? `İsteniyor: ${cmd}` : lang === 'ur' ? `درخواست کی جا رہی ہے: ${cmd}` : lang === 'fr' ? `Demande : ${cmd}` : lang === 'it' ? `Richiesta: ${cmd}` : lang === 'de' ? `Anfrage: ${cmd}` : `جاري طلب: ${cmd}`;
     speakAccessibility(reqPrompt, { force: true });
     // Parse sample directly
     import('@/lib/voice-command-engine').then(({ parseVoiceCommand }) => {
@@ -396,6 +426,10 @@ export default function BlindVoiceAssistantModal({
                 ? 'مثال کے طور پر بولیں: "سورۃ الکہف" یا "مصر قرآن ریڈیو" یا "قرآن ریڈیو"'
                 : lang === 'fr'
                 ? 'Dites par exemple : « Sourate Al-Kahf » ou « Radio Coran Égypte »'
+                : lang === 'it'
+                ? 'Di’ ad esempio: «Sura Al-Kahf» oppure «Radio Corano Egitto» oppure «Radio del Corano»'
+                : lang === 'de'
+                ? 'Sagen Sie zum Beispiel: „Sure Al-Kahf“ oder „Koranradio Ägypten“ oder „Koranradios“'
                 : 'قل مثلاً: «سورة الكهف» أو «إذاعة القرآن الكريم مصر» أو «إذاعات القرآن»'}
             </p>
           )}
@@ -478,6 +512,10 @@ export default function BlindVoiceAssistantModal({
                 ? 'آپ کے فون میں وائس میچ کی ترتیبات کھولی جا رہی ہیں...'
                 : lang === 'fr'
                 ? 'Ouverture des paramètres Voice Match sur votre téléphone...'
+                : lang === 'it'
+                ? 'Apertura delle impostazioni Voice Match sul tuo telefono...'
+                : lang === 'de'
+                ? 'Voice-Match-Einstellungen auf Ihrem Telefon werden geöffnet...'
                 : 'جاري فتح إعدادات بصمة الصوت في هاتفك...';
               speakAccessibility(voiceMatchMsg, { force: true });
               await requestNativeAudioPermission().catch(() => false);
@@ -511,6 +549,10 @@ export default function BlindVoiceAssistantModal({
                     ? 'ایپ کھلنے پر صوتی معاون کا آغاز فعال ہو گیا ہے'
                     : lang === 'fr'
                     ? 'Assistant vocal activé au démarrage'
+                    : lang === 'it'
+                    ? 'Assistente vocale all’avvio attivato'
+                    : lang === 'de'
+                    ? 'Sprachassistent beim Start aktiviert'
                     : 'تم تفعيل فتح المساعد الصوتي تلقائياً عند تشغيل التطبيق')
                 : (lang === 'en'
                     ? 'Auto launch disabled'
@@ -520,6 +562,10 @@ export default function BlindVoiceAssistantModal({
                     ? 'خودکار آغاز غیر فعال ہو گیا ہے'
                     : lang === 'fr'
                     ? 'Ouverture automatique désactivée'
+                    : lang === 'it'
+                    ? 'Avvio automatico disattivato'
+                    : lang === 'de'
+                    ? 'Automatischer Start deaktiviert'
                     : 'تم إيقاف الفتح التلقائي');
               speakAccessibility(autoLaunchMsg, { force: true });
             }}

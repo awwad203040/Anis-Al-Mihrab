@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-type TranslationLang = 'en' | 'fr' | 'tr' | 'ur';
+type TranslationLang = 'en' | 'fr' | 'tr' | 'ur' | 'it' | 'de';
 
 interface EditionConfig {
   edition: string;
@@ -33,6 +33,18 @@ const EDITIONS: Record<TranslationLang, EditionConfig> = {
     qfResourceId: 234,
     translatorName: 'فتح محمد جالندھری',
     dir: 'rtl',
+  },
+  it: {
+    edition: 'it.piccardo',
+    qfResourceId: 153,
+    translatorName: 'Hamza Roberto Piccardo',
+    dir: 'ltr',
+  },
+  de: {
+    edition: 'de.bubenheim',
+    qfResourceId: 27,
+    translatorName: 'Frank Bubenheim & Nadeem Elyas',
+    dir: 'ltr',
   },
 };
 

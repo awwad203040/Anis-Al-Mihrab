@@ -17,6 +17,9 @@ interface PillarsOfIslamModalProps {
 export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamModalProps) {
   const { lang } = useTranslation();
   const isFr = lang === 'fr';
+  const isIt = lang === 'it';
+  const isDe = lang === 'de';
+  const isLtr = isFr || isIt || isDe;
   const [selectedPillarId, setSelectedPillarId] = useState<IslamPillar['id'] | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -59,7 +62,7 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
       aria-labelledby="pillars-islam-title"
       className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-1.5 sm:p-4 overflow-y-auto animate-in fade-in"
       onClick={onClose}
-      dir={isFr ? 'ltr' : 'rtl'}
+      dir={isLtr ? 'ltr' : 'rtl'}
     >
       <div
         ref={scrollContainerRef}
@@ -79,12 +82,16 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
               <h2
                 id="pillars-islam-title"
                 className="text-xl sm:text-2xl font-black text-[#F7EED8] truncate"
-                style={{ fontFamily: isFr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
+                style={{ fontFamily: isLtr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
               >
                 {selectedPillar
                   ? `${selectedPillar.numberLabel}: ${selectedPillar.title}`
                   : isFr
                   ? 'Piliers de l’Islam'
+                  : isIt
+                  ? 'Pilastri dell’Islam'
+                  : isDe
+                  ? 'Säulen des Islam'
                   : 'أركان الإسلام'}
               </h2>
               <p className="text-xs sm:text-sm text-[#C8A85B] font-bold truncate">
@@ -92,6 +99,10 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
                   ? selectedPillar.fullTitle
                   : isFr
                   ? 'Les 5 Piliers • Règles islamiques & Sources fiables'
+                  : isIt
+                  ? 'I 5 pilastri • Regole islamiche e fonti affidabili'
+                  : isDe
+                  ? 'Die 5 Säulen • Islamische Regeln und vertrauenswürdige Quellen'
                   : 'الأركان الخمسة • الأحكام الشرعية والروابط الموثوقة'}
               </p>
             </div>
@@ -103,16 +114,16 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
                 type="button"
                 onClick={handleBackToPillars}
                 className="px-3 py-1.5 rounded-full bg-[#C8A85B]/25 hover:bg-[#C8A85B]/40 text-[#F5D88A] border border-[#C8A85B]/60 text-xs sm:text-sm font-black cursor-pointer transition active:scale-95 flex items-center gap-1"
-                title={isFr ? 'Retour aux cinq piliers' : 'العودة إلى النوافذ الخمس'}
+                title={isFr ? 'Retour aux cinq piliers' : isIt ? 'Torna ai cinque pilastri' : isDe ? 'Zurück zu den fünf Säulen' : 'العودة إلى النوافذ الخمس'}
               >
-                <span>{isFr ? '←' : '→'}</span>
-                <span>{isFr ? 'Piliers' : 'الأركان'}</span>
+                <span>{isLtr ? '←' : '→'}</span>
+                <span>{isFr ? 'Piliers' : isIt ? 'Pilastri' : isDe ? 'Säulen' : 'الأركان'}</span>
               </button>
             )}
             <button
               type="button"
               onClick={onClose}
-              aria-label={isFr ? 'Fermer' : 'إغلاق'}
+              aria-label={isFr ? 'Fermer' : isIt ? 'Chiudi' : isDe ? 'Schließen' : 'إغلاق'}
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer text-sm sm:text-base font-black transition active:scale-95"
             >
               ✕
@@ -127,7 +138,7 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
             <div className="bg-gradient-to-br from-[#184E38] via-[#0E3827] to-[#0A261B] p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-[#C8A85B]/65 shadow-inner text-center shrink-0">
               <p
                 className="text-[15px] sm:text-lg font-extrabold text-[#F7EED8] leading-snug sm:leading-relaxed"
-                style={{ fontFamily: isFr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
+                style={{ fontFamily: isLtr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
               >
                 {hadith.text}
               </p>
@@ -144,7 +155,7 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
                   type="button"
                   onClick={() => handleSelectPillar(pillar.id)}
                   className={`group relative flex flex-col justify-between p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border-2 border-[#C8A85B] hover:scale-[1.015] active:scale-[0.98] transition-all shadow-md hover:shadow-xl cursor-pointer ${
-                    isFr ? 'text-left' : 'text-right'
+                    isLtr ? 'text-left' : 'text-right'
                   } overflow-hidden ${
                     idx === 4 ? 'col-span-2' : ''
                   }`}
@@ -160,14 +171,14 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
                       </span>
                     </div>
                     <span className="text-[10px] sm:text-xs font-black text-[#123B2A] bg-[#C8A85B]/30 px-2 py-0.5 rounded-full border border-[#C8A85B]/60 whitespace-nowrap">
-                      {isFr ? 'Règles →' : 'الأحكام ←'}
+                      {isFr ? 'Règles →' : isIt ? 'Regole →' : isDe ? 'Regeln →' : 'الأحكام ←'}
                     </span>
                   </div>
 
                   <div className="my-auto">
                     <h3
                       className="text-lg sm:text-xl font-black text-[#123B2A] leading-tight"
-                      style={{ fontFamily: isFr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
+                      style={{ fontFamily: isLtr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
                     >
                       {pillar.title}
                     </h3>
@@ -212,7 +223,7 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
               </div>
               <p
                 className="text-base sm:text-xl text-[#FFFDF8] leading-loose font-extrabold"
-                style={{ fontFamily: isFr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
+                style={{ fontFamily: isLtr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
               >
                 {selectedPillar.evidenceText}
               </p>
@@ -230,7 +241,7 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
                 >
                   <h3
                     className="text-base sm:text-lg font-black text-[#F5D88A] flex items-center gap-2 mb-2.5 border-b border-[#C8A85B]/25 pb-2"
-                    style={{ fontFamily: isFr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
+                    style={{ fontFamily: isLtr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
                   >
                     <span>{section.icon}</span>
                     <span>{section.title}</span>
@@ -257,15 +268,19 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
                   <span className="text-lg">🔗</span>
                   <h3
                     className="text-base sm:text-lg font-black text-[#FFD700]"
-                    style={{ fontFamily: isFr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
+                    style={{ fontFamily: isLtr ? "'Tajawal', sans-serif" : "'Amiri', serif" }}
                   >
                     {isFr
                       ? `Sources islamiques fiables : ${selectedPillar.title}`
+                      : isIt
+                      ? `Fonti islamiche affidabili: ${selectedPillar.title}`
+                      : isDe
+                      ? `Vertrauenswürdige islamische Quellen: ${selectedPillar.title}`
                       : `مواقع إسلامية موثوقة لأحكام ${selectedPillar.title}`}
                   </h3>
                 </div>
                 <span className="text-[11px] sm:text-xs bg-emerald-900/90 text-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-500/40 font-black shrink-0">
-                  {isFr ? 'Sources vérifiées' : 'مصادر معتمدة'}
+                  {isFr ? 'Sources vérifiées' : isIt ? 'Fonti verificate' : isDe ? 'Geprüfte Quellen' : 'مصادر معتمدة'}
                 </span>
               </div>
 
@@ -284,7 +299,7 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
                         {link.sourceName}
                       </span>
                       <span className="text-xs sm:text-sm font-black text-[#7A5C1E]">
-                        {isFr ? 'Ouvrir ↗' : 'فتح الموقع ↗'}
+                        {isFr ? 'Ouvrir ↗' : isIt ? 'Apri ↗' : isDe ? 'Öffnen ↗' : 'فتح الموقع ↗'}
                       </span>
                     </div>
                     <div className="text-sm sm:text-base font-black text-[#123B2A] leading-snug">
@@ -306,6 +321,10 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
             >
               {isFr
                 ? '← Retour à la liste des cinq piliers de l’Islam'
+                : isIt
+                ? '← Torna all’elenco dei cinque pilastri dell’Islam'
+                : isDe
+                ? '← Zurück zur Liste der fünf Säulen des Islam'
                 : '→ العودة إلى قائمة أركان الإسلام الخمسة'}
             </button>
           </div>
@@ -320,7 +339,7 @@ export default function PillarsOfIslamModal({ isOpen, onClose }: PillarsOfIslamM
           }}
           className="w-full py-2.5 sm:py-3 rounded-xl font-black text-sm sm:text-base bg-[#C8A85B] text-[#123B2A] hover:bg-[#dfc278] active:scale-[0.99] transition cursor-pointer shadow-md text-center shrink-0 mt-0.5"
         >
-          {isFr ? 'Terminé et fermer' : 'تم وإغلاق'}
+          {isFr ? 'Terminé et fermer' : isIt ? 'Fatto e chiudi' : isDe ? 'Fertig und schließen' : 'تم وإغلاق'}
         </button>
       </div>
     </div>

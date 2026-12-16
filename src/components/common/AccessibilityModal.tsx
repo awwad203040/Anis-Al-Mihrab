@@ -291,6 +291,98 @@ export function AccessibilityModal({
       swipeLabel: 'Glisser à gauche / droite :',
       swipeDesc: 'Passer rapidement à la sourate suivante ou précédente',
     },
+    it: {
+      modalTitle: 'Modalità non vedenti e sura vocale',
+      openAnnounce: 'Finestra delle impostazioni Modalità non vedenti e sura vocale aperta',
+      openSpeak: 'Impostazioni Modalità non vedenti e sura vocale',
+      voiceHeaderBadge: 'Assistente vocale intelligente e sura vocale',
+      voiceSubTitle: 'Pronuncia il nome di una sura, di un recitatore, di una ripetizione o di una radio',
+      blindOn: 'Modalità non vedenti completa attivata; l’assistente vocale si avvierà automaticamente all’apertura',
+      blindOff: 'Modalità non vedenti completa disattivata; l’assistente vocale non si avvierà automaticamente',
+      voiceOn: 'Guida vocale attivata',
+      voiceOff: 'Guida vocale disattivata',
+      hapticOn: 'Feedback aptico attivato',
+      blindTitle: 'Modalità non vedenti completa',
+      blindDesc: 'Attiva la guida vocale intelligente e il feedback aptico a ogni azione',
+      blindAria: 'Attiva/disattiva la modalità non vedenti completa',
+      voiceTitle: 'Guida vocale parlata',
+      voiceDesc: 'Annuncia ad alta voce nomi delle sure, versetti e azioni',
+      cmdTitle: 'Riconoscimento dei comandi vocali',
+      cmdDesc: 'Riproduci o ripeti qualsiasi sura pronunciandone il nome',
+      cmdOn: 'Riconoscimento dei comandi vocali attivato',
+      cmdOff: 'Riconoscimento dei comandi vocali disattivato',
+      hapticTitle: 'Feedback aptico intelligente',
+      hapticDesc: 'Vibrazione leggera per confermare tocchi e interruttori',
+      hapticAria: 'Feedback aptico intelligente',
+      rateLabel: 'Velocità di lettura:',
+      rates: [
+        { label: 'Lento', rate: 0.85 },
+        { label: 'Normale', rate: 1.0 },
+        { label: 'Veloce', rate: 1.2 },
+      ],
+      rateSpeakPrefix: 'Velocità di lettura impostata su',
+      testPhrase: 'Benvenuto in Anis Al-Mihrab. Il lettore vocale funziona chiaramente.',
+      testAria: 'Prova ora la voce',
+      testingBtn: 'Lettura chiara in corso...',
+      testBtn: 'Prova ora la voce (Ascolta)',
+      voiceMatchTitle: 'Avvio a mani libere con Voice Match (Hey Google):',
+      voiceMatchDescPre: 'Quando il telefono è sbloccato, puoi dire:',
+      voiceMatchCmd: 'Hey Google, apri Anis Al-Mihrab',
+      voiceMatchDescPost: 'e l’app si aprirà subito; poi pronuncia il nome di una sura per riprodurla.',
+      voiceMatchOpening: 'Apertura delle impostazioni Voice Match sul telefono...',
+      voiceMatchBtn: 'Attiva Voice Match sul mio telefono con un tocco',
+      gesturesTitle: 'Gesti tattili rapidi:',
+      doubleTapLabel: 'Doppio tocco:',
+      doubleTapDesc: 'Riproduci o metti in pausa la recitazione all’istante',
+      swipeLabel: 'Scorri a sinistra / destra:',
+      swipeDesc: 'Passa rapidamente alla sura successiva o precedente',
+    },
+    de: {
+      modalTitle: 'Modus für Blinde und Sprach-Sure',
+      openAnnounce: 'Einstellungsfenster für den Modus für Blinde und Sprach-Sure geöffnet',
+      openSpeak: 'Einstellungen für den Modus für Blinde und Sprach-Sure',
+      voiceHeaderBadge: 'Intelligenter Sprachassistent und Sprach-Sure',
+      voiceSubTitle: 'Nennen Sie den Namen einer Sure, eines Rezitators, einer Wiederholung oder eines Radiosenders',
+      blindOn: 'Umfassender Modus für Blinde aktiviert; der Sprachassistent startet automatisch beim Öffnen',
+      blindOff: 'Umfassender Modus für Blinde deaktiviert; der Sprachassistent startet nicht automatisch',
+      voiceOn: 'Sprachführung aktiviert',
+      voiceOff: 'Sprachführung deaktiviert',
+      hapticOn: 'Haptisches Feedback aktiviert',
+      blindTitle: 'Umfassender Modus für Blinde',
+      blindDesc: 'Intelligente Sprachführung und haptisches Feedback bei jeder Aktion aktivieren',
+      blindAria: 'Umfassenden Modus für Blinde umschalten',
+      voiceTitle: 'Gesprochene Sprachführung',
+      voiceDesc: 'Liest Surennamen, Verse und Aktionen laut vor',
+      cmdTitle: 'Sprachbefehlserkennung',
+      cmdDesc: 'Spielen oder wiederholen Sie jede Sure, indem Sie ihren Namen aussprechen',
+      cmdOn: 'Sprachbefehlserkennung aktiviert',
+      cmdOff: 'Sprachbefehlserkennung deaktiviert',
+      hapticTitle: 'Intelligentes haptisches Feedback',
+      hapticDesc: 'Sanfte Vibration zur Bestätigung von Tippen und Umschalten',
+      hapticAria: 'Intelligentes haptisches Feedback',
+      rateLabel: 'Sprechgeschwindigkeit:',
+      rates: [
+        { label: 'Langsam', rate: 0.85 },
+        { label: 'Normal', rate: 1.0 },
+        { label: 'Schnell', rate: 1.2 },
+      ],
+      rateSpeakPrefix: 'Sprechgeschwindigkeit eingestellt auf',
+      testPhrase: 'Willkommen bei Anis Al-Mihrab. Der Sprachleser funktioniert deutlich.',
+      testAria: 'Sprache jetzt testen',
+      testingBtn: 'Deutliche Wiedergabe läuft...',
+      testBtn: 'Sprache jetzt testen (Anhören)',
+      voiceMatchTitle: 'Freihändiger Start per Voice Match (Hey Google):',
+      voiceMatchDescPre: 'Wenn Ihr Telefon entsperrt ist, können Sie sagen:',
+      voiceMatchCmd: 'Hey Google, öffne Anis Al-Mihrab',
+      voiceMatchDescPost: 'und die App öffnet sich sofort; nennen Sie dann einen Surennamen, um sie abzuspielen.',
+      voiceMatchOpening: 'Voice-Match-Einstellungen auf Ihrem Telefon werden geöffnet...',
+      voiceMatchBtn: 'Voice Match auf meinem Telefon mit einem Tippen aktivieren',
+      gesturesTitle: 'Schnelle Berührungsgesten:',
+      doubleTapLabel: 'Doppeltippen:',
+      doubleTapDesc: 'Rezitation sofort abspielen oder pausieren',
+      swipeLabel: 'Nach links / rechts wischen:',
+      swipeDesc: 'Schnell zur nächsten oder vorherigen Sure wechseln',
+    },
   }[lang];
 
   const getListeningPrompt = useCallback(() => {
@@ -298,6 +390,8 @@ export function AccessibilityModal({
     if (lang === 'tr') return 'Dinliyorum... Bir sure veya radyo adı söyleyin';
     if (lang === 'ur') return 'میں سن رہا ہوں... سورۃ یا ریڈیو کا نام بولیں';
     if (lang === 'fr') return 'À l’écoute... dites le nom d’une sourate ou radio';
+    if (lang === 'it') return 'In ascolto... pronuncia il nome di una sura o di una radio';
+    if (lang === 'de') return 'Ich höre zu... nennen Sie den Namen einer Sure oder eines Radiosenders';
     return 'أنا أستمع إليك الآن... تفضل بنطق اسم السورة أو الإذاعة';
   }, [lang]);
 
@@ -306,6 +400,8 @@ export function AccessibilityModal({
     if (lang === 'tr') return 'Sesli konuşma penceresi açılıyor...';
     if (lang === 'ur') return 'بولنے کے لیے ونڈو کھل رہی ہے...';
     if (lang === 'fr') return 'Ouverture de la saisie vocale...';
+    if (lang === 'it') return 'Apertura dell’input vocale...';
+    if (lang === 'de') return 'Spracheingabe wird geöffnet...';
     return 'جاري فتح نافذة التحدث...';
   }, [lang]);
 
@@ -314,6 +410,8 @@ export function AccessibilityModal({
     if (lang === 'tr') return 'İsteğiniz başarıyla tanındı';
     if (lang === 'ur') return 'آپ کی درخواست کی کامیابی سے شناخت ہو گئی ہے';
     if (lang === 'fr') return 'Votre demande a été reconnue avec succès';
+    if (lang === 'it') return 'La tua richiesta è stata riconosciuta con successo';
+    if (lang === 'de') return 'Ihre Anfrage wurde erfolgreich erkannt';
     return 'تم التعرف على طلبك بنجاح';
   }, [lang]);
 
@@ -378,6 +476,10 @@ export function AccessibilityModal({
                 ? 'بات کرنے کے لیے مائیکروفون کی اجازت دیں'
                 : lang === 'fr'
                 ? 'Veuillez autoriser le microphone pour parler'
+                : lang === 'it'
+                ? 'Consenti l’uso del microfono per parlare'
+                : lang === 'de'
+                ? 'Bitte erlauben Sie das Mikrofon, um zu sprechen'
                 : 'يرجى منح صلاحية الميكروفون للتحدث';
             setStatusText(permMsg);
           } else {
@@ -402,6 +504,10 @@ export function AccessibilityModal({
             ? 'بولنے کے لیے مائیکروفون دبائیں'
             : lang === 'fr'
             ? 'Appuyez sur le micro pour parler'
+            : lang === 'it'
+            ? 'Tocca il microfono per parlare'
+            : lang === 'de'
+            ? 'Tippen Sie auf das Mikrofon, um zu sprechen'
             : 'انقر على الميكروفون للتحدث'
         );
       }
@@ -420,6 +526,10 @@ export function AccessibilityModal({
         ? 'مائیکروفون کی اجازت طلب کی جا رہی ہے...'
         : lang === 'fr'
         ? 'Demande d’autorisation du microphone...'
+        : lang === 'it'
+        ? 'Richiesta di autorizzazione del microfono...'
+        : lang === 'de'
+        ? 'Mikrofonberechtigung wird angefordert...'
         : 'جاري طلب صلاحية الميكروفون...';
     speakAccessibility(reqMsg);
     const granted = await requestNativeAudioPermission();
@@ -435,6 +545,10 @@ export function AccessibilityModal({
           ? 'مائیکروفون فعال ہو گیا، سن رہا ہوں...'
           : lang === 'fr'
           ? 'Microphone activé, à l’écoute...'
+          : lang === 'it'
+          ? 'Microfono attivo, in ascolto...'
+          : lang === 'de'
+          ? 'Mikrofon aktiviert, ich höre zu...'
           : 'تم تفعيل الميكروفون بنجاح، أستمع إليك الآن...';
       setStatusText(actMsg);
       speakAccessibility(actMsg, { force: true });
@@ -450,6 +564,10 @@ export function AccessibilityModal({
           ? 'براہ کرم ڈیوائس سیٹنگز سے مائیکروفون فعال کریں'
           : lang === 'fr'
           ? 'Veuillez activer l’autorisation du microphone dans les paramètres'
+          : lang === 'it'
+          ? 'Attiva l’autorizzazione del microfono nelle impostazioni del dispositivo'
+          : lang === 'de'
+          ? 'Bitte aktivieren Sie die Mikrofonberechtigung in den Geräteeinstellungen'
           : 'يرجى تفعيل صلاحية الميكروفون من إعدادات الهاتف';
       setStatusText(denMsg);
       speakAccessibility(denMsg);
@@ -480,6 +598,10 @@ export function AccessibilityModal({
             ? 'صوتی معاون: برائے مہربانی سورۃ یا قرآن ریڈیو کا نام بولیں'
             : lang === 'fr'
             ? 'Assistant vocal : veuillez dire le nom d’une sourate ou d’une radio'
+            : lang === 'it'
+            ? 'Assistente vocale: pronuncia il nome di una sura o di una radio del Corano'
+            : lang === 'de'
+            ? 'Sprachassistent: Bitte nennen Sie den Namen einer Sure oder eines Koranradios'
             : 'المساعد الصوتي، تفضل بنطق اسم السورة أو إذاعة القرآن الكريم';
         announceToScreenReader(copy.openAnnounce, true);
         speakAccessibility(greetingSpeech, { force: true });
@@ -498,6 +620,10 @@ export function AccessibilityModal({
                 ? 'مائیکروفون چلانے کے لیے براہ کرم اجازت دینے والے بٹن پر کلک کریں'
                 : lang === 'fr'
                 ? 'Veuillez appuyer sur Autoriser pour activer le microphone'
+                : lang === 'it'
+                ? 'Tocca Consenti per attivare il microfono'
+                : lang === 'de'
+                ? 'Bitte tippen Sie auf Zulassen, um das Mikrofon zu aktivieren'
                 : 'يرجى النقر على زر منح الصلاحية لتشغيل الميكروفون';
             setStatusText(permReq);
             speakAccessibility(permReq, { force: true });
@@ -585,6 +711,10 @@ export function AccessibilityModal({
       ? ['سورۃ الکہف', 'مصر قرآن ریڈیو', 'سعودی قرآن ریڈیو', 'سورۃ یس قاری عفاسی', 'قرآن ریڈیو', 'میں کہاں رکا تھا']
       : lang === 'fr'
       ? ['Sourate Al-Kahf', 'Radio Coran Égypte', 'Radio Coran Arabie', 'Sourate Ya-Sin par Alafasy', 'Radios du Coran', 'Où me suis-je arrêté']
+      : lang === 'it'
+      ? ['Sura Al-Kahf', 'Radio Corano Egitto', 'Radio Corano Arabia Saudita', 'Sura Ya-Sin di Alafasy', 'Radio del Corano', 'Dove mi ero fermato']
+      : lang === 'de'
+      ? ['Sure Al-Kahf', 'Koranradio Ägypten', 'Koranradio Saudi-Arabien', 'Sure Ya-Sin von Alafasy', 'Koranradios', 'Wo habe ich aufgehört']
       : ['سورة الكهف', 'إذاعة القرآن الكريم مصر', 'إذاعة السعودية', 'سورة يس بصوت العفاسي', 'إذاعات القرآن الكريم', 'أين توقفت'];
 
   const handleSampleClick = (cmd: string) => {
@@ -599,6 +729,10 @@ export function AccessibilityModal({
         ? `درخواست کی جا رہی ہے: ${cmd}`
         : lang === 'fr'
         ? `Demande : ${cmd}`
+        : lang === 'it'
+        ? `Richiesta: ${cmd}`
+        : lang === 'de'
+        ? `Anfrage: ${cmd}`
         : `جاري طلب: ${cmd}`;
     speakAccessibility(reqPrompt, { force: true });
     import('@/lib/voice-command-engine').then(({ parseVoiceCommand }) => {
@@ -838,6 +972,10 @@ export function AccessibilityModal({
                   ? 'ایپ کھلنے پر صوتی معاون کا آغاز فعال ہو گیا ہے'
                   : lang === 'fr'
                   ? 'Assistant vocal activé au démarrage'
+                  : lang === 'it'
+                  ? 'Assistente vocale all’avvio attivato'
+                  : lang === 'de'
+                  ? 'Sprachassistent beim Start aktiviert'
                   : 'تم تفعيل فتح المساعد الصوتي تلقائياً عند تشغيل التطبيق'
                 : lang === 'en'
                 ? 'Auto launch disabled'
@@ -847,6 +985,10 @@ export function AccessibilityModal({
                 ? 'خودکار آغاز غیر فعال ہو گیا ہے'
                 : lang === 'fr'
                 ? 'Ouverture automatique désactivée'
+                : lang === 'it'
+                ? 'Avvio automatico disattivato'
+                : lang === 'de'
+                ? 'Automatischer Start deaktiviert'
                 : 'تم إيقاف الفتح التلقائي';
               speakAccessibility(autoLaunchMsg, { force: true });
             }}
@@ -1038,6 +1180,10 @@ export function AccessibilityModal({
                     ? 'Ses ve Asistan ayarları açıldı. Google Asistan → Hey Google ve Voice Match seçeneğini etkinleştirin.'
                     : lang === 'fr'
                     ? 'Paramètres de l’Assistant et saisie vocale ouverts. Sélectionnez Assistant Google → Hey Google et Voice Match pour l’activer.'
+                    : lang === 'it'
+                    ? 'Impostazioni Assistente e input vocale aperte. Seleziona Assistente Google → Hey Google e Voice Match e attivalo.'
+                    : lang === 'de'
+                    ? 'Einstellungen für Assistant und Spracheingabe geöffnet. Wählen Sie Google Assistant → Hey Google & Voice Match und aktivieren Sie es.'
                     : 'تم فتح إعدادات المساعد وبصمة الصوت — اختر مساعد Google ثم فعّل (Hey Google و Voice Match).'}
                 </p>
               ) : (
@@ -1051,6 +1197,10 @@ export function AccessibilityModal({
                     ? 'Telefonunuzda Google uygulaması → Ayarlar → Google Asistan → Hey Google ve Voice Match yolunu izleyerek etkinleştirin.'
                     : lang === 'fr'
                     ? 'Ouvrez l’application Google → Paramètres → Assistant Google → Hey Google et Voice Match pour l’activer.'
+                    : lang === 'it'
+                    ? 'Apri l’app Google → Profilo → Impostazioni → Assistente Google → Hey Google e Voice Match per attivarlo.'
+                    : lang === 'de'
+                    ? 'Öffnen Sie die Google-App → Profil → Einstellungen → Google Assistant → Hey Google & Voice Match, um es zu aktivieren.'
                     : 'افتح تطبيق Google في هاتفك ← الإعدادات ← مساعد Google ← Hey Google و Voice Match لتفعيل بصمة الصوت.'}
                 </p>
               )}

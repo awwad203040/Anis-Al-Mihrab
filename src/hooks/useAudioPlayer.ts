@@ -28,7 +28,7 @@ function getActiveLang(): SupportedLanguage {
     const stored = getStoredLanguage();
     if (stored) return stored;
     const l = localStorage.getItem('noor_language');
-    if (l === 'en' || l === 'ur' || l === 'tr' || l === 'fr') return l;
+    if (l === 'en' || l === 'ur' || l === 'tr' || l === 'fr' || l === 'it' || l === 'de') return l;
   } catch {}
   return 'ar';
 }
@@ -346,6 +346,10 @@ export function useAudioPlayer() {
               ? `آیت ${nextAyah} پر منتقلی (${repeatCount} میں سے پہلا تکرار)`
               : lang === 'fr'
               ? `Passage au verset ${nextAyah} (Répétition 1 sur ${repeatCount})`
+              : lang === 'it'
+              ? `Passaggio al versetto ${nextAyah} (ripetizione 1 di ${repeatCount})`
+              : lang === 'de'
+              ? `Wechsel zu Vers ${nextAyah} (Wiederholung 1 von ${repeatCount})`
               : `الانتقال للآية ${nextAyah} (تكرار 1 من ${repeatCount})`;
             announceToScreenReader(iterMsg);
             const verseKey = `${currentSurah}:${nextAyah}`;
@@ -373,6 +377,10 @@ export function useAudioPlayer() {
             ? 'آیات کا تکرار کامیابی سے مکمل ہوا'
             : lang === 'fr'
             ? 'Répétition des versets terminée avec succès'
+            : lang === 'it'
+            ? 'Ripetizione dei versetti completata con successo'
+            : lang === 'de'
+            ? 'Wiederholung der Verse erfolgreich abgeschlossen'
             : 'اكتمل تكرار الآيات بنجاح';
           announceToScreenReader(completeMsg);
           setState((prev) => ({
@@ -397,7 +405,7 @@ export function useAudioPlayer() {
           setState((prev) => ({ ...prev, currentAyahNumber: nextAyah }));
           triggerHaptic('tap');
           const lang = getActiveLang();
-          announceToScreenReader(lang === 'en' ? `Ayah ${nextAyah}` : lang === 'tr' ? `${nextAyah}. Ayet` : lang === 'ur' ? `آیت ${nextAyah}` : lang === 'fr' ? `Verset ${nextAyah}` : `الآية ${nextAyah}`);
+          announceToScreenReader(lang === 'en' ? `Ayah ${nextAyah}` : lang === 'tr' ? `${nextAyah}. Ayet` : lang === 'ur' ? `آیت ${nextAyah}` : lang === 'fr' ? `Verset ${nextAyah}` : lang === 'it' ? `Versetto ${nextAyah}` : lang === 'de' ? `Vers ${nextAyah}` : `الآية ${nextAyah}`);
           const verseKey = `${currentSurah}:${nextAyah}`;
           const surahName = getLocalizedSurahName(currentSurah, lang);
           const rName = getLocalizedReciterName(currentReciter, lang);
@@ -410,7 +418,7 @@ export function useAudioPlayer() {
           setState((prev) => ({ ...prev, currentAyahNumber: ayahRangeStart }));
           triggerHaptic('repeat');
           const lang = getActiveLang();
-          announceToScreenReader(lang === 'en' ? 'Repeating whole range' : lang === 'tr' ? 'Tüm aralık tekrarlanıyor' : lang === 'ur' ? 'مکمل حصے کا اعادہ' : lang === 'fr' ? 'Répétition de tout le passage' : 'إعادة تكرار كامل المقطع');
+          announceToScreenReader(lang === 'en' ? 'Repeating whole range' : lang === 'tr' ? 'Tüm aralık tekrarlanıyor' : lang === 'ur' ? 'مکمل حصے کا اعادہ' : lang === 'fr' ? 'Répétition de tout le passage' : lang === 'it' ? 'Ripetizione dell’intero intervallo' : lang === 'de' ? 'Gesamten Bereich wiederholen' : 'إعادة تكرار كامل المقطع');
           const verseKey = `${currentSurah}:${ayahRangeStart}`;
           const surahName = getLocalizedSurahName(currentSurah, lang);
           const rName = getLocalizedReciterName(currentReciter, lang);
@@ -437,6 +445,10 @@ export function useAudioPlayer() {
             ? `مکمل حصے کا تکرار: ${nextRemaining} بار باقی`
             : lang === 'fr'
             ? `Répétition du passage : ${nextRemaining} restantes`
+            : lang === 'it'
+            ? `Ripetizione dell’intervallo: ${nextRemaining} rimanenti`
+            : lang === 'de'
+            ? `Bereichswiederholung: noch ${nextRemaining}`
             : `تكرار كامل المقطع: متبقي ${nextRemaining} مرات`;
           announceToScreenReader(repeatLeftMsg);
           const verseKey = `${currentSurah}:${ayahRangeStart}`;
@@ -531,6 +543,10 @@ export function useAudioPlayer() {
           ? `سورۃ ${nextSurahName} پر خودکار منتقلی`
           : lang === 'fr'
           ? `Passage automatique à la sourate ${nextSurahName}`
+          : lang === 'it'
+          ? `Passaggio automatico alla sura ${nextSurahName}`
+          : lang === 'de'
+          ? `Automatischer Wechsel zu Sure ${nextSurahName}`
           : `انتقال تلقائي إلى سورة ${nextSurahName}`;
         announceToScreenReader(transitionMsg);
         try {

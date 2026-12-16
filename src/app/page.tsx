@@ -190,6 +190,10 @@ export default function HomePage() {
         ? `سورۃ ${sName} آیات ${start} تا ${end} کا تکرار شروع ہوا`
         : lang === 'fr'
         ? `Démarrage de la répétition de la sourate ${sName}, versets ${start} à ${end}`
+        : lang === 'it'
+        ? `Avvio della ripetizione della sura ${sName}, versetti da ${start} a ${end}`
+        : lang === 'de'
+        ? `Wiederholung für Sure ${sName}, Verse ${start} bis ${end}, wird gestartet`
         : `بدء ${modeDesc} من سورة ${meta?.name || ''} الآيات ${start} إلى ${end} بعدد ${
             rangeRepeatCount === 999 ? 'مستمر' : rangeRepeatCount
           } مرات`
@@ -284,6 +288,10 @@ export default function HomePage() {
           ? `سورۃ ${sName} شیخ محمد رفعت کے نایاب ریڈیو ریکارڈ میں دستیاب نہیں ہے (صرف 31 سورتیں دستیاب ہیں)۔`
           : lang === 'fr'
           ? `La sourate ${sName} n'est pas disponible dans les archives radio rares de Cheikh Muhammad Rifat (31 sourates disponibles).`
+          : lang === 'it'
+          ? `La sura ${sName} non è disponibile nell’archivio radiofonico raro dello Sceicco Muhammad Rifat (sono disponibili solo 31 sure).`
+          : lang === 'de'
+          ? `Sure ${sName} ist im seltenen Radioarchiv von Scheich Muhammad Rifat nicht verfügbar (nur 31 Suren verfügbar).`
           : `سورة ${sName} غير متوفرة ضمن التسجيلات الإذاعية النادرة للشيخ محمد رفعت (متوفر 31 سورة فقط).`;
       announceToScreenReader(warnMsg);
       alert(warnMsg);

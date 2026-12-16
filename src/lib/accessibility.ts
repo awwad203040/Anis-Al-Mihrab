@@ -104,6 +104,8 @@ const SPEECH_LOCALE_CONFIG: Record<SupportedLanguage, { bcp47: string; prefixes:
   ur: { bcp47: 'ur-PK', prefixes: ['ur', 'hi'], keywords: ['urdu', 'pakistan'] },
   tr: { bcp47: 'tr-TR', prefixes: ['tr'], keywords: ['turkish', 'türk'] },
   fr: { bcp47: 'fr-FR', prefixes: ['fr'], keywords: ['french', 'français', 'france'] },
+  it: { bcp47: 'it-IT', prefixes: ['it'], keywords: ['italian', 'italiano', 'italia'] },
+  de: { bcp47: 'de-DE', prefixes: ['de'], keywords: ['german', 'deutsch', 'deutschland'] },
 };
 
 // Pronunciation tuning for accessible speech
@@ -111,13 +113,13 @@ export function prepareAccessibilitySpeechText(text: string): string {
   if (!text) return '';
   const lang = getStoredLanguage();
   const salawatPhrase =
-    lang === 'en' || lang === 'tr' || lang === 'fr'
+    lang === 'en' || lang === 'tr' || lang === 'fr' || lang === 'it' || lang === 'de'
       ? 'Sallallahu Alayhi Wasallam'
       : lang === 'ur'
         ? 'صلی اللہ علیہ وسلم'
         : 'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمْ';
   const jallaPhrase =
-    lang === 'en' || lang === 'tr' || lang === 'fr'
+    lang === 'en' || lang === 'tr' || lang === 'fr' || lang === 'it' || lang === 'de'
       ? 'Jalla Jalaluhu'
       : lang === 'ur'
         ? 'جل جلالہ'

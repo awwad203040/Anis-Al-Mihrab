@@ -243,6 +243,100 @@ export default function PrivacyPolicyPage() {
         'Si vous avez des questions concernant cette politique de confidentialité ou l’application Anis Al-Mihrab, veuillez nous contacter par e-mail :',
       backHome: 'Retour à la page d’accueil',
     },
+    it: {
+      title: 'Informativa sulla privacy — App Anis Al-Mihrab',
+      subtitle: 'Informativa sulla privacy e protezione dei dati degli utenti',
+      lastUpdated: 'Ultimo aggiornamento: dicembre 2026',
+      introTitle: 'Introduzione e il nostro impegno per la privacy',
+      introText:
+        'Anis Al-Mihrab è un’app islamica completamente gratuita e senza alcuna pubblicità, sviluppata come opera di beneficenza continua (Sadaqah Jariyah) al servizio del Santo Corano e dei musulmani di tutto il mondo. Ci impegniamo pienamente a proteggere la privacy e la sicurezza dei nostri utenti e a essere completamente trasparenti riguardo al trattamento dei dati.',
+      dataTitle: 'Raccolta e utilizzo dei dati',
+      dataHighlight: 'Non raccogliamo, condividiamo, tracciamo né vendiamo alcun dato personale o informazione che possa identificare l’utente, in nessun caso.',
+      dataItems: [
+        'Progresso di lettura e segnalibri: la tua posizione di lettura, il segnalibro della Khatmah e le tue note personali sono memorizzati esclusivamente in locale sul tuo dispositivo (LocalStorage / IndexedDB) e non vengono mai caricati su alcun server esterno.',
+        'Audio e pagine offline: quando scarichi pagine del Corano o recitazioni audio per l’uso offline, i file vengono memorizzati esclusivamente in locale sul tuo dispositivo.',
+      ],
+      permsTitle: 'Autorizzazioni richieste e loro scopo',
+      perms: [
+        {
+          name: '1. Accesso a Internet (INTERNET & ACCESS_NETWORK_STATE):',
+          desc: 'Utilizzato esclusivamente per riprodurre in streaming le recitazioni del Santo Corano da fonti ufficiali verificate, trasmettere le stazioni radio coraniche in diretta e recuperare le pagine del Mushaf.',
+        },
+        {
+          name: '2. Servizio in primo piano e audio in background (FOREGROUND_SERVICE & WAKE_LOCK):',
+          desc: 'Utilizzato per consentire la riproduzione continua delle recitazioni del Corano, delle stazioni radio e degli Athkar del mattino e della sera quando lo schermo è bloccato o durante il multitasking.',
+        },
+        {
+          name: '3. Notifiche e sveglie esatte (POST_NOTIFICATIONS & SCHEDULE_EXACT_ALARM):',
+          desc: 'Utilizzato per programmare notifiche precise dell’Adhan e degli orari di preghiera, avvisi per gli Athkar del mattino e della sera e promemoria per la Sura Al-Kahf il venerdì.',
+        },
+        {
+          name: '4. Microfono (RECORD_AUDIO - Facoltativo):',
+          desc: 'Utilizzato solo quando attivi l’assistente vocale per non vedenti per cercare le Sure con la tua voce o per esercitarti nella recitazione. L’audio viene elaborato sul dispositivo in tempo reale; nessuna registrazione viene memorizzata o inviata a server remoti.',
+        },
+        {
+          name: '5. Posizione (ACCESS_FINE_LOCATION & ACCESS_COARSE_LOCATION - Facoltativo):',
+          desc: 'Utilizzata solo su tua richiesta per calcolare orari di preghiera accurati per la tua città e determinare la direzione della Qibla. L’elaborazione avviene sul tuo dispositivo; la tua posizione non viene mai raccolta, memorizzata o condivisa con nessuno.',
+        },
+      ],
+      childrenTitle: 'Privacy dei bambini (Conforme al COPPA)',
+      childrenText:
+        'Anis Al-Mihrab è completamente sicuro e adatto a tutte le età, compresi i bambini e le famiglie. Non contiene pubblicità, non raccoglie dati personali e rispetta pienamente le norme sulla privacy online dei minori.',
+      securityTitle: 'Servizi di terze parti e sicurezza',
+      securityText:
+        'L’applicazione si affida a fonti islamiche affidabili e verificate senza scopo di lucro, tra cui il Complesso Re Fahd per la stampa del Santo Corano, Quran Foundation ed EveryAyah. Tutte le comunicazioni di rete sono crittografate tramite protocolli HTTPS sicuri.',
+      contactTitle: 'Contatti e richieste',
+      contactText:
+        'Se hai domande o commenti su questa Informativa sulla privacy o su Anis Al-Mihrab, contattaci via e-mail:',
+      backHome: 'Torna alla pagina principale',
+    },
+    de: {
+      title: 'Datenschutzerklärung — Anis Al-Mihrab App',
+      subtitle: 'Datenschutzerklärung und Schutz der Nutzerdaten',
+      lastUpdated: 'Zuletzt aktualisiert: Dezember 2026',
+      introTitle: 'Einführung und unser Bekenntnis zum Datenschutz',
+      introText:
+        'Anis Al-Mihrab ist eine zu 100 % kostenlose islamische App ganz ohne Werbung, die als fortlaufende Wohltätigkeit (Sadaqah Jariyah) im Dienst des Heiligen Korans und der Muslime weltweit entwickelt wurde. Wir verpflichten uns uneingeschränkt, die Privatsphäre und Sicherheit unserer Nutzer zu schützen und beim Umgang mit Daten vollständig transparent zu sein.',
+      dataTitle: 'Datenerhebung und -verwendung',
+      dataHighlight: 'Wir erheben, teilen, verfolgen oder verkaufen keinerlei personenbezogene Daten oder persönlich identifizierbare Informationen.',
+      dataItems: [
+        'Lesefortschritt und Lesezeichen: Ihre Leseposition, Ihr Khatmah-Lesezeichen und Ihre persönlichen Notizen werden nur lokal auf Ihrem Gerät gespeichert (LocalStorage / IndexedDB) und niemals auf einen externen Server hochgeladen.',
+        'Offline-Audio und -Seiten: Wenn Sie Koranseiten oder Audio-Rezitationen für die Offline-Nutzung herunterladen, werden die Dateien nur lokal auf Ihrem Gerät gespeichert.',
+      ],
+      permsTitle: 'Angeforderte Berechtigungen und ihr Zweck',
+      perms: [
+        {
+          name: '1. Internetzugang (INTERNET & ACCESS_NETWORK_STATE):',
+          desc: 'Wird ausschließlich verwendet, um Rezitationen des Heiligen Korans von geprüften offiziellen Quellen zu streamen, Live-Koranradiosender zu übertragen und Mushaf-Seiten abzurufen.',
+        },
+        {
+          name: '2. Vordergrunddienst und Hintergrund-Audio (FOREGROUND_SERVICE & WAKE_LOCK):',
+          desc: 'Wird verwendet, um die ununterbrochene Wiedergabe von Koranrezitationen, Radiosendern und Morgen- und Abend-Athkar zu ermöglichen, wenn Ihr Bildschirm gesperrt ist oder während Sie andere Apps nutzen.',
+        },
+        {
+          name: '3. Benachrichtigungen und genaue Wecker (POST_NOTIFICATIONS & SCHEDULE_EXACT_ALARM):',
+          desc: 'Wird verwendet, um genaue Adhan-Benachrichtigungen zu den Gebetszeiten, Hinweise auf Morgen- und Abend-Athkar und Erinnerungen an die Sure Al-Kahf am Freitag zu planen.',
+        },
+        {
+          name: '4. Mikrofon (RECORD_AUDIO - Optional):',
+          desc: 'Wird nur verwendet, wenn Sie den Sprachassistenten für Blinde aktivieren, um Suren mit Ihrer Stimme zu suchen, oder zum Üben der Rezitation. Audio wird in Echtzeit auf dem Gerät verarbeitet; es werden keine Aufnahmen gespeichert oder an entfernte Server gesendet.',
+        },
+        {
+          name: '5. Standort (ACCESS_FINE_LOCATION & ACCESS_COARSE_LOCATION - Optional):',
+          desc: 'Wird nur auf Ihre Anfrage hin verwendet, um genaue Gebetszeiten für Ihre Stadt zu berechnen und die Qibla-Richtung zu bestimmen. Die Verarbeitung erfolgt auf Ihrem Gerät; Ihr Standort wird niemals erhoben, gespeichert oder mit jemandem geteilt.',
+        },
+      ],
+      childrenTitle: 'Datenschutz für Kinder (COPPA-konform)',
+      childrenText:
+        'Anis Al-Mihrab ist für alle Altersgruppen, einschließlich Kinder und Familien, völlig sicher und geeignet. Die App enthält keine Werbung, erhebt keine personenbezogenen Daten und entspricht vollständig den Standards zum Online-Datenschutz von Kindern.',
+      securityTitle: 'Dienste Dritter und Sicherheit',
+      securityText:
+        'Die Anwendung stützt sich auf vertrauenswürdige, geprüfte islamische Non-Profit-Quellen, darunter den König-Fahd-Komplex für den Druck des Heiligen Korans, die Quran Foundation und EveryAyah. Sämtliche Netzwerkkommunikation ist über sichere HTTPS-Protokolle verschlüsselt.',
+      contactTitle: 'Kontakt und Anfragen',
+      contactText:
+        'Wenn Sie Fragen oder Rückmeldungen zu dieser Datenschutzerklärung oder zu Anis Al-Mihrab haben, kontaktieren Sie uns bitte per E-Mail:',
+      backHome: 'Zurück zur Startseite',
+    },
   };
 
   const current = content[lang] || content.ar;
@@ -253,6 +347,8 @@ export default function PrivacyPolicyPage() {
     { code: 'ur' as const, label: 'اردو' },
     { code: 'tr' as const, label: 'Türkçe' },
     { code: 'fr' as const, label: 'Français' },
+    { code: 'it' as const, label: 'Italiano' },
+    { code: 'de' as const, label: 'Deutsch' },
   ];
 
   return (

@@ -63,6 +63,10 @@ export default function AutoAthkarModal({
         ? '⏳ بیٹری آپٹیمائزیشن کی ترتیبات کھولی جا رہی ہیں...'
         : lang === 'fr'
         ? '⏳ Ouverture des paramètres d’optimisation de batterie...'
+        : lang === 'it'
+        ? '⏳ Apertura delle impostazioni di ottimizzazione della batteria...'
+        : lang === 'de'
+        ? '⏳ Einstellungen zur Akkuoptimierung werden geöffnet...'
         : '⏳ جاري فتح إعدادات استثناء البطارية بالجوال...'
     );
     try {
@@ -77,6 +81,10 @@ export default function AutoAthkarModal({
             ? '✅ بیٹری استثناء کی ونڈو کھول دی گئی'
             : lang === 'fr'
             ? '✅ Fenêtre d’exemption de batterie ouverte'
+            : lang === 'it'
+            ? '✅ Finestra di esenzione dalla batteria aperta'
+            : lang === 'de'
+            ? '✅ Fenster für die Akku-Ausnahme geöffnet'
             : '✅ تم فتح نافذة استثناء البطارية بنجاح'
         );
       }, 700);
@@ -90,6 +98,10 @@ export default function AutoAthkarModal({
           ? '❌ ترتیبات کھولنے میں خرابی پیش آگئی'
           : lang === 'fr'
           ? '❌ Erreur lors de l’ouverture des paramètres'
+          : lang === 'it'
+          ? '❌ Errore nell’apertura delle impostazioni'
+          : lang === 'de'
+          ? '❌ Fehler beim Öffnen der Einstellungen'
           : '❌ حدث خطأ أثناء فتح الإعدادات'
       );
     }
@@ -105,6 +117,10 @@ export default function AutoAthkarModal({
         ? '⏳ خودکار آغاز کی ترتیبات کھولی جا رہی ہیں...'
         : lang === 'fr'
         ? '⏳ Ouverture des paramètres de démarrage automatique...'
+        : lang === 'it'
+        ? '⏳ Apertura delle impostazioni di avvio automatico...'
+        : lang === 'de'
+        ? '⏳ Einstellungen für den Autostart werden geöffnet...'
         : '⏳ جاري فتح إعدادات التشغيل التلقائي بالجوال...'
     );
     try {
@@ -119,6 +135,10 @@ export default function AutoAthkarModal({
             ? '✅ خودکار آغاز کی ترتیبات پر بھیج دیا گیا'
             : lang === 'fr'
             ? '✅ Redirigé vers les paramètres de démarrage auto'
+            : lang === 'it'
+            ? '✅ Reindirizzato alle impostazioni di avvio automatico'
+            : lang === 'de'
+            ? '✅ Zu den Autostart-Einstellungen weitergeleitet'
             : '✅ تم توجيهك إلى إعدادات التشغيل التلقائي بنجاح'
         );
       }, 700);
@@ -132,6 +152,10 @@ export default function AutoAthkarModal({
           ? '❌ ترتیبات کھولنے میں خرابی پیش آگئی'
           : lang === 'fr'
           ? '❌ Erreur lors de l’ouverture des paramètres'
+          : lang === 'it'
+          ? '❌ Errore nell’apertura delle impostazioni'
+          : lang === 'de'
+          ? '❌ Fehler beim Öffnen der Einstellungen'
           : '❌ حدث خطأ أثناء فتح الإعدادات'
       );
     }
@@ -278,7 +302,7 @@ export default function AutoAthkarModal({
                   <h3 className="font-extrabold text-sm text-[#123B2A] flex items-center gap-1.5" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                     <span>{t('salawat_unlock_title', 'الصلاة على النبي عند فتح الجوال')}</span>
                     <span className="text-[10px] bg-[#C8A85B]/20 text-[#8C6E28] px-2 py-0.5 rounded-full font-bold">
-                      {lang === 'en' ? 'Al-Shafi feature' : lang === 'tr' ? 'Şafi özelliği' : lang === 'ur' ? 'شفیع جیسی خصوصیت' : lang === 'fr' ? 'Fonctionnalité Al-Chafi' : 'مثل تطبيق الشفيع'}
+                      {lang === 'en' ? 'Al-Shafi feature' : lang === 'tr' ? 'Şafi özelliği' : lang === 'ur' ? 'شفیع جیسی خصوصیت' : lang === 'fr' ? 'Fonctionnalité Al-Chafi' : lang === 'it' ? 'Funzione Al-Shafi' : lang === 'de' ? 'Al-Shafi-Funktion' : 'مثل تطبيق الشفيع'}
                     </span>
                   </h3>
                   <p className="text-[11px] text-gray-700 mt-0.5">
@@ -310,7 +334,7 @@ export default function AutoAthkarModal({
 
             <div className="flex items-center justify-between pt-1 border-t border-amber-200/70">
               <span className="text-[10px] text-gray-600">
-                {lang === 'en' ? 'Works in background even when device is locked' : lang === 'tr' ? 'Cihaz kilitliyken bile arka planda çalışır' : lang === 'ur' ? 'موبائل مقفل ہونے پر بھی بیک گراؤنڈ میں کام کرتا ہے' : lang === 'fr' ? 'Fonctionne en arrière-plan même appareil verrouillé' : 'تعمل في الخلفية حتى عندما يكون الجوال مغلقاً والتطبيق مقفلاً'}
+                {lang === 'en' ? 'Works in background even when device is locked' : lang === 'tr' ? 'Cihaz kilitliyken bile arka planda çalışır' : lang === 'ur' ? 'موبائل مقفل ہونے پر بھی بیک گراؤنڈ میں کام کرتا ہے' : lang === 'fr' ? 'Fonctionne en arrière-plan même appareil verrouillé' : lang === 'it' ? 'Funziona in background anche con il dispositivo bloccato' : lang === 'de' ? 'Funktioniert im Hintergrund, auch wenn das Gerät gesperrt ist' : 'تعمل في الخلفية حتى عندما يكون الجوال مغلقاً والتطبيق مقفلاً'}
               </span>
               <button
                 type="button"
@@ -346,7 +370,7 @@ export default function AutoAthkarModal({
                   <p className="text-xs opacity-75 mt-0.5">
                     {settings.enabled
                       ? `${t('every_mins', 'كل')} ${settings.intervalMinutes} ${t('minute', 'دقيقة')}`
-                      : (lang === 'en' ? 'Alerts paused' : lang === 'tr' ? 'Uyarılar duraklatıldı' : lang === 'ur' ? 'یاد دہانی رکی ہوئی ہے' : lang === 'fr' ? 'Alertes en pause' : 'المنبه متوقف')}
+                      : (lang === 'en' ? 'Alerts paused' : lang === 'tr' ? 'Uyarılar duraklatıldı' : lang === 'ur' ? 'یاد دہانی رکی ہوئی ہے' : lang === 'fr' ? 'Alertes en pause' : lang === 'it' ? 'Avvisi in pausa' : lang === 'de' ? 'Benachrichtigungen pausiert' : 'المنبه متوقف')}
                   </p>
                 </div>
               </div>
@@ -476,7 +500,7 @@ export default function AutoAthkarModal({
                     📿 {t('tab_athkar_salawat', 'الأذكار وتكرار الصلاة على النبي ﷺ')}
                   </label>
                   <span className="text-[11px] text-[#0B5B43] font-bold">
-                    {activeThikrIds.length} / {VOICE_ATHKAR_LIST.length} {lang === 'en' ? 'active' : lang === 'tr' ? 'etkin' : lang === 'ur' ? 'فعال' : lang === 'fr' ? 'actifs' : 'مفعلة'}
+                    {activeThikrIds.length} / {VOICE_ATHKAR_LIST.length} {lang === 'en' ? 'active' : lang === 'tr' ? 'etkin' : lang === 'ur' ? 'فعال' : lang === 'fr' ? 'actifs' : lang === 'it' ? 'attivi' : lang === 'de' ? 'aktiv' : 'مفعلة'}
                   </span>
                 </div>
 
@@ -487,10 +511,10 @@ export default function AutoAthkarModal({
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-xs font-bold text-[#123B2A]" style={{ fontFamily: "'Tajawal', sans-serif" }}>
-                          {lang === 'en' ? 'Blessings on Prophet ﷺ:' : lang === 'tr' ? 'Peygamber Efendimize Salavat ﷺ:' : lang === 'ur' ? 'درود شریف ﷺ:' : lang === 'fr' ? 'Salawat sur le Prophète ﷺ :' : 'الصلاة على النبي ﷺ:'}
+                          {lang === 'en' ? 'Blessings on Prophet ﷺ:' : lang === 'tr' ? 'Peygamber Efendimize Salavat ﷺ:' : lang === 'ur' ? 'درود شریف ﷺ:' : lang === 'fr' ? 'Salawat sur le Prophète ﷺ :' : lang === 'it' ? 'Salawat sul Profeta ﷺ:' : lang === 'de' ? 'Salawat auf den Propheten ﷺ:' : 'الصلاة على النبي ﷺ:'}
                         </span>
                         <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-700 text-white">
-                          {lang === 'en' ? 'Repeats between every thikr ✓' : lang === 'tr' ? 'Her zikir arasında tekrarlanır ✓' : lang === 'ur' ? 'ہر ذکر کے درمیان دہرایا جاتا ہے ✓' : lang === 'fr' ? 'Répété entre chaque invocation ✓' : 'تتكرر بين كل ذكر والآخر ✓'}
+                          {lang === 'en' ? 'Repeats between every thikr ✓' : lang === 'tr' ? 'Her zikir arasında tekrarlanır ✓' : lang === 'ur' ? 'ہر ذکر کے درمیان دہرایا جاتا ہے ✓' : lang === 'fr' ? 'Répété entre chaque invocation ✓' : lang === 'it' ? 'Si ripete tra ogni thikr ✓' : lang === 'de' ? 'Wird zwischen jedem Thikr wiederholt ✓' : 'تتكرر بين كل ذكر والآخر ✓'}
                         </span>
                       </div>
                       <p className="text-xs font-bold text-[#0B5B43] truncate mt-0.5" style={{ fontFamily: "'Amiri', serif" }}>
@@ -508,10 +532,10 @@ export default function AutoAthkarModal({
                     onClick={() => onTestThikr(salawatThikr)}
                     disabled={isSpeaking}
                     className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#123B2A] text-[#C8A85B] hover:bg-[#0B5B43] transition-colors flex items-center gap-1 cursor-pointer shrink-0 shadow-xs disabled:opacity-50"
-                    title={lang === 'en' ? 'Listen to Salawat' : lang === 'tr' ? 'Salavatı dinle' : lang === 'ur' ? 'درود شریف سنیں' : lang === 'fr' ? 'Écouter les Salawat' : 'استمع لصوت الصلاة على النبي'}
+                    title={lang === 'en' ? 'Listen to Salawat' : lang === 'tr' ? 'Salavatı dinle' : lang === 'ur' ? 'درود شریف سنیں' : lang === 'fr' ? 'Écouter les Salawat' : lang === 'it' ? 'Ascolta i Salawat' : lang === 'de' ? 'Salawat anhören' : 'استمع لصوت الصلاة على النبي'}
                   >
                     <span>🔊</span>
-                    <span>{lang === 'en' ? 'Listen' : lang === 'tr' ? 'Dinle' : lang === 'ur' ? 'سنیں' : lang === 'fr' ? 'Écouter' : 'استماع'}</span>
+                    <span>{lang === 'en' ? 'Listen' : lang === 'tr' ? 'Dinle' : lang === 'ur' ? 'سنیں' : lang === 'fr' ? 'Écouter' : lang === 'it' ? 'Ascolta' : lang === 'de' ? 'Anhören' : 'استماع'}</span>
                   </button>
                 </div>
 
@@ -558,7 +582,7 @@ export default function AutoAthkarModal({
                             )}
                             {thikr.id === 'salawat-nabi' && (
                               <span className="inline-block mt-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-emerald-600/15 text-[#0B5B43]">
-                                {lang === 'en' ? '💚 Periodically repeats between every thikr' : lang === 'tr' ? '💚 Her zikir arasında periyodik olarak tekrarlanır' : lang === 'ur' ? '💚 ہر ذکر کے درمیان باقاعدگی سے دہرایا جاتا ہے' : lang === 'fr' ? '💚 Répété périodiquement entre chaque invocation' : '💚 يتكرر دورياً بين كل ذكر وآخر'}
+                                {lang === 'en' ? '💚 Periodically repeats between every thikr' : lang === 'tr' ? '💚 Her zikir arasında periyodik olarak tekrarlanır' : lang === 'ur' ? '💚 ہر ذکر کے درمیان باقاعدگی سے دہرایا جاتا ہے' : lang === 'fr' ? '💚 Répété périodiquement entre chaque invocation' : lang === 'it' ? '💚 Si ripete periodicamente tra ogni thikr' : lang === 'de' ? '💚 Wird regelmäßig zwischen jedem Thikr wiederholt' : '💚 يتكرر دورياً بين كل ذكر وآخر'}
                               </span>
                             )}
                           </div>
@@ -571,10 +595,10 @@ export default function AutoAthkarModal({
                           disabled={isSpeaking}
                           className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#C8A85B]/20 text-[#123B2A] hover:bg-[#C8A85B]/35 transition-colors flex items-center gap-1 cursor-pointer shrink-0 disabled:opacity-50"
                           style={{ fontFamily: "'Tajawal', sans-serif" }}
-                          title={lang === 'en' ? 'Listen to voice' : lang === 'tr' ? 'Sesi dinle' : lang === 'ur' ? 'آواز سنیں' : lang === 'fr' ? 'Écouter la voix' : 'استمع لصوت الرجل'}
+                          title={lang === 'en' ? 'Listen to voice' : lang === 'tr' ? 'Sesi dinle' : lang === 'ur' ? 'آواز سنیں' : lang === 'fr' ? 'Écouter la voix' : lang === 'it' ? 'Ascolta la voce' : lang === 'de' ? 'Stimme anhören' : 'استمع لصوت الرجل'}
                         >
                           <span>🔊</span>
-                          <span>{lang === 'en' ? 'Listen' : lang === 'tr' ? 'Dinle' : lang === 'ur' ? 'سنیں' : lang === 'fr' ? 'Écouter' : 'استماع'}</span>
+                          <span>{lang === 'en' ? 'Listen' : lang === 'tr' ? 'Dinle' : lang === 'ur' ? 'سنیں' : lang === 'fr' ? 'Écouter' : lang === 'it' ? 'Ascolta' : lang === 'de' ? 'Anhören' : 'استماع'}</span>
                         </button>
                       </div>
                     );
@@ -590,15 +614,15 @@ export default function AutoAthkarModal({
                     <span className="text-lg">🎙️</span>
                     <div>
                       <span className="text-xs font-bold text-[#123B2A] block" style={{ fontFamily: "'Tajawal', sans-serif" }}>
-                        {lang === 'en' ? 'Voice of Athkar:' : lang === 'tr' ? 'Zikir Sesi:' : lang === 'ur' ? 'اذکار کی آواز:' : lang === 'fr' ? 'Voix des invocations :' : 'صوت الأذكار:'}
+                        {lang === 'en' ? 'Voice of Athkar:' : lang === 'tr' ? 'Zikir Sesi:' : lang === 'ur' ? 'اذکار کی آواز:' : lang === 'fr' ? 'Voix des invocations :' : lang === 'it' ? 'Voce degli Athkar:' : lang === 'de' ? 'Stimme der Athkar:' : 'صوت الأذكار:'}
                       </span>
                       <span className="text-[11px] text-[#0B5B43] font-bold">
-                        {lang === 'en' ? 'Reverent male voice (clear, calm and uninterrupted)' : lang === 'tr' ? 'Vakur erkek sesi (akıcı, sakin ve kesintisiz)' : lang === 'ur' ? 'باوقار مردانہ آواز (فصیح، پرسکون اور مسلسل)' : lang === 'fr' ? 'Voix masculine apaisante (claire, calme et fluide)' : 'صوت رجل وقور (فصيح وهادئ بدون تقطيع)'}
+                        {lang === 'en' ? 'Reverent male voice (clear, calm and uninterrupted)' : lang === 'tr' ? 'Vakur erkek sesi (akıcı, sakin ve kesintisiz)' : lang === 'ur' ? 'باوقار مردانہ آواز (فصیح، پرسکون اور مسلسل)' : lang === 'fr' ? 'Voix masculine apaisante (claire, calme et fluide)' : lang === 'it' ? 'Voce maschile riverente (chiara, calma e continua)' : lang === 'de' ? 'Ehrfürchtige männliche Stimme (klar, ruhig und ununterbrochen)' : 'صوت رجل وقور (فصيح وهادئ بدون تقطيع)'}
                       </span>
                     </div>
                   </div>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#123B2A]/10 text-[#123B2A]">
-                    {lang === 'en' ? 'Male ✓' : lang === 'tr' ? 'Erkek ✓' : lang === 'ur' ? 'مرد ✓' : lang === 'fr' ? 'Homme ✓' : 'رجل ✓'}
+                    {lang === 'en' ? 'Male ✓' : lang === 'tr' ? 'Erkek ✓' : lang === 'ur' ? 'مرد ✓' : lang === 'fr' ? 'Homme ✓' : lang === 'it' ? 'Uomo ✓' : lang === 'de' ? 'Männlich ✓' : 'رجل ✓'}
                   </span>
                 </div>
 
@@ -606,7 +630,7 @@ export default function AutoAthkarModal({
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold text-[#123B2A]" style={{ fontFamily: "'Tajawal', sans-serif" }}>
-                      🔊 {lang === 'en' ? 'Athkar volume level:' : lang === 'tr' ? 'Zikir ses seviyesi:' : lang === 'ur' ? 'ذکر کی آواز کی سطح:' : lang === 'fr' ? 'Niveau sonore des invocations :' : 'مستوى صوت الذكر:'}
+                      🔊 {lang === 'en' ? 'Athkar volume level:' : lang === 'tr' ? 'Zikir ses seviyesi:' : lang === 'ur' ? 'ذکر کی آواز کی سطح:' : lang === 'fr' ? 'Niveau sonore des invocations :' : lang === 'it' ? 'Livello del volume degli Athkar:' : lang === 'de' ? 'Lautstärke der Athkar:' : 'مستوى صوت الذكر:'}
                     </span>
                     <span className="text-xs font-bold text-[#C8A85B]">
                       {Math.round(settings.volume * 100)}%
@@ -628,7 +652,7 @@ export default function AutoAthkarModal({
                   <div className="flex items-center gap-2">
                     <span>🎵</span>
                     <span className="text-xs font-bold text-[#123B2A]" style={{ fontFamily: "'Tajawal', sans-serif" }}>
-                      {lang === 'en' ? 'Gentle chime before thikr' : lang === 'tr' ? 'Zikirden önce hafif uyarı sesi' : lang === 'ur' ? 'ذکر سے پہلے دھیمی گھنٹی' : lang === 'fr' ? 'Carillon doux avant l’invocation' : 'نغمة تنبيه هادئة قبل الذكر'}
+                      {lang === 'en' ? 'Gentle chime before thikr' : lang === 'tr' ? 'Zikirden önce hafif uyarı sesi' : lang === 'ur' ? 'ذکر سے پہلے دھیمی گھنٹی' : lang === 'fr' ? 'Carillon doux avant l’invocation' : lang === 'it' ? 'Suono delicato prima del thikr' : lang === 'de' ? 'Sanfter Klang vor dem Thikr' : 'نغمة تنبيه هادئة قبل الذكر'}
                     </span>
                   </div>
                   <button
@@ -655,11 +679,11 @@ export default function AutoAthkarModal({
               <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-[#C8A85B]/20 to-emerald-500/15 border border-emerald-500/40 text-center space-y-1 shadow-xs">
                 <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-[#123B2A]" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                   <span>💚</span>
-                  <span>{lang === 'en' ? 'Blessed repetition: Salawat upon the Prophet ﷺ alternates between every thikr' : lang === 'tr' ? 'Mübarek tekrar: Peygamber Efendimize Salavat her zikir arasında tekrarlanır' : lang === 'ur' ? 'مبارک تکرار: ہر ذکر کے درمیان درود شریف ﷺ کا ورد' : lang === 'fr' ? 'Répétition bénie : Les Salawat sur le Prophète ﷺ alternent entre chaque invocation' : 'تكرار مبارك: الصلاة على النبي ﷺ تتكرر بين كل ذكر والآخر'}</span>
+                  <span>{lang === 'en' ? 'Blessed repetition: Salawat upon the Prophet ﷺ alternates between every thikr' : lang === 'tr' ? 'Mübarek tekrar: Peygamber Efendimize Salavat her zikir arasında tekrarlanır' : lang === 'ur' ? 'مبارک تکرار: ہر ذکر کے درمیان درود شریف ﷺ کا ورد' : lang === 'fr' ? 'Répétition bénie : Les Salawat sur le Prophète ﷺ alternent entre chaque invocation' : lang === 'it' ? 'Ripetizione benedetta: i Salawat sul Profeta ﷺ si alternano tra ogni thikr' : lang === 'de' ? 'Gesegnete Wiederholung: Salawat auf den Propheten ﷺ wechseln sich zwischen jedem Thikr ab' : 'تكرار مبارك: الصلاة على النبي ﷺ تتكرر بين كل ذكر والآخر'}</span>
                   <span>💚</span>
                 </div>
                 <p className="text-[11px] text-[#0B5B43] font-semibold leading-relaxed">
-                  {lang === 'en' ? 'The thikr is recited, then followed next time by: "Send blessings on Prophet Muhammad ﷺ" in a dignified male voice' : lang === 'tr' ? 'Zikir okunur, ardından vakur bir erkek sesiyle: "Peygamberimiz Hz. Muhammed’e salavat getir" takip eder' : lang === 'ur' ? 'ذکر تلاوت ہوتا ہے، پھر اگلی بار باوقار مردانہ آواز میں درود شریف کا ورد ہوتا ہے' : lang === 'fr' ? 'L’invocation est récitée, puis suivie la fois suivante par les Salawat sur le Prophète Muhammad ﷺ' : 'ينطق الذكر ثم يتبعه في المرة التالية نطق: «صَلِّ عَلَى النَّبِيِّ مُحَمَّد ﷺ» بصوت رجل وقور'}
+                  {lang === 'en' ? 'The thikr is recited, then followed next time by: "Send blessings on Prophet Muhammad ﷺ" in a dignified male voice' : lang === 'tr' ? 'Zikir okunur, ardından vakur bir erkek sesiyle: "Peygamberimiz Hz. Muhammed’e salavat getir" takip eder' : lang === 'ur' ? 'ذکر تلاوت ہوتا ہے، پھر اگلی بار باوقار مردانہ آواز میں درود شریف کا ورد ہوتا ہے' : lang === 'fr' ? 'L’invocation est récitée, puis suivie la fois suivante par les Salawat sur le Prophète Muhammad ﷺ' : lang === 'it' ? 'Il thikr viene recitato, poi la volta successiva seguito da: «Invia benedizioni sul Profeta Muhammad ﷺ» con voce maschile dignitosa' : lang === 'de' ? 'Der Thikr wird rezitiert und beim nächsten Mal gefolgt von: „Sende Segnungen auf den Propheten Muhammad ﷺ“ in würdevoller männlicher Stimme' : 'ينطق الذكر ثم يتبعه في المرة التالية نطق: «صَلِّ عَلَى النَّبِيِّ مُحَمَّد ﷺ» بصوت رجل وقور'}
                 </p>
               </div>
 
@@ -675,7 +699,7 @@ export default function AutoAthkarModal({
                             {loc.categoryName}
                           </span>
                           <span className="text-[10px] font-semibold text-gray-400">
-                            {lang === 'en' ? `Thikr #${idx + 1}` : lang === 'tr' ? `Zikir #${idx + 1}` : lang === 'ur' ? `ذکر #${idx + 1}` : lang === 'fr' ? `Invocation #${idx + 1}` : `ذكر #${idx + 1}`}
+                            {lang === 'en' ? `Thikr #${idx + 1}` : lang === 'tr' ? `Zikir #${idx + 1}` : lang === 'ur' ? `ذکر #${idx + 1}` : lang === 'fr' ? `Invocation #${idx + 1}` : lang === 'it' ? `Thikr n. ${idx + 1}` : lang === 'de' ? `Thikr Nr. ${idx + 1}` : `ذكر #${idx + 1}`}
                           </span>
                         </div>
                         <p
@@ -699,11 +723,11 @@ export default function AutoAthkarModal({
                         type="button"
                         onClick={() => onTestThikr(thikr)}
                         className="p-3 rounded-xl bg-[#123B2A] text-[#C8A85B] hover:bg-[#0B5B43] transition-all flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 flex-shrink-0"
-                        title={lang === 'en' ? 'Listen to this thikr' : lang === 'tr' ? 'Bu zikri dinle' : lang === 'ur' ? 'یہ ذکر سنیں' : lang === 'fr' ? 'Écouter cette invocation' : 'استمع لنطق هذا الذكر'}
+                        title={lang === 'en' ? 'Listen to this thikr' : lang === 'tr' ? 'Bu zikri dinle' : lang === 'ur' ? 'یہ ذکر سنیں' : lang === 'fr' ? 'Écouter cette invocation' : lang === 'it' ? 'Ascolta questo thikr' : lang === 'de' ? 'Diesen Thikr anhören' : 'استمع لنطق هذا الذكر'}
                       >
                         <span>🔊</span>
                         <span className="text-xs font-bold hidden sm:inline" style={{ fontFamily: "'Tajawal', sans-serif" }}>
-                          {lang === 'en' ? 'Listen' : lang === 'tr' ? 'Dinle' : lang === 'ur' ? 'سنیں' : lang === 'fr' ? 'Écouter' : 'استمع'}
+                          {lang === 'en' ? 'Listen' : lang === 'tr' ? 'Dinle' : lang === 'ur' ? 'سنیں' : lang === 'fr' ? 'Écouter' : lang === 'it' ? 'Ascolta' : lang === 'de' ? 'Anhören' : 'استمع'}
                         </span>
                       </button>
                     </div>
@@ -715,7 +739,7 @@ export default function AutoAthkarModal({
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 mb-0.5">
                             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-700 text-white">
-                              {lang === 'en' ? 'Repeats between every thikr ✓' : lang === 'tr' ? 'Her zikir arasında tekrarlanır ✓' : lang === 'ur' ? 'ہر ذکر کے درمیان دہرایا جاتا ہے ✓' : lang === 'fr' ? 'Répété entre chaque invocation ✓' : 'تتكرر بين كل ذكر والآخر ✓'}
+                              {lang === 'en' ? 'Repeats between every thikr ✓' : lang === 'tr' ? 'Her zikir arasında tekrarlanır ✓' : lang === 'ur' ? 'ہر ذکر کے درمیان دہرایا جاتا ہے ✓' : lang === 'fr' ? 'Répété entre chaque invocation ✓' : lang === 'it' ? 'Si ripete tra ogni thikr ✓' : lang === 'de' ? 'Wird zwischen jedem Thikr wiederholt ✓' : 'تتكرر بين كل ذكر والآخر ✓'}
                             </span>
                           </div>
                           <p
@@ -737,11 +761,11 @@ export default function AutoAthkarModal({
                         type="button"
                         onClick={() => onTestThikr(salawatThikr)}
                         className="p-2 px-3 rounded-xl bg-emerald-800 text-[#C8A85B] hover:bg-emerald-900 transition-all flex items-center gap-1 shadow-xs cursor-pointer active:scale-95 flex-shrink-0"
-                        title={lang === 'en' ? 'Listen to Salawat' : lang === 'tr' ? 'Salavatı dinle' : lang === 'ur' ? 'درود شریف سنیں' : lang === 'fr' ? 'Écouter les Salawat' : 'استمع لنطق الصلاة على النبي'}
+                        title={lang === 'en' ? 'Listen to Salawat' : lang === 'tr' ? 'Salavatı dinle' : lang === 'ur' ? 'درود شریف سنیں' : lang === 'fr' ? 'Écouter les Salawat' : lang === 'it' ? 'Ascolta i Salawat' : lang === 'de' ? 'Salawat anhören' : 'استمع لنطق الصلاة على النبي'}
                       >
                         <span>🔊</span>
                         <span className="text-xs font-bold" style={{ fontFamily: "'Tajawal', sans-serif" }}>
-                          {lang === 'en' ? 'Listen' : lang === 'tr' ? 'Dinle' : lang === 'ur' ? 'سنیں' : lang === 'fr' ? 'Écouter' : 'استمع'}
+                          {lang === 'en' ? 'Listen' : lang === 'tr' ? 'Dinle' : lang === 'ur' ? 'سنیں' : lang === 'fr' ? 'Écouter' : lang === 'it' ? 'Ascolta' : lang === 'de' ? 'Anhören' : 'استمع'}
                         </span>
                       </button>
                     </div>

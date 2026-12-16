@@ -85,6 +85,10 @@ export default function KhatmahTracker() {
       ? 'Mevcut hatmi sıfırlamak veya bitirmek istediğinizden emin misiniz?'
       : lang === 'fr'
       ? 'Êtes-vous sûr de vouloir réinitialiser ou terminer la Khatmah en cours ?'
+      : lang === 'it'
+      ? 'Sei sicuro di voler reimpostare o terminare la Khatmah in corso?'
+      : lang === 'de'
+      ? 'Möchten Sie die laufende Khatmah wirklich zurücksetzen oder beenden?'
       : 'Are you sure you want to reset or end the current Khatmah?';
     if (confirm(confirmMsg)) {
       deleteKhatmah();
@@ -133,28 +137,28 @@ export default function KhatmahTracker() {
     const durationChoices = [
       {
         days: 3,
-        label: lang === 'ar' ? '3 أيام (ختمة سريعة)' : lang === 'ur' ? '3 دن (تیز رفتار ختم)' : lang === 'tr' ? '3 Gün (Hızlı Hatim)' : lang === 'fr' ? '3 Jours (Khatmah rapide)' : '3 Days (Fast Khatmah)',
-        sub: lang === 'ar' ? '10 أحزاب يومياً (~200 صفحة)' : lang === 'ur' ? 'روزانہ 10 حزب (~200 صفحات)' : lang === 'tr' ? 'Günde 10 hizb (~200 sayfa)' : lang === 'fr' ? '10 Ahzab par jour (~200 pages)' : '10 Ahzab daily (~200 pages)',
+        label: lang === 'ar' ? '3 أيام (ختمة سريعة)' : lang === 'ur' ? '3 دن (تیز رفتار ختم)' : lang === 'tr' ? '3 Gün (Hızlı Hatim)' : lang === 'fr' ? '3 Jours (Khatmah rapide)' : lang === 'it' ? '3 giorni (Khatmah veloce)' : lang === 'de' ? '3 Tage (schnelle Khatmah)' : '3 Days (Fast Khatmah)',
+        sub: lang === 'ar' ? '10 أحزاب يومياً (~200 صفحة)' : lang === 'ur' ? 'روزانہ 10 حزب (~200 صفحات)' : lang === 'tr' ? 'Günde 10 hizb (~200 sayfa)' : lang === 'fr' ? '10 Ahzab par jour (~200 pages)' : lang === 'it' ? '10 Ahzab al giorno (~200 pagine)' : lang === 'de' ? '10 Ahzab täglich (~200 Seiten)' : '10 Ahzab daily (~200 pages)',
       },
       {
         days: 6,
-        label: lang === 'ar' ? '6 أيام (ختمة أسبوعية)' : lang === 'ur' ? '6 دن (ہفتہ وار ختم)' : lang === 'tr' ? '6 Gün (Haftalık Hatim)' : lang === 'fr' ? '6 Jours (Khatmah hebdo)' : '6 Days (Weekly Khatmah)',
-        sub: lang === 'ar' ? '5 أحزاب يومياً (~100 صفحة)' : lang === 'ur' ? 'روزانہ 5 حزب (~100 صفحات)' : lang === 'tr' ? 'Günde 5 hizb (~100 sayfa)' : lang === 'fr' ? '5 Ahzab par jour (~100 pages)' : '5 Ahzab daily (~100 pages)',
+        label: lang === 'ar' ? '6 أيام (ختمة أسبوعية)' : lang === 'ur' ? '6 دن (ہفتہ وار ختم)' : lang === 'tr' ? '6 Gün (Haftalık Hatim)' : lang === 'fr' ? '6 Jours (Khatmah hebdo)' : lang === 'it' ? '6 giorni (Khatmah settimanale)' : lang === 'de' ? '6 Tage (wöchentliche Khatmah)' : '6 Days (Weekly Khatmah)',
+        sub: lang === 'ar' ? '5 أحزاب يومياً (~100 صفحة)' : lang === 'ur' ? 'روزانہ 5 حزب (~100 صفحات)' : lang === 'tr' ? 'Günde 5 hizb (~100 sayfa)' : lang === 'fr' ? '5 Ahzab par jour (~100 pages)' : lang === 'it' ? '5 Ahzab al giorno (~100 pagine)' : lang === 'de' ? '5 Ahzab täglich (~100 Seiten)' : '5 Ahzab daily (~100 pages)',
       },
       {
         days: 15,
-        label: lang === 'ar' ? '15 يوماً' : lang === 'ur' ? '15 دن' : lang === 'tr' ? '15 Gün' : lang === 'fr' ? '15 Jours' : '15 Days',
-        sub: lang === 'ar' ? 'حزبان يومياً (~40 صفحة)' : lang === 'ur' ? 'روزانہ 2 حزب (~40 صفحات)' : lang === 'tr' ? 'Günde 2 hizb (~40 sayfa)' : lang === 'fr' ? '2 Ahzab par jour (~40 pages)' : '2 Ahzab daily (~40 pages)',
+        label: lang === 'ar' ? '15 يوماً' : lang === 'ur' ? '15 دن' : lang === 'tr' ? '15 Gün' : lang === 'fr' ? '15 Jours' : lang === 'it' ? '15 giorni' : lang === 'de' ? '15 Tage' : '15 Days',
+        sub: lang === 'ar' ? 'حزبان يومياً (~40 صفحة)' : lang === 'ur' ? 'روزانہ 2 حزب (~40 صفحات)' : lang === 'tr' ? 'Günde 2 hizb (~40 sayfa)' : lang === 'fr' ? '2 Ahzab par jour (~40 pages)' : lang === 'it' ? '2 Ahzab al giorno (~40 pagine)' : lang === 'de' ? '2 Ahzab täglich (~40 Seiten)' : '2 Ahzab daily (~40 pages)',
       },
       {
         days: 30,
-        label: lang === 'ar' ? '30 يوماً (شهرية)' : lang === 'ur' ? '30 دن (ماہانہ)' : lang === 'tr' ? '30 Gün (Aylık)' : lang === 'fr' ? '30 Jours (Mensuelle)' : '30 Days (Monthly)',
-        sub: lang === 'ar' ? 'جزء يومياً (~20 صفحة)' : lang === 'ur' ? 'روزانہ 1 پارہ (~20 صفحات)' : lang === 'tr' ? 'Günde 1 cüz (~20 sayfa)' : lang === 'fr' ? '1 Juz par jour (~20 pages)' : '1 Juz daily (~20 pages)',
+        label: lang === 'ar' ? '30 يوماً (شهرية)' : lang === 'ur' ? '30 دن (ماہانہ)' : lang === 'tr' ? '30 Gün (Aylık)' : lang === 'fr' ? '30 Jours (Mensuelle)' : lang === 'it' ? '30 giorni (mensile)' : lang === 'de' ? '30 Tage (monatlich)' : '30 Days (Monthly)',
+        sub: lang === 'ar' ? 'جزء يومياً (~20 صفحة)' : lang === 'ur' ? 'روزانہ 1 پارہ (~20 صفحات)' : lang === 'tr' ? 'Günde 1 cüz (~20 sayfa)' : lang === 'fr' ? '1 Juz par jour (~20 pages)' : lang === 'it' ? '1 Juz al giorno (~20 pagine)' : lang === 'de' ? '1 Juz täglich (~20 Seiten)' : '1 Juz daily (~20 pages)',
       },
       {
         days: 60,
-        label: lang === 'ar' ? '60 يوماً' : lang === 'ur' ? '60 دن' : lang === 'tr' ? '60 Gün' : lang === 'fr' ? '60 Jours' : '60 Days',
-        sub: lang === 'ar' ? 'نصف جزء (~10 صفحات)' : lang === 'ur' ? 'روزانہ آدھا پارہ (~10 صفحات)' : lang === 'tr' ? 'Günde yarım cüz (~10 sayfa)' : lang === 'fr' ? 'Demi-Juz par jour (~10 pages)' : 'Half Juz daily (~10 pages)',
+        label: lang === 'ar' ? '60 يوماً' : lang === 'ur' ? '60 دن' : lang === 'tr' ? '60 Gün' : lang === 'fr' ? '60 Jours' : lang === 'it' ? '60 giorni' : lang === 'de' ? '60 Tage' : '60 Days',
+        sub: lang === 'ar' ? 'نصف جزء (~10 صفحات)' : lang === 'ur' ? 'روزانہ آدھا پارہ (~10 صفحات)' : lang === 'tr' ? 'Günde yarım cüz (~10 sayfa)' : lang === 'fr' ? 'Demi-Juz par jour (~10 pages)' : lang === 'it' ? 'Mezzo Juz al giorno (~10 pagine)' : lang === 'de' ? 'Halber Juz täglich (~10 Seiten)' : 'Half Juz daily (~10 pages)',
       },
     ];
 
@@ -348,6 +352,10 @@ export default function KhatmahTracker() {
               ? 'Allah ibadetinizi ve mübarek hatminizi kabul eylesin. Baştan yeni bir hatim başlatmak ister misiniz?'
               : lang === 'fr'
               ? 'Qu’Allah accepte votre lecture bénie du Coran. Souhaitez-vous commencer une nouvelle Khatmah depuis le début ?'
+              : lang === 'it'
+              ? 'Che Allah accetti la tua benedetta lettura del Corano. Vuoi iniziare una nuova Khatmah dall’inizio?'
+              : lang === 'de'
+              ? 'Möge Allah Ihre gesegnete Koranvollendung annehmen. Möchten Sie eine neue Khatmah von vorne beginnen?'
               : 'May Allah accept your blessed completion of the Quran. Would you like to start a new Khatmah from the beginning?'}
           </p>
           <button
@@ -503,6 +511,10 @@ export default function KhatmahTracker() {
                 ? 'Sayfanız değiştiyse mevcut sayfanızı ayarlamak için bu düğmeyi kullanabilirsiniz'
                 : lang === 'fr'
                 ? 'Vous pouvez utiliser ce bouton pour ajuster votre page actuelle si nécessaire'
+                : lang === 'it'
+                ? 'Puoi usare questo pulsante per regolare la pagina attuale se necessario'
+                : lang === 'de'
+                ? 'Mit dieser Schaltfläche können Sie bei Bedarf Ihre aktuelle Seite anpassen'
                 : 'You can use this button to adjust your current page if needed'}
             </div>
           </div>
@@ -552,6 +564,10 @@ export default function KhatmahTracker() {
               ? `Kalan ${todayRemaining} sayfa`
               : lang === 'fr'
               ? `${todayRemaining} pages restantes`
+              : lang === 'it'
+              ? `${todayRemaining} pagine rimanenti`
+              : lang === 'de'
+              ? `${todayRemaining} Seiten übrig`
               : `${todayRemaining} pages remaining`}
           </span>
         </div>

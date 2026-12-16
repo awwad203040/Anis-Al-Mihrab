@@ -106,6 +106,8 @@ export default function LanguageModal({ isOpen, onClose }: LanguageModalProps) {
             {lang === 'ur' && 'تمام نماز کے اوقات، قرآن پاک اور ترتیبات بغیر کسی تبدیلی کے مکمل طور پر محفوظ رہیں گی۔'}
             {lang === 'tr' && "Tüm namaz vakitleri, Kur'an-ı Kerim ve ayarlarınız eksiksiz şekilde korunur."}
             {lang === 'fr' && 'Tous les horaires de prière, le Saint Coran et vos paramètres restent entièrement conservés.'}
+            {lang === 'it' && 'Tutti gli orari di preghiera, le recitazioni del Sacro Corano e le impostazioni restano completamente conservati.'}
+            {lang === 'de' && 'Alle Gebetszeiten, Koranrezitationen und Einstellungen bleiben vollständig erhalten.'}
           </span>
         </div>
 

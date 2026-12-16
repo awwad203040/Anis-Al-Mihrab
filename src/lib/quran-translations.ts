@@ -48,10 +48,26 @@ export const TRANSLATION_EDITIONS: Record<TranslationLang, TranslationEditionInf
     nativeTranslatorName: 'فتح محمد جالندھری',
     dir: 'rtl',
   },
+  it: {
+    lang: 'it',
+    edition: 'it.piccardo',
+    qfResourceId: 153,
+    translatorName: 'Hamza Roberto Piccardo',
+    nativeTranslatorName: 'Hamza Roberto Piccardo',
+    dir: 'ltr',
+  },
+  de: {
+    lang: 'de',
+    edition: 'de.bubenheim',
+    qfResourceId: 27,
+    translatorName: 'Frank Bubenheim & Nadeem Elyas',
+    nativeTranslatorName: 'Frank Bubenheim & Nadeem Elyas',
+    dir: 'ltr',
+  },
 };
 
 export function isTranslationLanguage(lang: SupportedLanguage): lang is TranslationLang {
-  return lang === 'en' || lang === 'fr' || lang === 'tr' || lang === 'ur';
+  return lang === 'en' || lang === 'fr' || lang === 'tr' || lang === 'ur' || lang === 'it' || lang === 'de';
 }
 
 const DISPLAY_MODE_STORAGE_KEY = 'noor_mushaf_translation_mode';

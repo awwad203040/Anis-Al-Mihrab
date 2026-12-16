@@ -189,6 +189,10 @@ export default function InstallAppModal({
                     ? 'ایک کلک میں فوری انسٹال (آفیشل WebAPK)'
                     : lang === 'fr'
                     ? 'Installation instantanée en un clic (WebAPK officiel)'
+                    : lang === 'it'
+                    ? 'Installazione istantanea con un clic (WebAPK ufficiale)'
+                    : lang === 'de'
+                    ? 'Sofortinstallation mit einem Klick (offizielle WebAPK)'
                     : 'التثبيت الفوري بنقرة واحدة (WebAPK الرسمي)'}
                 </h3>
               </div>
@@ -201,6 +205,10 @@ export default function InstallAppModal({
                   ? 'آپ کا موبائل براؤزر خودکار طور پر انیس المحراب کو آپ کے آلے میں باقاعدہ ایپ کی طرح انسٹال کر دیتا ہے، جس سے آپ کے تمام صفحات اور ترتیبات محفوظ رہتی ہیں۔'
                   : lang === 'fr'
                   ? 'Votre navigateur mobile installe automatiquement Anis Al-Mihrab sur votre téléphone comme une application officielle, en conservant toute votre progression et vos paramètres.'
+                  : lang === 'it'
+                  ? 'Il browser del tuo telefono installa automaticamente Anis Al-Mihrab tra le tue app come qualsiasi app ufficiale, conservando tutti i progressi di lettura e le impostazioni senza bisogno di scaricare l’APK.'
+                  : lang === 'de'
+                  ? 'Ihr Handy-Browser installiert Anis Al-Mihrab automatisch in Ihrer App-Übersicht wie jede offizielle App und erhält dabei Ihren gesamten Lesefortschritt und Ihre Einstellungen, ohne dass ein APK-Download nötig ist.'
                   : 'يقوم متصفح هاتفك تلقائياً بتثبيت تطبيق أنيس المحراب في قائمة التطبيقات على شاشة جهازك كأي تطبيق رسمي، مع حفظ كافة صفحاتك وإعداداتك وتحديثاتها التلقائية، وبدون الحاجة لتنزيل ملفات APK.'}
               </p>
             </div>
@@ -228,17 +236,17 @@ export default function InstallAppModal({
                   {isUpdating ? (
                     <>
                       <div className="w-5 h-5 border-2 border-[#C8A85B] border-t-transparent rounded-full animate-spin" />
-                      <span>{lang === 'en' ? 'Updating app and preserving your settings...' : lang === 'tr' ? 'Uygulama güncelleniyor ve ayarlarınız korunuyor...' : lang === 'ur' ? 'ایپ اپ ڈیٹ ہو رہی ہے اور سیٹنگز محفوظ کی جا رہی ہیں...' : lang === 'fr' ? 'Mise à jour et préservation de vos paramètres...' : 'جاري تحديث التطبيق وحفظ إعداداتك...'}</span>
+                      <span>{lang === 'en' ? 'Updating app and preserving your settings...' : lang === 'tr' ? 'Uygulama güncelleniyor ve ayarlarınız korunuyor...' : lang === 'ur' ? 'ایپ اپ ڈیٹ ہو رہی ہے اور سیٹنگز محفوظ کی جا رہی ہیں...' : lang === 'fr' ? 'Mise à jour et préservation de vos paramètres...' : lang === 'it' ? 'Aggiornamento dell’app e conservazione delle impostazioni...' : lang === 'de' ? 'App wird aktualisiert, Ihre Einstellungen bleiben erhalten...' : 'جاري تحديث التطبيق وحفظ إعداداتك...'}</span>
                     </>
                   ) : updateSuccess ? (
                     <>
                       <span className="text-xl">✅</span>
-                      <span>{lang === 'en' ? 'Updated successfully! Activating...' : lang === 'tr' ? 'Başarıyla güncellendi! Etkinleştiriliyor...' : lang === 'ur' ? 'کامیابی سے اپ ڈیٹ ہو گیا! فعال کیا جا رہا ہے...' : lang === 'fr' ? 'Mis à jour avec succès ! Activation...' : 'تم التحديث بنجاح! جاري التنشيط...'}</span>
+                      <span>{lang === 'en' ? 'Updated successfully! Activating...' : lang === 'tr' ? 'Başarıyla güncellendi! Etkinleştiriliyor...' : lang === 'ur' ? 'کامیابی سے اپ ڈیٹ ہو گیا! فعال کیا جا رہا ہے...' : lang === 'fr' ? 'Mis à jour avec succès ! Activation...' : lang === 'it' ? 'Aggiornato con successo! Attivazione in corso...' : lang === 'de' ? 'Erfolgreich aktualisiert! Wird aktiviert...' : 'تم التحديث بنجاح! جاري التنشيط...'}</span>
                     </>
                   ) : (
                     <>
                       <span className="text-xl">🔄</span>
-                      <span>{lang === 'en' ? 'Update App Instantly Now (Latest Version)' : lang === 'tr' ? 'Uygulamayı Hemen Güncelle (Son Sürüm)' : lang === 'ur' ? 'ابھی فوری ایپ اپ ڈیٹ کریں (تازہ ترین ورژن)' : lang === 'fr' ? 'Mettre à jour maintenant (Dernière version)' : 'تحديث التطبيق الفوري الآن (آخر إصدار)'}</span>
+                      <span>{lang === 'en' ? 'Update App Instantly Now (Latest Version)' : lang === 'tr' ? 'Uygulamayı Hemen Güncelle (Son Sürüm)' : lang === 'ur' ? 'ابھی فوری ایپ اپ ڈیٹ کریں (تازہ ترین ورژن)' : lang === 'fr' ? 'Mettre à jour maintenant (Dernière version)' : lang === 'it' ? 'Aggiorna subito l’app (ultima versione)' : lang === 'de' ? 'App jetzt sofort aktualisieren (neueste Version)' : 'تحديث التطبيق الفوري الآن (آخر إصدار)'}</span>
                     </>
                   )}
                 </button>
@@ -247,7 +255,7 @@ export default function InstallAppModal({
                 <div className="p-3.5 rounded-2xl bg-[#C8A85B]/15 border border-[#C8A85B]/40 text-xs text-[#123B2A] space-y-1">
                   <p className="font-bold flex items-center gap-1.5 text-[#123B2A]">
                     <span>🛡️</span>
-                    <span>{lang === 'en' ? '100% Data Preservation Guarantee:' : lang === 'tr' ? '%100 Veri Koruma Garantisi:' : lang === 'ur' ? 'ڈیٹا کے مکمل تحفظ کی ضمانت (100%):' : lang === 'fr' ? 'Garantie de conservation à 100 % :' : 'ضمان الحفاظ التام على بياناتك (100%):'}</span>
+                    <span>{lang === 'en' ? '100% Data Preservation Guarantee:' : lang === 'tr' ? '%100 Veri Koruma Garantisi:' : lang === 'ur' ? 'ڈیٹا کے مکمل تحفظ کی ضمانت (100%):' : lang === 'fr' ? 'Garantie de conservation à 100 % :' : lang === 'it' ? 'Garanzia di conservazione dei dati al 100%:' : lang === 'de' ? '100 % Garantie für den Erhalt Ihrer Daten:' : 'ضمان الحفاظ التام على بياناتك (100%):'}</span>
                   </p>
                   <p className="text-[11px] leading-relaxed opacity-90 pr-1">
                     {lang === 'en'
@@ -258,6 +266,10 @@ export default function InstallAppModal({
                       ? 'آپ کا موجودہ تلاوت کا مقام، ختمِ قرآن کا نشان، تکرار کی ترتیبات، قاری کا انتخاب، نماز کے اوقات اور نابینا افراد کی خصوصیات مکمل طور پر محفوظ ہیں اور اپ ڈیٹ سے ہرگز متاثر نہیں ہوتیں۔'
                       : lang === 'fr'
                       ? 'Votre position de lecture, votre Khatmah, vos réglages audio, votre récitateur, les horaires de prière et l’accessibilité restent intacts après chaque mise à jour.'
+                      : lang === 'it'
+                      ? 'La tua posizione di lettura attuale, i progressi della Khatmah, le impostazioni di ripetizione audio, il recitatore selezionato, gli orari di preghiera e le funzioni di accessibilità sono completamente conservati e mai influenzati dagli aggiornamenti.'
+                      : lang === 'de'
+                      ? 'Ihre aktuelle Leseposition, Ihr Khatmah-Fortschritt, Ihre Audio-Wiederholungseinstellungen, der ausgewählte Rezitator, die Gebetszeiten und die Barrierefreiheit bleiben vollständig erhalten und werden durch Updates nie beeinträchtigt.'
                       : 'موضع قراءتك الحالي، علامة الختمة، إعدادات التكرار، واختيار القارئ ومواقيت الصلاة ومميزات المكفوفين محفوظة بالكامل ولا تتأثر بالتحديث مطلقاً.'}
                   </p>
                 </div>
@@ -271,7 +283,7 @@ export default function InstallAppModal({
                   style={{ fontFamily: "'Tajawal', sans-serif" }}
                 >
                   <span className="text-xl">📲</span>
-                  <span>{lang === 'en' ? 'Install Anis Al-Mihrab Instantly on Phone' : lang === 'tr' ? 'Enîsü’l-Mihrâb’ı Telefona Anında Yükle' : lang === 'ur' ? 'فون پر انیس المحراب فوراً انسٹال کریں' : lang === 'fr' ? 'Installer Anis Al-Mihrab sur le téléphone' : 'تثبيت تطبيق أنيس المحراب فورياً على الجوال'}</span>
+                  <span>{lang === 'en' ? 'Install Anis Al-Mihrab Instantly on Phone' : lang === 'tr' ? 'Enîsü’l-Mihrâb’ı Telefona Anında Yükle' : lang === 'ur' ? 'فون پر انیس المحراب فوراً انسٹال کریں' : lang === 'fr' ? 'Installer Anis Al-Mihrab sur le téléphone' : lang === 'it' ? 'Installa subito Anis Al-Mihrab sul telefono' : lang === 'de' ? 'Anis Al-Mihrab sofort auf dem Telefon installieren' : 'تثبيت تطبيق أنيس المحراب فورياً على الجوال'}</span>
                 </button>
 
                 <button
@@ -281,7 +293,7 @@ export default function InstallAppModal({
                   className="w-full py-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 border border-[#C8A85B]/60 text-[#123B2A] bg-white hover:bg-[#C8A85B]/10 cursor-pointer transition shadow-xs"
                 >
                   <span className="text-sm">🔄</span>
-                  <span>{lang === 'en' ? 'Or update app data now' : lang === 'tr' ? 'Veya uygulama verilerini şimdi güncelle' : lang === 'ur' ? 'یا ابھی ایپ کا ڈیٹا اپ ڈیٹ کریں' : lang === 'fr' ? 'Ou mettre à jour les données maintenant' : 'أو تحديث بيانات التطبيق الفوري الآن'}</span>
+                  <span>{lang === 'en' ? 'Or update app data now' : lang === 'tr' ? 'Veya uygulama verilerini şimdi güncelle' : lang === 'ur' ? 'یا ابھی ایپ کا ڈیٹا اپ ڈیٹ کریں' : lang === 'fr' ? 'Ou mettre à jour les données maintenant' : lang === 'it' ? 'Oppure aggiorna ora i dati dell’app' : lang === 'de' ? 'Oder App-Daten jetzt aktualisieren' : 'أو تحديث بيانات التطبيق الفوري الآن'}</span>
                 </button>
               </div>
             )}
@@ -290,20 +302,20 @@ export default function InstallAppModal({
             <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/40 border border-amber-300/80 text-xs text-[#123B2A] space-y-2.5">
               <div className="flex items-center gap-2 font-bold text-amber-950 text-sm">
                 <span>💡</span>
-                <span>{lang === 'en' ? 'How to install directly from browser:' : lang === 'tr' ? 'Tarayıcıdan doğrudan nasıl yüklenir:' : lang === 'ur' ? 'براؤزر سے براہِ راست انسٹال کرنے کا طریقہ:' : lang === 'fr' ? 'Comment installer depuis le navigateur :' : 'طريقة التثبيت الفوري من المتصفح مباشرة:'}</span>
+                <span>{lang === 'en' ? 'How to install directly from browser:' : lang === 'tr' ? 'Tarayıcıdan doğrudan nasıl yüklenir:' : lang === 'ur' ? 'براؤزر سے براہِ راست انسٹال کرنے کا طریقہ:' : lang === 'fr' ? 'Comment installer depuis le navigateur :' : lang === 'it' ? 'Come installare direttamente dal browser:' : lang === 'de' ? 'So installieren Sie direkt aus dem Browser:' : 'طريقة التثبيت الفوري من المتصفح مباشرة:'}</span>
               </div>
               <div className="space-y-1.5 text-xs text-amber-950/90 leading-relaxed pr-1">
                 <div className="flex items-start gap-2">
                   <span className="font-bold text-[#123B2A]">1.</span>
-                  <span>{lang === 'en' ? 'Tap browser menu (the three dots ⋮ at top corner of screen).' : lang === 'tr' ? 'Tarayıcı menüsüne dokunun (ekranın üst köşesindeki üç nokta ⋮).' : lang === 'ur' ? 'براؤزر مینو پر ٹیپ کریں (اسکرین کے کونے میں تین نقطے ⋮)۔' : lang === 'fr' ? 'Appuyez sur le menu du navigateur (les trois points ⋮ en haut).' : 'اضغط على قائمة المتصفح (نقاط الخيارات الثلاث ⋮ في أعلى زاوية الشاشة).'}</span>
+                  <span>{lang === 'en' ? 'Tap browser menu (the three dots ⋮ at top corner of screen).' : lang === 'tr' ? 'Tarayıcı menüsüne dokunun (ekranın üst köşesindeki üç nokta ⋮).' : lang === 'ur' ? 'براؤزر مینو پر ٹیپ کریں (اسکرین کے کونے میں تین نقطے ⋮)۔' : lang === 'fr' ? 'Appuyez sur le menu du navigateur (les trois points ⋮ en haut).' : lang === 'it' ? 'Tocca il menu del browser (i tre punti ⋮ nell’angolo in alto dello schermo).' : lang === 'de' ? 'Tippen Sie auf das Browser-Menü (die drei Punkte ⋮ oben in der Ecke des Bildschirms).' : 'اضغط على قائمة المتصفح (نقاط الخيارات الثلاث ⋮ في أعلى زاوية الشاشة).'}</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <span className="font-bold text-[#123B2A]">2.</span>
-                  <span>{lang === 'en' ? 'Select "Install app" or "Add to Home screen" from the menu.' : lang === 'tr' ? 'Menüden "Uygulamayı yükle" veya "Ana ekrana ekle"yi seçin.' : lang === 'ur' ? 'مینو سے "ایپ انسٹال کریں" یا "ہوم اسکرین میں شامل کریں" منتخب کریں۔' : lang === 'fr' ? 'Sélectionnez « Installer l’application » ou « Ajouter à l’écran d’accueil ».' : 'اختر من القائمة: «تثبيت التطبيق» (Install app) أو «إضافة إلى الشاشة الرئيسية».'}</span>
+                  <span>{lang === 'en' ? 'Select "Install app" or "Add to Home screen" from the menu.' : lang === 'tr' ? 'Menüden "Uygulamayı yükle" veya "Ana ekrana ekle"yi seçin.' : lang === 'ur' ? 'مینو سے "ایپ انسٹال کریں" یا "ہوم اسکرین میں شامل کریں" منتخب کریں۔' : lang === 'fr' ? 'Sélectionnez « Installer l’application » ou « Ajouter à l’écran d’accueil ».' : lang === 'it' ? 'Seleziona «Installa app» oppure «Aggiungi a schermata Home» dal menu.' : lang === 'de' ? 'Wählen Sie im Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“.' : 'اختر من القائمة: «تثبيت التطبيق» (Install app) أو «إضافة إلى الشاشة الرئيسية».'}</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <span className="font-bold text-[#123B2A]">3.</span>
-                  <span>{lang === 'en' ? 'The official Anis Al-Mihrab icon will be added to your home screen, working offline with all settings intact!' : lang === 'tr' ? 'Resmi Enîsü’l-Mihrâb simgesi ana ekranınıza eklenecek ve tüm ayarlarınız korunarak çevrimdışı çalışacaktır!' : lang === 'ur' ? 'انیس المحراب کا آفیشل آئیکن آپ کی ہوم اسکرین پر شامل ہو جائے گا اور تمام سیٹنگز کے ساتھ ہمیشہ کام کرے گا!' : lang === 'fr' ? 'L’icône officielle Anis Al-Mihrab sera ajoutée à votre écran d’accueil et fonctionnera hors ligne avec tous vos paramètres !' : 'سيتم تثبيت أيقونة أنيس المحراب الرسمية فوراً على جوالك، وتعمل معك دائماً مع حفظ كامل الإعدادات!'}</span>
+                  <span>{lang === 'en' ? 'The official Anis Al-Mihrab icon will be added to your home screen, working offline with all settings intact!' : lang === 'tr' ? 'Resmi Enîsü’l-Mihrâb simgesi ana ekranınıza eklenecek ve tüm ayarlarınız korunarak çevrimdışı çalışacaktır!' : lang === 'ur' ? 'انیس المحراب کا آفیشل آئیکن آپ کی ہوم اسکرین پر شامل ہو جائے گا اور تمام سیٹنگز کے ساتھ ہمیشہ کام کرے گا!' : lang === 'fr' ? 'L’icône officielle Anis Al-Mihrab sera ajoutée à votre écran d’accueil et fonctionnera hors ligne avec tous vos paramètres !' : lang === 'it' ? 'L’icona ufficiale di Anis Al-Mihrab verrà aggiunta alla schermata Home e funzionerà offline con tutte le impostazioni intatte!' : lang === 'de' ? 'Das offizielle Anis-Al-Mihrab-Symbol wird zu Ihrem Startbildschirm hinzugefügt und funktioniert offline mit allen Einstellungen!' : 'سيتم تثبيت أيقونة أنيس المحراب الرسمية فوراً على جوالك، وتعمل معك دائماً مع حفظ كامل الإعدادات!'}</span>
                 </div>
               </div>
             </div>
@@ -316,7 +328,7 @@ export default function InstallAppModal({
             <div className="p-4 rounded-2xl bg-white border border-[#C8A85B]/30 shadow-xs space-y-1">
               <h3 className="font-bold text-sm text-[#123B2A] flex items-center justify-center gap-2" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                 <span>📷</span>
-                <span>{lang === 'en' ? 'Scan QR Code with Phone Camera for Direct Download' : lang === 'tr' ? 'Doğrudan İndirmek İçin QR Kodunu Kamera ile Tarayın' : lang === 'ur' ? 'براہِ راست ڈاؤن لوڈ کے لیے کیمرے سے بارکوڈ اسکین کریں' : lang === 'fr' ? 'Scannez le QR code pour télécharger directement' : 'امسح الباركود بكاميرا الجوال للتحميل المباشر'}</span>
+                <span>{lang === 'en' ? 'Scan QR Code with Phone Camera for Direct Download' : lang === 'tr' ? 'Doğrudan İndirmek İçin QR Kodunu Kamera ile Tarayın' : lang === 'ur' ? 'براہِ راست ڈاؤن لوڈ کے لیے کیمرے سے بارکوڈ اسکین کریں' : lang === 'fr' ? 'Scannez le QR code pour télécharger directement' : lang === 'it' ? 'Scansiona il codice QR con la fotocamera del telefono per il download diretto' : lang === 'de' ? 'QR-Code mit der Handykamera für den direkten Download scannen' : 'امسح الباركود بكاميرا الجوال للتحميل المباشر'}</span>
               </h3>
               <p className="text-xs leading-relaxed opacity-80" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                 {lang === 'en'
@@ -327,6 +339,10 @@ export default function InstallAppModal({
                   ? 'ڈاؤن لوڈ پیج کھولنے اور فوری ڈاؤن لوڈ شروع کرنے کے لیے کسی بھی موبائل کا کیمرہ اس بارکوڈ پر رکھیں۔'
                   : lang === 'fr'
                   ? 'Pointez l’appareil photo d’un téléphone sur ce QR code pour ouvrir la page et lancer le téléchargement.'
+                  : lang === 'it'
+                  ? 'Punta la fotocamera di un telefono su questo codice per aprire la pagina di download e iniziare subito il download.'
+                  : lang === 'de'
+                  ? 'Richten Sie eine Handykamera auf diesen Code, um die Download-Seite zu öffnen und den Download sofort zu starten.'
                   : 'وجّه كاميرا أي جوال نحو هذا الباركود ليفتح لك صفحة التحميل ويبدأ تنزيل التطبيق فوراً.'}
               </p>
             </div>
@@ -335,7 +351,7 @@ export default function InstallAppModal({
             <div className="bg-white p-4 rounded-3xl border-2 border-[#C8A85B] shadow-md inline-block mx-auto">
               <img
                 src="/noor-download-qr.png"
-                alt={lang === 'en' ? 'Anis Al-Mihrab download QR code' : lang === 'tr' ? 'Enîsü’l-Mihrâb indirme QR kodu' : lang === 'ur' ? 'انیس المحراب ڈاؤن لوڈ کیو آر کوڈ' : lang === 'fr' ? 'QR code de téléchargement Anis Al-Mihrab' : 'باركود تحميل تطبيق أنيس المحراب'}
+                alt={lang === 'en' ? 'Anis Al-Mihrab download QR code' : lang === 'tr' ? 'Enîsü’l-Mihrâb indirme QR kodu' : lang === 'ur' ? 'انیس المحراب ڈاؤن لوڈ کیو آر کوڈ' : lang === 'fr' ? 'QR code de téléchargement Anis Al-Mihrab' : lang === 'it' ? 'Codice QR per scaricare Anis Al-Mihrab' : lang === 'de' ? 'QR-Code zum Herunterladen von Anis Al-Mihrab' : 'باركود تحميل تطبيق أنيس المحراب'}
                 className="w-56 h-56 mx-auto object-contain rounded-xl"
               />
               <div className="mt-2 text-[11px] font-bold text-[#123B2A]">
@@ -351,7 +367,7 @@ export default function InstallAppModal({
                 className="w-full py-3 rounded-2xl font-bold text-xs bg-[#123B2A] text-[#C8A85B] hover:bg-[#184e38] transition flex items-center justify-center gap-2 cursor-pointer shadow-sm"
               >
                 <span>💾</span>
-                <span>{lang === 'en' ? 'Save QR code image to your device to share' : lang === 'tr' ? 'Paylaşmak için QR kod resmini cihaza kaydet' : lang === 'ur' ? 'شیئر کرنے کے لیے بارکوڈ تصویر ڈیوائس میں محفوظ کریں' : lang === 'fr' ? 'Enregistrer l’image QR sur votre appareil' : 'حفظ صورة الباركود في جهازك لمشاركتها'}</span>
+                <span>{lang === 'en' ? 'Save QR code image to your device to share' : lang === 'tr' ? 'Paylaşmak için QR kod resmini cihaza kaydet' : lang === 'ur' ? 'شیئر کرنے کے لیے بارکوڈ تصویر ڈیوائس میں محفوظ کریں' : lang === 'fr' ? 'Enregistrer l’image QR sur votre appareil' : lang === 'it' ? 'Salva l’immagine del codice QR sul tuo dispositivo per condividerla' : lang === 'de' ? 'QR-Code-Bild auf Ihrem Gerät speichern, um es zu teilen' : 'حفظ صورة الباركود في جهازك لمشاركتها'}</span>
               </a>
 
               <a
@@ -361,7 +377,7 @@ export default function InstallAppModal({
                 className="w-full py-2.5 rounded-2xl font-bold text-xs bg-white text-[#123B2A] border border-[#C8A85B]/50 hover:bg-[#C8A85B]/15 transition flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>🔗</span>
-                <span>{lang === 'en' ? 'Open direct download page' : lang === 'tr' ? 'Doğrudan indirme sayfasını aç' : lang === 'ur' ? 'براہِ راست ڈاؤن لوڈ کا صفحہ کھولیں' : lang === 'fr' ? 'Ouvrir la page de téléchargement directe' : 'فتح صفحة التحميل المباشرة'}</span>
+                <span>{lang === 'en' ? 'Open direct download page' : lang === 'tr' ? 'Doğrudan indirme sayfasını aç' : lang === 'ur' ? 'براہِ راست ڈاؤن لوڈ کا صفحہ کھولیں' : lang === 'fr' ? 'Ouvrir la page de téléchargement directe' : lang === 'it' ? 'Apri la pagina di download diretto' : lang === 'de' ? 'Seite für den direkten Download öffnen' : 'فتح صفحة التحميل المباشرة'}</span>
               </a>
             </div>
           </div>
@@ -373,7 +389,7 @@ export default function InstallAppModal({
             <div className="p-4 rounded-2xl bg-white border border-[#C8A85B]/30 shadow-xs space-y-2">
               <h3 className="font-bold text-sm text-[#123B2A] flex items-center gap-2" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                 <span>📦</span>
-                <span>{lang === 'en' ? 'Download Direct Android APK (.apk)' : lang === 'tr' ? 'Doğrudan Android APK (.apk) İndir' : lang === 'ur' ? 'براہِ راست اینڈرائیڈ APK (.apk) ڈاؤن لوڈ کریں' : lang === 'fr' ? 'Télécharger l’APK Android direct (.apk)' : 'تحميل ملف APK المباشر للأندرويد (.apk)'}</span>
+                <span>{lang === 'en' ? 'Download Direct Android APK (.apk)' : lang === 'tr' ? 'Doğrudan Android APK (.apk) İndir' : lang === 'ur' ? 'براہِ راست اینڈرائیڈ APK (.apk) ڈاؤن لوڈ کریں' : lang === 'fr' ? 'Télécharger l’APK Android direct (.apk)' : lang === 'it' ? 'Scarica l’APK Android diretta (.apk)' : lang === 'de' ? 'Direkte Android-APK herunterladen (.apk)' : 'تحميل ملف APK المباشر للأندرويد (.apk)'}</span>
               </h3>
               <p className="text-xs leading-relaxed opacity-80" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                 {lang === 'en'
@@ -384,6 +400,10 @@ export default function InstallAppModal({
                   ? 'بیک گراؤنڈ اذکار انجن کے ساتھ اعلیٰ کارکردگی کی حامل آفیشل اینڈرائیڈ APK (16.7 MB)۔'
                   : lang === 'fr'
                   ? 'APK Android officiel haute performance avec moteur d’invocations en arrière-plan (16,7 Mo).'
+                  : lang === 'it'
+                  ? 'APK Android ufficiale ad alta efficienza con motore Athkar in background (16,7 MB).'
+                  : lang === 'de'
+                  ? 'Offizielle Android-APK mit hoher Leistung und Athkar-Engine im Hintergrund (16,7 MB).'
                   : 'ملف APK رسمي مجهز بأعلى كفاءة ويعمل مع محرك الأذكار في الخلفية (بحجم 16.7 ميجابايت).'}
               </p>
             </div>
@@ -402,7 +422,7 @@ export default function InstallAppModal({
               {isDownloadingApk ? (
                 <>
                   <div className="w-5 h-5 border-2 border-[#C8A85B] border-t-transparent rounded-full animate-spin" />
-                  <span>{lang === 'en' ? 'Downloading update and installing automatically...' : lang === 'tr' ? 'Güncelleme indiriliyor ve otomatik kuruluyor...' : lang === 'ur' ? 'اپ ڈیٹ ڈاؤن لوڈ ہو رہی ہے اور خودکار انسٹالیشن جاری ہے...' : lang === 'fr' ? 'Téléchargement et installation en cours...' : 'جاري تنزيل التحديث والتثبيت التلقائي...'}</span>
+                  <span>{lang === 'en' ? 'Downloading update and installing automatically...' : lang === 'tr' ? 'Güncelleme indiriliyor ve otomatik kuruluyor...' : lang === 'ur' ? 'اپ ڈیٹ ڈاؤن لوڈ ہو رہی ہے اور خودکار انسٹالیشن جاری ہے...' : lang === 'fr' ? 'Téléchargement et installation en cours...' : lang === 'it' ? 'Download dell’aggiornamento e installazione automatica in corso...' : lang === 'de' ? 'Update wird heruntergeladen und automatisch installiert...' : 'جاري تنزيل التحديث والتثبيت التلقائي...'}</span>
                 </>
               ) : (
                 <>
@@ -413,10 +433,10 @@ export default function InstallAppModal({
             </button>
 
             <div className="p-4 rounded-2xl bg-[#C8A85B]/15 border border-[#C8A85B]/40 text-xs text-[#123B2A] space-y-2">
-              <p className="font-bold">{lang === 'en' ? 'How to install the APK file:' : lang === 'tr' ? 'APK dosyası nasıl kurulur:' : lang === 'ur' ? 'APK فائل انسٹال کرنے کا طریقہ:' : lang === 'fr' ? 'Comment installer le fichier APK :' : 'طريقة تثبيت ملف الـ APK:'}</p>
-              <p>{lang === 'en' ? '1. Tap the download button above.' : lang === 'tr' ? '1. Yukarıdaki indirme butonuna dokunun.' : lang === 'ur' ? '1. اوپر دیے گئے ڈاؤن لوڈ بٹن پر کلک کریں۔' : lang === 'fr' ? '1. Appuyez sur le bouton de téléchargement ci-dessus.' : '1. اضغط على زر التحميل أعلاه.'}</p>
-              <p>{lang === 'en' ? '2. Once downloaded, open the file and tap "Install" (you may need to allow install from this source).' : lang === 'tr' ? '2. İndirme tamamlandığında dosyayı açın ve "Yükle"ye dokunun (bu kaynaktan yüklemeye izin vermeniz istenebilir).' : lang === 'ur' ? '2. ڈاؤن لوڈ مکمل ہونے کے بعد فائل کھولیں اور "انسٹال" پر کلک کریں (نامعلوم ذرائع کی اجازت درکار ہو سکتی ہے)۔' : lang === 'fr' ? '2. Une fois téléchargé, ouvrez le fichier et appuyez sur « Installer » (autorisez cette source si demandé).' : '2. بعد اكتمال التنزيل، افتح الملف واضغط على «تثبيت» (قد يطلب منك السماح بالتثبيت من هذا المصدر).'}</p>
-              <p>{lang === 'en' ? '3. The app will be installed and ready to use while preserving all your reading progress and settings.' : lang === 'tr' ? '3. Uygulama yüklenecek ve tüm okuma ilerlemeniz ile ayarlarınız korunarak kullanıma hazır olacaktır.' : lang === 'ur' ? '3. ایپ انسٹال ہو جائے گی اور آپ کے تمام کوائف و ترتیبات کے ساتھ فوری کام شروع کر دے گی۔' : lang === 'fr' ? '3. L’application sera installée en conservant toute votre progression et vos paramètres.' : '3. سيتم تثبيت التطبيق ويعمل مباشرة مع الحفاظ التام على تقدمك وإعداداتك.'}</p>
+              <p className="font-bold">{lang === 'en' ? 'How to install the APK file:' : lang === 'tr' ? 'APK dosyası nasıl kurulur:' : lang === 'ur' ? 'APK فائل انسٹال کرنے کا طریقہ:' : lang === 'fr' ? 'Comment installer le fichier APK :' : lang === 'it' ? 'Come installare il file APK:' : lang === 'de' ? 'So installieren Sie die APK-Datei:' : 'طريقة تثبيت ملف الـ APK:'}</p>
+              <p>{lang === 'en' ? '1. Tap the download button above.' : lang === 'tr' ? '1. Yukarıdaki indirme butonuna dokunun.' : lang === 'ur' ? '1. اوپر دیے گئے ڈاؤن لوڈ بٹن پر کلک کریں۔' : lang === 'fr' ? '1. Appuyez sur le bouton de téléchargement ci-dessus.' : lang === 'it' ? '1. Tocca il pulsante di download qui sopra.' : lang === 'de' ? '1. Tippen Sie auf die Download-Schaltfläche oben.' : '1. اضغط على زر التحميل أعلاه.'}</p>
+              <p>{lang === 'en' ? '2. Once downloaded, open the file and tap "Install" (you may need to allow install from this source).' : lang === 'tr' ? '2. İndirme tamamlandığında dosyayı açın ve "Yükle"ye dokunun (bu kaynaktan yüklemeye izin vermeniz istenebilir).' : lang === 'ur' ? '2. ڈاؤن لوڈ مکمل ہونے کے بعد فائل کھولیں اور "انسٹال" پر کلک کریں (نامعلوم ذرائع کی اجازت درکار ہو سکتی ہے)۔' : lang === 'fr' ? '2. Une fois téléchargé, ouvrez le fichier et appuyez sur « Installer » (autorisez cette source si demandé).' : lang === 'it' ? '2. Dopo il download, apri il file e tocca «Installa» (potrebbe essere necessario consentire l’installazione da questa fonte).' : lang === 'de' ? '2. Öffnen Sie nach dem Download die Datei und tippen Sie auf „Installieren“ (ggf. müssen Sie die Installation aus dieser Quelle erlauben).' : '2. بعد اكتمال التنزيل، افتح الملف واضغط على «تثبيت» (قد يطلب منك السماح بالتثبيت من هذا المصدر).'}</p>
+              <p>{lang === 'en' ? '3. The app will be installed and ready to use while preserving all your reading progress and settings.' : lang === 'tr' ? '3. Uygulama yüklenecek ve tüm okuma ilerlemeniz ile ayarlarınız korunarak kullanıma hazır olacaktır.' : lang === 'ur' ? '3. ایپ انسٹال ہو جائے گی اور آپ کے تمام کوائف و ترتیبات کے ساتھ فوری کام شروع کر دے گی۔' : lang === 'fr' ? '3. L’application sera installée en conservant toute votre progression et vos paramètres.' : lang === 'it' ? '3. L’app verrà installata e sarà pronta all’uso, conservando tutti i progressi di lettura e le impostazioni.' : lang === 'de' ? '3. Die App wird installiert und ist einsatzbereit, wobei Ihr gesamter Lesefortschritt und Ihre Einstellungen erhalten bleiben.' : '3. سيتم تثبيت التطبيق ويعمل مباشرة مع الحفاظ التام على تقدمك وإعداداتك.'}</p>
             </div>
           </div>
         )}
@@ -427,7 +447,7 @@ export default function InstallAppModal({
             <div className="p-4 rounded-2xl bg-white border border-[#C8A85B]/30 shadow-xs space-y-2">
               <h3 className="font-bold text-sm text-[#123B2A] flex items-center gap-2" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                 <span>⚙️</span>
-                <span>{lang === 'en' ? 'Native Android Project (Android Studio & Gradle)' : lang === 'tr' ? 'Yerel Android Projesi (Android Studio & Gradle)' : lang === 'ur' ? 'اصلی اینڈرائیڈ پروجیکٹ (اینڈرائیڈ اسٹوڈیو اور گریڈل)' : lang === 'fr' ? 'Projet Android natif (Android Studio & Gradle)' : 'مشروع أندرويد الأصيل (Android Studio & Gradle)'}</span>
+                <span>{lang === 'en' ? 'Native Android Project (Android Studio & Gradle)' : lang === 'tr' ? 'Yerel Android Projesi (Android Studio & Gradle)' : lang === 'ur' ? 'اصلی اینڈرائیڈ پروجیکٹ (اینڈرائیڈ اسٹوڈیو اور گریڈل)' : lang === 'fr' ? 'Projet Android natif (Android Studio & Gradle)' : lang === 'it' ? 'Progetto Android nativo (Android Studio e Gradle)' : lang === 'de' ? 'Natives Android-Projekt (Android Studio & Gradle)' : 'مشروع أندرويد الأصيل (Android Studio & Gradle)'}</span>
               </h3>
               <p className="text-xs leading-relaxed opacity-80" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                 {lang === 'en'
@@ -438,6 +458,10 @@ export default function InstallAppModal({
                   ? 'android/ فولڈر کے اندر اینڈرائیڈ اسٹوڈیو سے مکمل مطابقت رکھنے والا پروجیکٹ تیار ہے۔'
                   : lang === 'fr'
                   ? 'Un projet Android natif complet compatible avec Android Studio est disponible dans le dossier android/.'
+                  : lang === 'it'
+                  ? 'Un progetto Android nativo completo è disponibile nella cartella android/, compatibile con Android Studio.'
+                  : lang === 'de'
+                  ? 'Ein vollständiges natives Android-Projekt ist im Ordner android/ verfügbar und mit Android Studio kompatibel.'
                   : 'تم بالفعل إنشاء مشروع أندرويد كامل داخل مجلد android/ متوافق مع Android Studio ومع كافة الصلاحيات.'}
               </p>
             </div>

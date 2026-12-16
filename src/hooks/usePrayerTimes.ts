@@ -62,9 +62,9 @@ function getSalatukActivePrayer(
   let subText: string;
 
   const nextPrefix =
-    lang === 'en' ? 'Next Prayer:' : lang === 'ur' ? 'اگلی نماز:' : lang === 'tr' ? 'Sonraki Vakit:' : lang === 'fr' ? 'Prochaine prière :' : 'الصلاة القادمة:';
+    lang === 'en' ? 'Next Prayer:' : lang === 'ur' ? 'اگلی نماز:' : lang === 'tr' ? 'Sonraki Vakit:' : lang === 'fr' ? 'Prochaine prière :' : lang === 'it' ? 'Prossima preghiera:' : lang === 'de' ? 'Nächstes Gebet:' : 'الصلاة القادمة:';
   const prevPrefix =
-    lang === 'en' ? 'Previous Prayer:' : lang === 'ur' ? 'پچھلی نماز:' : lang === 'tr' ? 'Önceki Vakit:' : lang === 'fr' ? 'Prière précédente :' : 'الصلاة السابقة:';
+    lang === 'en' ? 'Previous Prayer:' : lang === 'ur' ? 'پچھلی نماز:' : lang === 'tr' ? 'Önceki Vakit:' : lang === 'fr' ? 'Prière précédente :' : lang === 'it' ? 'Preghiera precedente:' : lang === 'de' ? 'Vorheriges Gebet:' : 'الصلاة السابقة:';
 
   // For the first 1 hour after Adhan (elapsedSec < 3600):
   // Show elapsed time since Adhan with '+' in red
@@ -328,6 +328,10 @@ export function usePrayerTimes() {
                         ? 'Ezan vakti geldi (Şeyh Muhammed Cazi)'
                         : lang === 'fr'
                           ? "C'est l'heure de l'Adhan (Récité par Cheikh Mohamed Jazi)"
+                          : lang === 'it'
+                          ? 'È l’ora dell’Adhan (recitato dallo Sceicco Mohamed Jazi)'
+                          : lang === 'de'
+                          ? 'Zeit für den Adhan (rezitiert von Scheich Mohamed Jazi)'
                           : 'حان موعد الأذان بصوت الشيخ محمد جازي';
                 const webBody = `${prayer.name} . ${formatTime12Clean(prayer.time)} • ${adhanDueText}`;
 
@@ -364,6 +368,10 @@ export function usePrayerTimes() {
                       ? `${prayer.name} ezan vakti geldi`
                       : lang === 'fr'
                         ? `C'est maintenant l'heure de l'Adhan de ${prayer.name}`
+                        : lang === 'it'
+                        ? `È ora dell’Adhan di ${prayer.name}`
+                        : lang === 'de'
+                        ? `Es ist jetzt Zeit für den Adhan von ${prayer.name}`
                         : `حان الآن موعد أذان صلاة ${prayer.name}`;
               announceToScreenReader(adhanSrText);
             }
@@ -434,6 +442,10 @@ export function usePrayerTimes() {
               ? 'Doğru namaz vakitleri için konumunuz belirleniyor'
               : activeLang === 'fr'
                 ? 'Détection de votre position géographique pour des horaires précis'
+                : activeLang === 'it'
+                ? 'Rilevamento della tua posizione geografica per orari di preghiera precisi'
+                : activeLang === 'de'
+                ? 'Ihr geografischer Standort wird für genaue Gebetszeiten ermittelt'
                 : 'جاري تحديد موقعك الجغرافي لحساب مواقيت الصلاة بدقة';
       speakAccessibility(gpsDetectingMsg);
     }
@@ -467,6 +479,10 @@ export function usePrayerTimes() {
                 ? `Konumunuz belirlendi: ${locLocalized}`
                 : activeLang === 'fr'
                   ? `Position détectée : ${locLocalized}`
+                  : activeLang === 'it'
+                  ? `Posizione rilevata: ${locLocalized}`
+                  : activeLang === 'de'
+                  ? `Standort erkannt: ${locLocalized}`
                   : `تم تحديد موقعك: ${locLocalized}`;
         speakAccessibility(locDoneMsg);
         announceToScreenReader(locDoneMsg);
@@ -521,6 +537,10 @@ export function usePrayerTimes() {
               ? `Ağ bağlantısı olmadığı için ${fallbackCity} vakitleri kullanılıyor`
               : activeLang === 'fr'
                 ? `Utilisation des horaires enregistrés pour ${fallbackCity} (hors ligne)`
+                : activeLang === 'it'
+                ? `Uso degli orari salvati per ${fallbackCity} (nessuna rete)`
+                : activeLang === 'de'
+                ? `Gespeicherte Zeiten für ${fallbackCity} werden verwendet (kein Netzwerk)`
                 : `تم الاعتماد على توقيت ${fallbackCity} لعدم توفر شبكة`;
       setGpsError(offlineMsg);
       triggerHaptic('alert');
@@ -555,6 +575,10 @@ export function usePrayerTimes() {
             ? `Seçilen şehir: ${localizedName}`
             : activeLang === 'fr'
               ? `Ville sélectionnée : ${localizedName}`
+              : activeLang === 'it'
+              ? `Città selezionata: ${localizedName}`
+              : activeLang === 'de'
+              ? `Ausgewählte Stadt: ${localizedName}`
               : `تم اختيار مدينة ${localizedName}`;
     speakAccessibility(selectedMsg);
     announceToScreenReader(selectedMsg);

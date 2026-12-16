@@ -31,6 +31,10 @@ export default function AthkarToast({
           ? 'Sesli Zikir'
           : lang === 'fr'
             ? 'Rappel vocal'
+            : lang === 'it'
+            ? 'Ricordo vocale'
+            : lang === 'de'
+            ? 'Sprachliche Erinnerung'
             : 'ذكر صوتي مبارك';
   const virtueLabel =
     lang === 'en'
@@ -41,6 +45,10 @@ export default function AthkarToast({
           ? 'Fazileti: '
           : lang === 'fr'
             ? 'Mérite : '
+            : lang === 'it'
+            ? 'Virtù: '
+            : lang === 'de'
+            ? 'Vorzug: '
             : 'فضل الذكر: ';
   const replayLabel =
     lang === 'en'
@@ -51,6 +59,10 @@ export default function AthkarToast({
           ? '🔊 Tekrar Dinle'
           : lang === 'fr'
             ? '🔊 Réécouter'
+            : lang === 'it'
+            ? '🔊 Riascolta'
+            : lang === 'de'
+            ? '🔊 Erneut abspielen'
             : '🔊 إعادة الاستماع';
   const closeAria =
     lang === 'en'
@@ -61,6 +73,10 @@ export default function AthkarToast({
           ? 'Bildirimi kapat'
           : lang === 'fr'
             ? 'Fermer la notification'
+            : lang === 'it'
+            ? 'Chiudi il promemoria'
+            : lang === 'de'
+            ? 'Erinnerung schließen'
             : 'إغلاق التنبيه';
 
   return (
