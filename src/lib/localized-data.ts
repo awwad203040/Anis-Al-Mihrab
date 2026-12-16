@@ -214,6 +214,20 @@ export function getLocalizedPrayerName(key: PrayerKey, lang: SupportedLanguage):
 // ============================================================================
 
 export const LOCALIZED_RECITERS: Record<number, LocalizedTuple> = {
+  115: {
+    ar: 'محمود علي البنا (مرتل)',
+    en: 'Mahmoud Ali Al-Banna (Murattal)',
+    ur: 'محمود علی البنا (مرتل)',
+    tr: 'Mahmud Ali el-Bennâ (Mürattel)',
+    fr: 'Mahmoud Ali Al-Banna (Murattal)',
+  },
+  116: {
+    ar: 'محمود علي البنا (مجود)',
+    en: 'Mahmoud Ali Al-Banna (Mujawwad)',
+    ur: 'محمود علی البنا (مجود)',
+    tr: 'Mahmud Ali el-Bennâ (Mücevved)',
+    fr: 'Mahmoud Ali Al-Banna (Mujawwad)',
+  },
   100: {
     ar: 'محمد صديق المنشاوي (المصحف المعلم)',
     en: 'Mohamed Siddiq Al-Minshawi (Teacher / Muallim)',

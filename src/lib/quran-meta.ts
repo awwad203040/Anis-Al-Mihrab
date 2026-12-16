@@ -208,6 +208,8 @@ export const POPULAR_RECITERS: ReciterInfo[] = [
   { id: 114, name: 'محمد رفعت (التسجيلات الإذاعية النادرة - 31 سورة)', englishName: 'Muhammad Rifat (Radio Archive - 31 Surahs)' },
   { id: 4, name: 'أبو بكر الشاطري', englishName: 'Abu Bakr al-Shatri' },
   { id: 5, name: 'هاني الرفاعي', englishName: 'Hani ar-Rifai' },
+  { id: 115, name: 'محمود علي البنا (مرتل)', englishName: 'Mahmoud Ali Al-Banna (Murattal)' },
+  { id: 116, name: 'محمود علي البنا (مجود)', englishName: 'Mahmoud Ali Al-Banna (Mujawwad)' },
 ];
 
 /**
@@ -280,6 +282,8 @@ export const RECITER_AUDIO_SERVERS: Record<number, string> = {
   114: 'https://cdn.mp3quran.net/audio/muhammad-refaat/r1', // Muhammad Rifat (التسجيلات الإذاعية النادرة)
   4: 'https://cdn.mp3quran.net/audio/abubakr-shatri/r1', // Abu Bakr al-Shatri
   5: 'https://cdn.mp3quran.net/audio/hani-rifai/r1', // Hani ar-Rifai
+  115: 'https://cdn.mp3quran.net/audio/mahmoud-banna/r1', // Mahmoud Ali Al-Banna Murattal
+  116: 'https://cdn.mp3quran.net/audio/mahmoud-banna/r2', // Mahmoud Ali Al-Banna Mujawwad
 };
 
 export function getDirectReciterAudioUrl(reciterId: number, surahNumber: number): string {
@@ -323,6 +327,8 @@ export const RECITER_AUDIO_FALLBACK_SERVERS: Record<number, string> = {
   114: 'https://cdn.mp3quran.net/download/audio/muhammad-refaat/r1',
   4: 'https://download.quranicaudio.com/qdc/abu_bakr_shatri/murattal',
   5: 'https://download.quranicaudio.com/qdc/hani_ar_rifai/murattal',
+  115: 'https://server7.mp3quran.net/bna',
+  116: 'https://server7.mp3quran.net/bna_mjwd',
 };
 
 export function getFallbackReciterAudioUrl(reciterId: number, surahNumber: number): string {
