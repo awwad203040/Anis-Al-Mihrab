@@ -1319,7 +1319,7 @@ function MushafReaderInner() {
           </div>
         ) : !pageImageError ? (
           /* Madinah Mushaf Page View - Identical to King Fahd Complex / User's Uploaded Image */
-          <div className="relative w-full flex flex-col items-center justify-center select-none py-1">
+          <div className="relative w-full flex flex-col items-center justify-center select-none py-1" style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 28px)" }}>
             {/* Quick Top Info Bar */}
             <div
               className={`w-full mb-1.5 flex items-center justify-between text-xs font-bold px-2.5 gap-1.5 transition-all ${
