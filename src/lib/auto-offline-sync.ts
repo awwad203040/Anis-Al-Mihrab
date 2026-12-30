@@ -103,7 +103,7 @@ export async function startAutomaticOfflineSync(): Promise<void> {
       mushafPagesTotal: 604,
       mushafComplete: pagesProgress.isComplete,
       isSyncing: true,
-      currentTask: pagesProgress.isComplete ? 'تحميل مصحف المنشاوي...' : 'تحميل صفحات المصحف الشريف...',
+      currentTask: pagesProgress.isComplete ? 'اكتملت المزامنة' : 'تحميل صفحات المصحف الشريف...',
     });
 
     if (!pagesProgress.isComplete && !signal.aborted) {
@@ -123,7 +123,12 @@ export async function startAutomaticOfflineSync(): Promise<void> {
 
     if (signal.aborted) return;
 
-    // 2. Check and Download Sheikh Al-Minshawi Audio
+    // 2. Sheikh Al-Minshawi full recitation: NOT auto-downloaded.
+    // Measured 2026-12-30: 114 surahs = 1,670 MB (mp3quran r1) /
+    // 1,666 MB (quranicaudio fallback). User decision same day:
+    // «لو هيعدي ٦٠ او ٨٠ ميجا بلاشها الآن» — manual per-surah download
+    // in the offline audio screen remains available unchanged.
+    const AUTO_DOWNLOAD_MINSHAWI = false;
     const downloadedSurahs = await getDownloadedSurahsForReciter(MINSHAWI_RECITER_ID);
     const downloadedSet = new Set(downloadedSurahs);
 
@@ -131,10 +136,10 @@ export async function startAutomaticOfflineSync(): Promise<void> {
       minshawiSurahsCached: downloadedSet.size,
       minshawiSurahsTotal: 114,
       minshawiComplete: downloadedSet.size >= 114,
-      currentTask: downloadedSet.size >= 114 ? 'اكتمل التحميل' : 'تحميل مصحف الشيخ المنشاوي...',
+      currentTask: downloadedSet.size >= 114 ? 'اكتمل التحميل' : 'تلاوة المنشاوي متاحة للتحميل اليدوي',
     });
 
-    if (downloadedSet.size < 114 && !signal.aborted) {
+    if (AUTO_DOWNLOAD_MINSHAWI && downloadedSet.size < 114 && !signal.aborted) {
       console.log(`NoorAlQuran: Auto-syncing Sheikh Al-Minshawi audio (${downloadedSet.size}/114 surahs cached)...`);
 
       for (const surahNum of ALL_114_SURAHS) {
