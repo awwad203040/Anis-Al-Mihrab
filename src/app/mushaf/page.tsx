@@ -434,11 +434,11 @@ function MushafReaderInner() {
   useEffect(() => {
     if (currentPage < 604) {
       const nextImg = new Image();
-      nextImg.src = `/api/quran/page-image?page=${currentPage + 1}&v=2`;
+      nextImg.src = `/api/quran/page-image?page=${currentPage + 1}&v=3`;
     }
     if (currentPage > 1) {
       const prevImg = new Image();
-      prevImg.src = `/api/quran/page-image?page=${currentPage - 1}&v=2`;
+      prevImg.src = `/api/quran/page-image?page=${currentPage - 1}&v=3`;
     }
   }, [currentPage]);
 
@@ -1393,7 +1393,7 @@ function MushafReaderInner() {
               >
                 {/* Authentic Madinah Mushaf Page Image - in landscape fills full screen width for clear readability */}
                 <img
-                  src={offlineBlobUrl || `/api/quran/page-image?page=${currentPage}&v=2`}
+                  src={offlineBlobUrl || `/api/quran/page-image?page=${currentPage}&v=3`}
                   alt={`مصحف المدينة المنورة - صفحة ${currentPage}`}
                   onError={() => {
                     if (!offlineBlobUrl) {

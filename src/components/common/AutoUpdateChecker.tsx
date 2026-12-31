@@ -46,7 +46,7 @@ export default function AutoUpdateChecker() {
           const keys = await caches.keys();
           await Promise.all(
             keys
-              .filter((k) => k !== 'noor-mushaf-pages-v1')
+              .filter((k) => k !== 'noor-mushaf-pages-v2')
               .map((k) => caches.delete(k))
           );
         } catch {}

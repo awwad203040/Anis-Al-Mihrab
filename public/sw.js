@@ -1,6 +1,8 @@
-// Anis Al-Mihrab - Noor & Huda Service Worker (PWA Offline Support & Instant Updates v57)
-const CACHE_NAME = 'anis-almihrab-v57';
-const PAGES_CACHE_NAME = 'noor-mushaf-pages-v1';
+// Anis Al-Mihrab - Noor & Huda Service Worker (PWA Offline Support & Instant Updates v58)
+const CACHE_NAME = 'anis-almihrab-v58';
+// v2: coloured Madinah pages (2026-12-31). Activating deletes the old v1
+// cache so black-and-white pages stored on the phone are never shown again.
+const PAGES_CACHE_NAME = 'noor-mushaf-pages-v2';
 
 const CORE_ASSETS = [
   '/',
@@ -250,28 +252,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 5. Quran Page Images (files.quran.app): Cache-First from PAGES_CACHE_NAME
-  if (url.hostname.includes('files.quran.app') || url.pathname.includes('/hafs/madani/')) {
+  // 5. Quran Page Images: Cache-First from PAGES_CACHE_NAME, exact URL only.
+  // No ignoreSearch: the ?v= version in the URL must distinguish the coloured
+  // pages from any older black-and-white copy cached under an older URL.
+  if (
+    url.hostname.includes('motakafi-mushaf.pages.dev') ||
+    url.hostname.includes('files.quran.app') ||
+    url.pathname.includes('/hafs/madani/') ||
+    url.pathname === '/api/quran/page-image'
+  ) {
     event.respondWith(
       caches.open(PAGES_CACHE_NAME).then((pagesCache) => {
-        return pagesCache.match(event.request.url, { ignoreSearch: true }).then((cached) => {
+        return pagesCache.match(event.request.url).then((cached) => {
           if (cached) return cached;
-          return caches.match(event.request.url, { ignoreSearch: true }).then((anyCached) => {
-            if (anyCached) return anyCached;
-            return fetch(event.request)
-              .then((response) => {
-                if (response && (response.ok || response.type === 'opaque')) {
-                  try {
-                    const clone = response.clone();
-                    pagesCache.put(event.request.url, clone).catch(() => {});
-                  } catch (_) {}
-                }
-                return response;
-              })
-              .catch(() => {
-                return pagesCache.match(event.request.url, { ignoreSearch: true });
-              });
-          });
+          return fetch(event.request)
+            .then((response) => {
+              if (response && (response.ok || response.type === 'opaque')) {
+                try {
+                  const clone = response.clone();
+                  pagesCache.put(event.request.url, clone).catch(() => {});
+                } catch (_) {}
+              }
+              return response;
+            })
+            .catch(() => pagesCache.match(event.request.url));
         });
       })
     );

@@ -22,7 +22,7 @@ export function getPageImageUrl(page: number): string {
 }
 
 export function getProxyPageImageUrl(page: number): string {
-  return `/api/quran/page-image?page=${page}&v=2`;
+  return `/api/quran/page-image?page=${page}&v=3`;
 }
 
 /**
@@ -90,7 +90,14 @@ export async function getPageFromIDB(pageNum: number): Promise<Blob | null> {
 
       req.onsuccess = () => {
         if (req.result instanceof Blob) {
-          resolve(req.result);
+          // Pages downloaded before 2026-12-31 are the old black-and-white
+          // PNGs; the coloured Madinah pages are WebP. While online, ignore
+          // an old PNG so the new coloured page loads from the network
+          // instead of the stale copy stored on the phone. Offline, the old
+          // copy is still better than no page at all.
+          const isColoured = req.result.type.includes('webp');
+          const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+          resolve(isColoured || isOffline ? req.result : null);
         } else {
           resolve(null);
         }
@@ -114,18 +121,26 @@ export async function getCachedPageNumbersFromIDB(): Promise<Set<number>> {
     try {
       const tx = db.transaction(IDB_STORE_NAME, 'readonly');
       const store = tx.objectStore(IDB_STORE_NAME);
-      const req = store.getAllKeys();
-
+      // Cursor one page at a time (never getAll: reading 604 page blobs
+      // into memory at once froze the phone before).
+      const req = store.openCursor();
       req.onsuccess = () => {
-        if (Array.isArray(req.result)) {
-          req.result.forEach((key) => {
-            const num = typeof key === 'number' ? key : parseInt(String(key), 10);
-            if (!isNaN(num) && num >= 1 && num <= TOTAL_QURAN_PAGES) {
-              set.add(num);
-            }
-          });
+        const cursor = req.result;
+        if (!cursor) {
+          resolve(set);
+          return;
         }
-        resolve(set);
+        const num = typeof cursor.key === 'number' ? cursor.key : parseInt(String(cursor.key), 10);
+        const blob = cursor.value;
+        // Only the coloured WebP pages count as downloaded; old
+        // black-and-white PNGs are re-downloaded in the new style.
+        if (
+          !isNaN(num) && num >= 1 && num <= TOTAL_QURAN_PAGES &&
+          blob instanceof Blob && blob.type.includes('webp')
+        ) {
+          set.add(num);
+        }
+        cursor.continue();
       };
       req.onerror = () => resolve(set);
     } catch {
@@ -155,7 +170,7 @@ export async function checkOfflineProgress(): Promise<{
       try {
         const cache = await caches.open(PAGES_CACHE_NAME);
         const keys = await cache.keys();
-        const pageKeys = keys.filter((req) => req.url.includes('/width_1024/page') || req.url.includes('/api/quran/page-image'));
+        const pageKeys = keys.filter((req) => req.url.includes('/images/hafs/') || req.url.includes('/api/quran/page-image'));
         cacheCount = pageKeys.length;
       } catch {}
     }
@@ -398,6 +413,7 @@ export async function clearOfflinePages(): Promise<void> {
 
     if ('caches' in window) {
       await caches.delete(PAGES_CACHE_NAME);
+      await caches.delete('noor-mushaf-pages-v1');
     }
   } catch (err) {
     console.warn('Failed to clear offline pages:', err);
