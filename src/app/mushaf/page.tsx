@@ -434,11 +434,11 @@ function MushafReaderInner() {
   useEffect(() => {
     if (currentPage < 604) {
       const nextImg = new Image();
-      nextImg.src = `https://files.quran.app/hafs/madani/width_1024/page${(currentPage + 1).toString().padStart(3, '0')}.png`;
+      nextImg.src = `/api/quran/page-image?page=${currentPage + 1}&v=2`;
     }
     if (currentPage > 1) {
       const prevImg = new Image();
-      prevImg.src = `https://files.quran.app/hafs/madani/width_1024/page${(currentPage - 1).toString().padStart(3, '0')}.png`;
+      prevImg.src = `/api/quran/page-image?page=${currentPage - 1}&v=2`;
     }
   }, [currentPage]);
 
@@ -1393,11 +1393,11 @@ function MushafReaderInner() {
               >
                 {/* Authentic Madinah Mushaf Page Image - in landscape fills full screen width for clear readability */}
                 <img
-                  src={offlineBlobUrl || `/api/quran/page-image?page=${currentPage}`}
+                  src={offlineBlobUrl || `/api/quran/page-image?page=${currentPage}&v=2`}
                   alt={`مصحف المدينة المنورة - صفحة ${currentPage}`}
                   onError={() => {
                     if (!offlineBlobUrl) {
-                      const directUrl = `https://files.quran.app/hafs/madani/width_1024/page${currentPage.toString().padStart(3, '0')}.png`;
+                      const directUrl = `https://motakafi-mushaf.pages.dev/images/hafs/${currentPage.toString().padStart(3, '0')}.webp`;
                       const testImg = new Image();
                       testImg.src = directUrl;
                       testImg.onload = () => {
@@ -1410,7 +1410,7 @@ function MushafReaderInner() {
                       setPageImageError(true);
                     }
                   }}
-                  className={`w-full h-auto contrast-[1.35] brightness-[0.97] ${
+                  className={`w-full h-auto contrast-[1.08] ${
                     'max-h-none'
                   } object-contain transition-all duration-200 pointer-events-none landscape:max-h-none ${
                     settings.nightMode ? 'invert-[0.92] hue-rotate-180 brightness-95 contrast-125' : ''

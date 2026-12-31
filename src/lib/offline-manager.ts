@@ -18,11 +18,11 @@ export interface DownloadProgress {
 
 export function getPageImageUrl(page: number): string {
   const pad = page.toString().padStart(3, '0');
-  return `https://files.quran.app/hafs/madani/width_1024/page${pad}.png`;
+  return `https://motakafi-mushaf.pages.dev/images/hafs/${pad}.webp`;
 }
 
 export function getProxyPageImageUrl(page: number): string {
-  return `/api/quran/page-image?page=${page}`;
+  return `/api/quran/page-image?page=${page}&v=2`;
 }
 
 /**

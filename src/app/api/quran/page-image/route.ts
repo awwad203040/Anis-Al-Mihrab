@@ -22,8 +22,11 @@ export async function GET(request: NextRequest) {
     }
 
     const pad = pageNum.toString().padStart(3, '0');
-    const primaryUrl = `https://files.quran.app/hafs/madani/width_1024/page${pad}.png`;
-    const fallbackUrl = `https://android.quran.com/data/width_1024/page${pad}.png`;
+    // Coloured Madinah Mushaf pages with the ornate printed frame (pages 1-2
+    // fully decorated), as requested by the user 2026-12-31 from his own
+    // screenshots. Plain black-and-white pages remain the fallback.
+    const primaryUrl = `https://motakafi-mushaf.pages.dev/images/hafs/${pad}.webp`;
+    const fallbackUrl = `https://files.quran.app/hafs/madani/width_1024/page${pad}.png`;
 
     const requestHeaders = {
       'User-Agent': 'AnisAlMihrab/3.8.0 (Anis Al-Mihrab - Nour Wa Huda; https://awwad2030.vercel.app)',
@@ -59,7 +62,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse(buffer, {
       status: 200,
       headers: {
-        'Content-Type': 'image/png',
+        'Content-Type': imageRes.headers.get('content-type') || 'image/webp',
         'Cache-Control': 'public, max-age=31536000, immutable',
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET, OPTIONS',
