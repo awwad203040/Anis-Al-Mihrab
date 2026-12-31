@@ -132,7 +132,7 @@ export default function PageNavigator({
     <>
       <nav
         className="sticky bottom-0 z-20 flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 shadow-[0_-2px_12px_rgba(0,0,0,0.15)] border-t border-[#C8A85B]/30"
-        style={{ backgroundColor: '#123B2A', color: 'white' }}
+        style={{ backgroundColor: '#123B2A', color: 'white', bottom: 'env(safe-area-inset-bottom, 0px)', paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom, 0px))' }}
         dir={isRtl ? 'rtl' : 'ltr'}
         aria-label={t('page_navigator_title')}
       >

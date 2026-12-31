@@ -529,16 +529,11 @@ function MushafReaderInner() {
       swipeTouchRef.current = null;
       setIsPanning(false);
     } else if (e.touches.length === 1 && pageZoom > 100) {
-      // 1 finger = Pan / Drag the zoomed page
-      panStartRef.current = {
-        touchX: e.touches[0].clientX,
-        touchY: e.touches[0].clientY,
-        startX: panOffset.x,
-        startY: panOffset.y,
-      };
+      // Zoomed page stays fixed (user request 2026-12-31): no 1-finger pan/drag.
+      panStartRef.current = null;
       hasMovedPanRef.current = false;
       swipeTouchRef.current = null;
-      setIsPanning(true);
+      setIsPanning(false);
     } else if (e.touches.length === 1 && pageZoom <= 100) {
       // 1 finger at normal zoom = Swipe page flipping (سحب لليمين أو اليسار للتنقل بين الصفحات)
       swipeTouchRef.current = {
@@ -671,7 +666,8 @@ function MushafReaderInner() {
 
   // Mouse pan handlers for desktop / mouse interactions
   const handleMouseDown = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (pageZoom > 100 && e.button === 0) {
+    // Zoomed page stays fixed: no mouse drag/pan.
+    if (false && pageZoom > 100 && e.button === 0) {
       isMouseDownRef.current = true;
       panStartRef.current = {
         touchX: e.clientX,
@@ -1374,7 +1370,7 @@ function MushafReaderInner() {
               className={`relative w-full ${
                 isLandscape ? 'max-w-none w-full rounded-none sm:rounded-2xl' : 'max-w-none w-full rounded-xl'
               } mx-auto flex items-center justify-center overflow-hidden shadow-2xl border-2 border-[#C8A85B]/50 bg-[#FBF8EF] landscape:max-w-none select-none ${
-                pageZoom > 100 ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''
+                ''
               }`}
               style={{
                 touchAction: pageZoom > 100 ? 'none' : 'pan-y',
@@ -1385,7 +1381,7 @@ function MushafReaderInner() {
                 className="w-full flex items-center justify-center relative"
                 style={{
                   transform: pageZoom !== 100
-                    ? `translate3d(${panOffset.x}px, ${panOffset.y}px, 0) scale(${pageZoom / 100})`
+                    ? `scale(${pageZoom / 100})`
                     : undefined,
                   transformOrigin: 'center center',
                   transition: isPanning ? 'none' : 'transform 180ms ease-out',
@@ -1426,7 +1422,7 @@ function MushafReaderInner() {
             {/* Bottom Page Navigation Controls */}
             <div
               className="fixed inset-x-1 sm:inset-x-2 z-30 flex items-center justify-between gap-1.5 text-[11px] font-bold"
-              style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 56px)' }}
+              style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 6px)' }}
             >
               {/* Next Page Button */}
               <button
@@ -1478,7 +1474,7 @@ function MushafReaderInner() {
             </div>
 
             {/* Spacer so the fixed bottom controls never cover the page end */}
-            <div className="h-32" aria-hidden="true" />
+            <div className="h-20" aria-hidden="true" />
 
             {/* نافذة آيات وتفسير الصفحة مع قائمة التفاسير على اليسار واختيار المفسر المباشر */}
             <PageVersesTafsirDrawer
