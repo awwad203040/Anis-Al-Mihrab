@@ -549,3 +549,24 @@ body {
 
 
 
+
+/* Rotating golden ring around the home logo (owner trial 2026-12-31).
+   The ring orbits slowly; each phrase counter-rotates so it stays
+   upright and readable while circling the logo. */
+@keyframes logoRingOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes logoRingItem {
+  from { transform: rotate(calc(-1 * var(--ring-angle, 0deg))); }
+  to { transform: rotate(calc(-1 * var(--ring-angle, 0deg) - 360deg)); }
+}
+.logo-ring-orbit {
+  animation: logoRingOrbit 36s linear infinite;
+}
+.logo-ring-item {
+  animation: logoRingItem 36s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-ring-orbit, .logo-ring-item { animation: none; }
+}

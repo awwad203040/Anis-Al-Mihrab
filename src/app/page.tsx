@@ -903,25 +903,56 @@ export default function HomePage() {
 
           {/* 2. CENTER: شعار التطبيق (تأثير فلاشي جذاب مع الحفاظ التام على حجم الشعار وحجم الخطوط) */}
           <div
-            className="w-full max-w-[270px] mx-auto py-2.5 px-3 sm:py-3 sm:px-4 rounded-2xl border-2 border-[#C8A85B]/70 shadow-lg flex flex-col items-center justify-center text-center transition-transform hover:scale-[1.01] flash-window flash-delay-2"
+            className="w-full max-w-[320px] mx-auto py-2.5 px-3 sm:py-3 sm:px-4 rounded-2xl border-2 border-[#C8A85B]/70 shadow-lg flex flex-col items-center justify-center text-center transition-transform hover:scale-[1.01] flash-window flash-delay-2"
             style={{
               background: 'linear-gradient(135deg, #184E38 0%, #123B2A 50%, #0A271B 100%)',
               boxShadow: '0 4px 16px -3px rgba(0, 0, 0, 0.4), 0 0 10px rgba(200, 168, 91, 0.2)',
             }}
           >
-            <AnimatedLogo size="lg" />
+            {/* Rotating golden ring around the logo (owner trial 2026-12-31):
+                «نور وهدى» + prayer timer orbit the logo; each phrase stays
+                upright while orbiting so it stays readable. To revert,
+                restore the plain <AnimatedLogo size="lg" /> + subtitle <p>
+                (backup: workspace/anis-almihrab/logo-ring-check/). */}
+            <div
+              className="relative w-[214px] h-[214px] sm:w-[226px] sm:h-[226px] shrink-0"
+              role="img"
+              aria-label={`${t('app_subtitle', 'نور وهدى • رفيقك مع القرآن الكريم')} — ${prayerTimes.prayerData.nextPrayer.name} ${prayerTimes.prayerData.nextPrayer.time12}، ${t('remaining')} ${prayerTimes.prayerData.nextPrayer.remainingFormatted}`}
+            >
+              <div className="absolute inset-[38px] rounded-full border border-dashed border-[#C8A85B]/50 pointer-events-none" aria-hidden="true" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <AnimatedLogo size="lg" />
+              </div>
+              <div className="logo-ring-orbit absolute inset-[10px] pointer-events-none" aria-hidden="true">
+                {[
+                  { angle: 0, text: '✨ نور وهدى' },
+                  { angle: 90, text: `🕌 ${prayerTimes.prayerData.nextPrayer.name} ${prayerTimes.prayerData.nextPrayer.time12}` },
+                  { angle: 180, text: '📖 رفيقك مع القرآن الكريم' },
+                  { angle: 270, text: `⏳ ${(prayerTimes.prayerData.nextPrayer.remainingFormatted.match(/\d+/g) || []).map((n, i) => (i === 0 ? n : n.padStart(2, '0'))).join(':')}` },
+                ].map((item) => (
+                  <div
+                    key={item.angle}
+                    className="absolute inset-0"
+                    style={{ transform: `rotate(${item.angle}deg)` }}
+                  >
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                      <span
+                        className="logo-ring-item block whitespace-nowrap rounded-full border border-[#C8A85B]/80 bg-[#0A271B]/95 px-2 py-0.5 text-[10.5px] font-black text-[#FFD700] shadow-md"
+                        style={{ ['--ring-angle' as string]: `${item.angle}deg`, fontFamily: "'Tajawal', sans-serif" }}
+                      >
+                        {item.text}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
             <h1
               className="text-2xl sm:text-3xl font-black text-[#F7EED8] mt-0.5 tracking-wide"
               style={{ fontFamily: "'Amiri', serif" }}
             >
               {t('app_name', 'أنيس المحراب')}
             </h1>
-            <p
-              className="text-xs text-[#C8A85B] font-bold mt-0.5"
-              style={{ fontFamily: "'Tajawal', sans-serif" }}
-            >
-              {t('app_subtitle', 'نور وهدى • رفيقك مع القرآن الكريم')}
-            </p>
           </div>
 
           {/* 3. WIDE CARD: تقدمك في القراءة (بنفس نمط باقي النوافذ: العاج والذهب الملكي) */}
