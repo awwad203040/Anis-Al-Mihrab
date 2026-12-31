@@ -1,7 +1,7 @@
 'use client';
 
 import { checkOfflineProgress, downloadAllPages } from '@/lib/offline-manager';
-import { downloadSurahAudio, isAudioKeyDownloaded, getDownloadedSurahsForReciter } from '@/lib/offline-audio-manager';
+import { downloadSurahAudio, isAudioKeyDownloaded } from '@/lib/offline-audio-manager';
 
 const SYNC_STORAGE_KEY = 'noor_auto_offline_sync_v1';
 const MINSHAWI_RECITER_ID = 9; // Mohamed Siddiq Al-Minshawi (Murattal)
@@ -103,10 +103,19 @@ export async function startAutomaticOfflineSync(): Promise<void> {
       mushafPagesTotal: 604,
       mushafComplete: pagesProgress.isComplete,
       isSyncing: true,
-      currentTask: pagesProgress.isComplete ? 'اكتملت المزامنة' : 'تحميل صفحات المصحف الشريف...',
+      currentTask: pagesProgress.isComplete ? 'اكتملت المزامنة' : 'صفحات المصحف متاحة للتحميل اليدوي',
     });
 
-    if (!pagesProgress.isComplete && !signal.aborted) {
+    // Mushaf pages are NOT auto-downloaded at startup either.
+    // 2026-12-31 user report: app opens very slowly and the readable
+    // Mushaf would not open. Cause: 5s after every open this sync
+    // re-downloaded every missing one of the 604 page images through
+    // the same host (3 concurrent proxy fetches + IndexedDB writes),
+    // starving navigation/API/page-image requests on the phone; if
+    // storage was full it never completed, so it repeated every open.
+    // Manual download in the offline screen remains unchanged.
+    const AUTO_DOWNLOAD_PAGES = false;
+    if (AUTO_DOWNLOAD_PAGES && !pagesProgress.isComplete && !signal.aborted) {
       console.log(`NoorAlQuran: Auto-syncing readable Mushaf (${pagesProgress.cachedCount}/604)...`);
       try {
         await downloadAllPages((progress) => {
@@ -129,8 +138,14 @@ export async function startAutomaticOfflineSync(): Promise<void> {
     // «لو هيعدي ٦٠ او ٨٠ ميجا بلاشها الآن» — manual per-surah download
     // in the offline audio screen remains available unchanged.
     const AUTO_DOWNLOAD_MINSHAWI = false;
-    const downloadedSurahs = await getDownloadedSurahsForReciter(MINSHAWI_RECITER_ID);
-    const downloadedSet = new Set(downloadedSurahs);
+    // Do NOT scan downloaded Minshawi audio here: the old status check
+    // loaded every downloaded surah blob into memory (getAll), which
+    // froze startup on phones holding a large partial recitation.
+    // Reuse the last saved count instead; the manual offline-audio
+    // screen still reads the real list when opened.
+    const downloadedSet = new Set<number>(
+      Array.from({ length: getAutoSyncStatus().minshawiSurahsCached }, (_, i) => i + 1)
+    );
 
     saveAutoSyncStatus({
       minshawiSurahsCached: downloadedSet.size,
@@ -174,7 +189,7 @@ export async function startAutomaticOfflineSync(): Promise<void> {
 
     saveAutoSyncStatus({
       isSyncing: false,
-      currentTask: 'اكتملت المزامنة وحفظ المصحف بدون إنترنت',
+      currentTask: 'اكتمل فحص حالة التحميل بدون إنترنت',
     });
   } catch (err) {
     console.warn('Auto-offline sync general notice:', err);
