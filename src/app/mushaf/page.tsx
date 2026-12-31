@@ -1391,7 +1391,10 @@ function MushafReaderInner() {
                   transition: isPanning ? 'none' : 'transform 180ms ease-out',
                 }}
               >
-                {/* Authentic Madinah Mushaf Page Image - in landscape fills full screen width for clear readability */}
+                {/* Authentic Madinah Mushaf Page Image, enlarged for low vision:
+                    pages 1-2 at 138% and the rest at 113% of screen width, so only
+                    the decorative side frame is cropped by the overflow-hidden
+                    container and no verse text is cut. */}
                 <img
                   src={offlineBlobUrl || `/api/quran/page-image?page=${currentPage}&v=3`}
                   alt={`مصحف المدينة المنورة - صفحة ${currentPage}`}
@@ -1410,9 +1413,9 @@ function MushafReaderInner() {
                       setPageImageError(true);
                     }
                   }}
-                  className={`w-full h-auto contrast-[1.08] ${
-                    'max-h-none'
-                  } object-contain transition-all duration-200 pointer-events-none landscape:max-h-none ${
+                  className={`${
+                    currentPage <= 2 ? 'w-[138%]' : 'w-[113%]'
+                  } max-w-none flex-none h-auto contrast-[1.08] object-contain transition-all duration-200 pointer-events-none ${
                     settings.nightMode ? 'invert-[0.92] hue-rotate-180 brightness-95 contrast-125' : ''
                   }`}
                   loading="eager"
@@ -1421,13 +1424,16 @@ function MushafReaderInner() {
             </div>
 
             {/* Bottom Page Navigation Controls */}
-            <div className={`w-full ${'max-w-none'} mt-3 flex items-center justify-between px-1 gap-2 text-xs font-bold landscape:max-w-none`}>
+            <div
+              className="fixed inset-x-1 sm:inset-x-2 z-30 flex items-center justify-between gap-1.5 text-[11px] font-bold"
+              style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 6px)' }}
+            >
               {/* Next Page Button */}
               <button
                 type="button"
                 onClick={nextPage}
                 disabled={currentPage >= 604}
-                className="flex-1 py-3 px-3 rounded-xl border border-[#C8A85B]/60 bg-[#123B2A] text-white hover:bg-[#0B5B43] active:scale-95 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed"
+                className="flex-1 py-2 px-2 rounded-lg border border-[#C8A85B]/60 bg-[#123B2A] text-white hover:bg-[#0B5B43] active:scale-95 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed"
                 style={{ fontFamily: "'Tajawal', sans-serif" }}
                 title="الانتقال إلى الصفحة التالية"
               >
@@ -1438,7 +1444,7 @@ function MushafReaderInner() {
               <button
                 type="button"
                 onClick={() => setShowCopyModal(true)}
-                className="py-3 px-3 sm:px-3.5 rounded-xl border border-[#C8A85B]/70 bg-white/95 text-[#123B2A] hover:bg-[#FBF8EF] active:scale-95 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="py-2 px-2 rounded-lg border border-[#C8A85B]/70 bg-white/95 text-[#123B2A] hover:bg-[#FBF8EF] active:scale-95 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
                 style={{ fontFamily: "'Tajawal', sans-serif" }}
                 title="تحديد ونسخ أي آية أو جزء من نص الصفحة"
               >
@@ -1450,7 +1456,7 @@ function MushafReaderInner() {
               <button
                 type="button"
                 onClick={() => setShowPageVersesDrawer(!showPageVersesDrawer)}
-                className="py-3 px-3.5 rounded-xl border border-[#C8A85B]/70 bg-[#C8A85B] text-[#123B2A] hover:bg-[#d6b86e] active:scale-95 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="py-2 px-2.5 rounded-lg border border-[#C8A85B]/70 bg-[#C8A85B] text-[#123B2A] hover:bg-[#d6b86e] active:scale-95 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
                 style={{ fontFamily: "'Tajawal', sans-serif" }}
                 title="تفسير واستماع آيات هذه الصفحة"
               >
@@ -1463,13 +1469,16 @@ function MushafReaderInner() {
                 type="button"
                 onClick={previousPage}
                 disabled={currentPage <= 1}
-                className="flex-1 py-3 px-3 rounded-xl border border-[#C8A85B]/60 bg-[#123B2A] text-white hover:bg-[#0B5B43] active:scale-95 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed"
+                className="flex-1 py-2 px-2 rounded-lg border border-[#C8A85B]/60 bg-[#123B2A] text-white hover:bg-[#0B5B43] active:scale-95 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed"
                 style={{ fontFamily: "'Tajawal', sans-serif" }}
                 title="الرجوع إلى الصفحة السابقة"
               >
                 <span>({currentPage > 1 ? currentPage - 1 : 1}) الصفحة السابقة ▶</span>
               </button>
             </div>
+
+            {/* Spacer so the fixed bottom controls never cover the page end */}
+            <div className="h-14" aria-hidden="true" />
 
             {/* نافذة آيات وتفسير الصفحة مع قائمة التفاسير على اليسار واختيار المفسر المباشر */}
             <PageVersesTafsirDrawer
