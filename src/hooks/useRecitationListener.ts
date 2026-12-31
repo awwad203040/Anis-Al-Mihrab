@@ -25,6 +25,11 @@ interface IWindow extends Window {
 
 interface UseRecitationListenerProps {
   verseText: string;
+  verseKey?: string;
+  // When true (a next verse exists), a fully correct recitation keeps the
+  // microphone running: after the modal advances, listening resumes on the
+  // next verse without the reader tapping the mic again (user 2026-12-31).
+  autoContinueOnComplete?: boolean;
   onComplete?: (result: VerificationResult) => void;
   onErrorDetected?: (error: VerificationResult['lastError']) => void;
 }
@@ -53,6 +58,8 @@ function selectBestAlternativeTranscript(
 
 export function useRecitationListener({
   verseText,
+  verseKey,
+  autoContinueOnComplete = false,
   onComplete,
   onErrorDetected,
 }: UseRecitationListenerProps) {
@@ -86,6 +93,8 @@ export function useRecitationListener({
   const usingNativeRef = useRef(false);
   const nativeSubsRef = useRef<{ remove?: () => void }[]>([]);
   const isCompleteRef = useRef(false);
+  const continueAfterCompleteRef = useRef(false);
+  const startListeningRef = useRef<(() => Promise<void>) | null>(null);
 
   const clearRestartTimer = useCallback(() => {
     if (restartTimerRef.current) {
@@ -105,11 +114,19 @@ export function useRecitationListener({
     nativeSubsRef.current = [];
   }, []);
 
-  // Initialize verse words whenever verseText changes
+  // Initialize verse words whenever the verse changes. If the previous
+  // verse was recited correctly and auto-continue is on, the microphone
+  // stays on: the old recognition session is restarted internally for the
+  // new verse so the reader just keeps reciting (user 2026-12-31).
   useEffect(() => {
+    const shouldContinue =
+      continueAfterCompleteRef.current && shouldListenRef.current;
+    continueAfterCompleteRef.current = false;
     clearRestartTimer();
-    shouldListenRef.current = false;
-    setIsListening(false);
+    if (!shouldContinue) {
+      shouldListenRef.current = false;
+      setIsListening(false);
+    }
     setIsSpeechActive(false);
     completedSessionTextRef.current = '';
     currentSessionTextRef.current = '';
@@ -136,7 +153,18 @@ export function useRecitationListener({
     setVerification(verifyRecitation(words, ''));
     setTranscript('');
     setLastErrorMsg(null);
-  }, [verseText, clearRestartTimer, cleanupNativeListeners]);
+
+    if (shouldContinue) {
+      // Fresh internal session for the next verse; isListening stays true
+      // so the mic button never appears to close.
+      restartTimerRef.current = setTimeout(() => {
+        if (shouldListenRef.current && !stoppedOnErrorRef.current) {
+          startListeningRef.current?.().catch(() => {});
+        }
+      }, 120);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [verseText, verseKey, clearRestartTimer, cleanupNativeListeners]);
 
   // Check browser/native support on mount
   useEffect(() => {
@@ -150,6 +178,7 @@ export function useRecitationListener({
 
   const stopListening = useCallback(() => {
     clearRestartTimer();
+    continueAfterCompleteRef.current = false;
     shouldListenRef.current = false;
     setIsListening(false);
     setIsSpeechActive(false);
@@ -199,14 +228,20 @@ export function useRecitationListener({
 
       if (res.isComplete && !res.hasErrors) {
         isCompleteRef.current = true;
-        // Stop mic automatically once 100% accurate completion is reached so room noise doesn't alter score
-        stopListening();
+        if (autoContinueOnComplete && shouldListenRef.current) {
+          // Correct verse: keep the microphone running. Further results
+          // are ignored until the modal advances after one second, then
+          // the verse-change effect restarts listening on the next verse.
+          continueAfterCompleteRef.current = true;
+        } else {
+          stopListening();
+        }
         if (onComplete) {
           onComplete(res);
         }
       }
     },
-    [onComplete, onErrorDetected, stopListening]
+    [autoContinueOnComplete, onComplete, onErrorDetected, stopListening]
   );
 
   const startNativeListenerSession = useCallback(async () => {
@@ -242,9 +277,9 @@ export function useRecitationListener({
           handleResult(best, true);
         }
         setIsSpeechActive(false);
-        if (shouldListenRef.current && !isCompleteRef.current && !stoppedOnErrorRef.current) {
+        if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !stoppedOnErrorRef.current) {
           restartTimerRef.current = setTimeout(() => {
-            if (shouldListenRef.current && !isCompleteRef.current && !stoppedOnErrorRef.current) {
+            if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !stoppedOnErrorRef.current) {
               startNativeSpeechRecognition({ language: 'ar-SA', forceDialog: false }).catch(() => {});
             }
           }, 120);
@@ -274,6 +309,7 @@ export function useRecitationListener({
     // After completion or an error-stop, tapping the mic restarts the
     // tasmee' from the beginning of the verse.
     if (isCompleteRef.current || stoppedOnErrorRef.current) {
+      continueAfterCompleteRef.current = false;
       stoppedOnErrorRef.current = false;
       setStoppedOnError(false);
       completedSessionTextRef.current = '';
@@ -390,10 +426,10 @@ export function useRecitationListener({
             completedSessionTextRef.current = currentSessionTextRef.current;
           }
 
-          if (shouldListenRef.current && !isCompleteRef.current && !stoppedOnErrorRef.current) {
+          if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !stoppedOnErrorRef.current) {
             clearRestartTimer();
             restartTimerRef.current = setTimeout(() => {
-              if (shouldListenRef.current && !isCompleteRef.current && !stoppedOnErrorRef.current) {
+              if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !stoppedOnErrorRef.current) {
                 try {
                   createAndStartRecognition();
                 } catch {
@@ -419,6 +455,10 @@ export function useRecitationListener({
       setIsListening(false);
     }
   }, [clearRestartTimer, handleResult, startNativeListenerSession]);
+
+  useEffect(() => {
+    startListeningRef.current = startListening;
+  }, [startListening]);
 
   const resetRecitation = useCallback(() => {
     stopListening();

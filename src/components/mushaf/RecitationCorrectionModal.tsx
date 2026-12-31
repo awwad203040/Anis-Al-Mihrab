@@ -40,6 +40,11 @@ export default function RecitationCorrectionModal({
   const [audioError, setAudioError] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+  const verseKeyForListener =
+    verse.verseKey ||
+    verse.verse_key ||
+    `${verse.chapterId || verse.chapterNumber || verse.chapter_id || 1}:${verse.verseNumber || verse.verse_number || 1}`;
+
   const {
     isListening,
     isSpeechActive,
@@ -53,6 +58,8 @@ export default function RecitationCorrectionModal({
     resetRecitation,
   } = useRecitationListener({
     verseText: verse.textUthmani || verse.text_uthmani || '',
+    verseKey: verseKeyForListener,
+    autoContinueOnComplete: Boolean(hasNextVerse && onNextVerse),
   });
 
   const surahNum = verse.chapterId || verse.chapterNumber || verse.chapter_id || parseInt((verse.verseKey || verse.verse_key || '1:1').split(':')[0], 10);
@@ -180,7 +187,9 @@ export default function RecitationCorrectionModal({
   }, [hasPrevVerse, onPrevVerse, stopListening, resetRecitation]);
 
   // Fully correct recitation: show the success mark, wait one second,
-  // then move to the next verse automatically (user order 2026-12-31).
+  // then move to the next verse automatically WITHOUT closing the
+  // microphone, so the reader keeps reciting the next verse straight
+  // away (user clarification 2026-12-31). Only an error stops the mic.
   const autoAdvancedForRef = useRef<string>('');
   useEffect(() => {
     if (!isOpen || !verification.isComplete || verification.hasErrors) return;
@@ -188,7 +197,12 @@ export default function RecitationCorrectionModal({
     if (autoAdvancedForRef.current === verseKey) return;
     const timer = setTimeout(() => {
       autoAdvancedForRef.current = verseKey;
-      handleNext();
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      }
+      setIsPlayingSheikh(false);
+      onNextVerse();
     }, 1000);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
