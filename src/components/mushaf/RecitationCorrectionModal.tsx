@@ -47,6 +47,7 @@ export default function RecitationCorrectionModal({
     transcript,
     verification,
     lastErrorMsg,
+    stoppedOnError,
     startListening,
     stopListening,
     resetRecitation,
@@ -177,6 +178,21 @@ export default function RecitationCorrectionModal({
     resetRecitation();
     onPrevVerse();
   }, [hasPrevVerse, onPrevVerse, stopListening, resetRecitation]);
+
+  // Fully correct recitation: show the success mark, wait one second,
+  // then move to the next verse automatically (user order 2026-12-31).
+  const autoAdvancedForRef = useRef<string>('');
+  useEffect(() => {
+    if (!isOpen || !verification.isComplete || verification.hasErrors) return;
+    if (!hasNextVerse || !onNextVerse) return;
+    if (autoAdvancedForRef.current === verseKey) return;
+    const timer = setTimeout(() => {
+      autoAdvancedForRef.current = verseKey;
+      handleNext();
+    }, 1000);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, verification.isComplete, verification.hasErrors, verseKey, hasNextVerse]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -391,8 +407,8 @@ export default function RecitationCorrectionModal({
                   badgeClass = 'bg-emerald-500/15 text-emerald-800 border-emerald-500 font-bold';
                   indicator = <span className="text-[10px] text-emerald-700 mr-1">✓</span>;
                 } else if (word.status === 'incorrect') {
-                  badgeClass = 'bg-rose-500/20 text-rose-700 border-rose-500 font-bold animate-pulse';
-                  indicator = <span className="text-[10px] text-rose-600 mr-1">✗</span>;
+                  badgeClass = 'bg-red-600 text-white border-red-700 font-bold ring-2 ring-red-500/60';
+                  indicator = <span className="text-[10px] text-white mr-1">✗</span>;
                 } else if (word.status === 'current') {
                   badgeClass = 'border-[#C8A85B] bg-[#C8A85B]/20 text-[#123B2A] font-bold shadow-xs';
                   indicator = <span className="text-[10px] text-[#C8A85B] mr-1">●</span>;
@@ -463,6 +479,11 @@ export default function RecitationCorrectionModal({
                   🔊 استمع للنطق الصحيح
                 </button>
               </div>
+              {stoppedOnError && (
+                <p className="text-[11px] font-extrabold text-red-700 leading-relaxed">
+                  ⛔ توقّف الميكروفون بسبب الخطأ — اضغط الميكروفون لبدء التسميع من جديد من أول الآية
+                </p>
+              )}
               {verification.lastError.tip && (
                 <p className="text-[11px] font-bold text-rose-800/90 leading-relaxed">
                   💡 {verification.lastError.tip}

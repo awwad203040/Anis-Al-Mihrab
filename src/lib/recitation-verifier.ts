@@ -249,8 +249,18 @@ function stripAlPrefix(s: string): string {
  * Accepts optional original Uthmani form of the expected word to honor harakat (kasrah/dammah/tanween)
  * and catch Lahn Jali mistakes (like ون vs ين or core root substitution).
  */
-export function wordSimilarity(word1: string, word2: string, expectedOriginal?: string): number {
+export function wordSimilarity(word1: string, word2: string, expectedOriginal?: string, spokenOriginal?: string): number {
   if (!word1 || !word2) return 0.0;
+  // Harakat check: when the recognizer returns vocalized text, a wrong
+  // harakah (فتحة/ضمة/كسرة/شدة) is an error even if the letters match.
+  // (Most phone recognizers return unvocalized text; then this is skipped
+  // and only letter-level and ending errors can be detected — see report.)
+  if (expectedOriginal && spokenOriginal) {
+    const harakat = (t: string) => (t.match(/[\u064B-\u0652]/g) || []).join('');
+    const expH = harakat(expectedOriginal);
+    const spoH = harakat(spokenOriginal);
+    if (spoH.length >= 2 && expH.length >= 2 && spoH !== expH) return 0.5;
+  }
   if (word1 === word2) return 1.0;
 
   // Guard against grammatical plural suffix error (المؤمنون vs المؤمنين / العالمون vs العالمين)
@@ -300,27 +310,11 @@ export function wordSimilarity(word1: string, word2: string, expectedOriginal?: 
     return 0.94;
   }
 
-  // 3. Definite article handling (ال التعريف)
+  // STRICT (2026-12-31, user order): no tolerance for a missing «ال», a
+  // missing/extra conjunction letter, or look-alike letters (ذ≠ز، ث≠س،
+  // ص≠س، ط≠ت، ض≠ظ...). Any letter difference is a recitation error.
   const w1NoAl = stripAlPrefix(word1);
   const w2NoAl = stripAlPrefix(word2);
-  if (w1NoAl === w2NoAl) {
-    return 0.93;
-  }
-
-  // 4. Conjunction prefixes (و / ف / ب / ل): e.g. "وبالحق" vs "بالحق" when Hamzat Wasl blends
-  const stripConj = (w: string) =>
-    w.length > 3 && (w.startsWith('و') || w.startsWith('ف') || w.startsWith('ب') || w.startsWith('ل'))
-      ? w.substring(1)
-      : w;
-  if (stripConj(word1) === stripConj(word2)) {
-    return 0.88;
-  }
-
-  // 5. Mild ASR sibilant/interdental tolerance ONLY (ذ<->ز, ث<->س) without masking ص/س or ط/ت Lahn Jali
-  const mildPhonetize = (s: string) => s.replace(/[ذز]/g, 'ز').replace(/[ثس]/g, 'س');
-  if (word1.length >= 3 && mildPhonetize(word1) === mildPhonetize(word2)) {
-    return 0.86;
-  }
 
   // 6. Core Levenshtein similarity (compare cores without shared 'ال' so 'الرحمن' vs 'الرحيم' isn't inflated!)
   let rawSim: number;
@@ -330,23 +324,15 @@ export function wordSimilarity(word1: string, word2: string, expectedOriginal?: 
     rawSim = rawEditSimilarity(col1, col2);
   }
 
-  // Small prefix/suffix boost only when core already exceeds 0.55 and words are >= 3 chars
-  if (
-    rawSim > 0.55 &&
-    Math.min(word1.length, word2.length) >= 3 &&
-    (word1.startsWith(word2) || word2.startsWith(word1) || word1.endsWith(word2) || word2.endsWith(word1))
-  ) {
-    return Math.min(0.95, rawSim + 0.10);
-  }
-
+  // No prefix/suffix boost: an incomplete or extended word is an error.
   return rawSim;
 }
 
-function getWordThreshold(cleanWord: string): number {
-  const coreLen = stripAlPrefix(cleanWord).length;
-  if (cleanWord.length <= 2) return 0.78;
-  if (coreLen <= 4) return 0.72;
-  return 0.70;
+function getWordThreshold(_cleanWord: string): number {
+  // STRICT: a single changed/missing/extra letter must fail, however long
+  // the word is. Only exact matches and the documented tajweed/ASR-spelling
+  // equivalences above (scored 0.93+) are accepted.
+  return 0.92;
 }
 
 // Checks Tajweed 2-word -> 1-spoken merge (including التقاء الساكنين e.g. ولا + الضالين -> ولضالين, في + السماء -> فسماء)
@@ -372,7 +358,7 @@ function compoundTwoToOneSimilarity(w1: string, w2: string, spoken: string): num
     return 0;
   }
 
-  return bestCombined >= 0.82 ? bestCombined : 0;
+  return bestCombined >= 0.88 ? bestCombined : 0;
 }
 
 function generateCorrectionTip(expected: QuranWord, spokenWord?: string): string {
@@ -387,6 +373,12 @@ function generateCorrectionTip(expected: QuranWord, spokenWord?: string): string
   }
   if (cleanExp.startsWith('ال') && !spokenWord.startsWith('ال')) {
     return `انتبه لهمزة الوصل واللام في «${expected.original}»`;
+  }
+  const maxLen = Math.max(cleanExp.length, spokenWord.length);
+  for (let i = 0; i < maxLen; i++) {
+    if (cleanExp[i] !== spokenWord[i]) {
+      return `خطأ في حرف «${cleanExp[i] || '—'}» من «${expected.original}» — نُطق «${spokenWord[i] || '—'}»، أعد التسميع من جديد`;
+    }
   }
   if (cleanExp.length > spokenWord.length + 1) {
     return `تأكد من نطق جميع حروف «${expected.original}» والمد الطبيعي دون اختصار`;
@@ -410,6 +402,8 @@ export function verifyRecitation(
 ): VerificationResult {
   const normalizedSpoken = normalizeArabicForComparison(spokenTranscript);
   const spokenWords = normalizedSpoken.split(/\s+/).filter((w) => w.length > 0);
+  const rawSpokenWords = spokenTranscript.split(/\s+/).filter((w) => w.length > 0);
+  const rawAligned = rawSpokenWords.length === spokenWords.length ? rawSpokenWords : [];
 
   const updatedWords: QuranWord[] = verseWords.map((w) => ({
     ...w,
@@ -480,7 +474,7 @@ export function verifyRecitation(
       if (i + 1 <= N && j + 1 <= M) {
         const qWord = updatedWords[i];
         const sWord = spokenWords[j];
-        const sim = wordSimilarity(qWord.clean, sWord, qWord.original);
+        const sim = wordSimilarity(qWord.clean, sWord, qWord.original, rawAligned[j]);
         const thresh = getWordThreshold(qWord.clean);
 
         if (sim >= thresh) {
@@ -516,7 +510,7 @@ export function verifyRecitation(
         const qWord = updatedWords[i];
         const combined = spokenWords[j] + spokenWords[j + 1];
         const sim = wordSimilarity(qWord.clean, combined, qWord.original);
-        if (sim >= 0.76) {
+        if (sim >= 0.90) {
           const score = cur + 9.5 + sim * 2;
           if (score > dp[i + 1][j + 2]) {
             dp[i + 1][j + 2] = score;
@@ -539,7 +533,7 @@ export function verifyRecitation(
           updatedWords[i + 1].clean,
           spokenWords[j]
         );
-        if (sim >= 0.75) {
+        if (sim >= 0.88) {
           const score = cur + 19.5 + sim * 2;
           if (score > dp[i + 2][j + 1]) {
             dp[i + 2][j + 1] = score;
@@ -645,7 +639,7 @@ export function verifyRecitation(
     const trailingWord = spokenWords[trailingUnmatchedStart];
     // Only flag if there was no later match after this trailing spoken word
     const qWord = updatedWords[firstPendingIdx];
-    const sim = wordSimilarity(qWord.clean, trailingWord, qWord.original);
+    const sim = wordSimilarity(qWord.clean, trailingWord, qWord.original, rawAligned[trailingUnmatchedStart]);
     if (sim < getWordThreshold(qWord.clean)) {
       qWord.status = 'incorrect';
       qWord.spokenText = trailingWord;
