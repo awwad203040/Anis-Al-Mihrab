@@ -786,10 +786,10 @@ export default function HomePage() {
         className="px-3 sm:px-6 pt-1.5 pb-2 shadow-md"
         style={{ backgroundColor: '#123B2A', color: 'white' }}
       >
-        <div className="max-w-xl mx-auto space-y-1.5">
+        <div className="max-w-xl mx-auto space-y-1">
           {/* 1. TOP BANNER: صدقة جارية (تأثير فلاشي جذاب مع نجمة فلاشية يميناً وشمالاً) */}
           <div
-            className="w-full py-1 px-2.5 rounded-xl border-2 border-[#C8A85B] shadow-md text-center select-none flash-window flash-delay-1 relative overflow-hidden"
+            className="w-full mt-2 py-1 px-2.5 rounded-xl border-2 border-[#C8A85B] shadow-md text-center select-none flash-window flash-delay-1 relative overflow-hidden"
             style={{
               background: 'linear-gradient(135deg, #184E38 0%, #123B2A 50%, #0A271B 100%)',
               boxShadow: '0 3px 12px -2px rgba(200, 168, 91, 0.3)',
@@ -920,10 +920,12 @@ export default function HomePage() {
               aria-label={`${t('app_subtitle', 'نور وهدى • رفيقك مع القرآن الكريم')} — ${prayerTimes.prayerData.nextPrayer.name} ${prayerTimes.prayerData.nextPrayer.time12}، ${t('remaining')} ${prayerTimes.prayerData.nextPrayer.remainingFormatted}`}
             >
               <div className="absolute inset-[26px] rounded-full border border-dashed border-[#C8A85B]/50 pointer-events-none" aria-hidden="true" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <AnimatedLogo size="md" />
+              {/* Big app logo as the background behind the orbiting words
+                  (owner request 2026-12-31): words circle over/around it. */}
+              <div className="absolute inset-0 z-0 flex items-center justify-center opacity-90" aria-hidden="true">
+                <AnimatedLogo size="lg" className="scale-125" />
               </div>
-              <div className="logo-ring-orbit absolute inset-[7px] pointer-events-none" aria-hidden="true">
+              <div className="logo-ring-orbit absolute inset-[7px] z-10 pointer-events-none" aria-hidden="true">
                 {[
                   { angle: 0, text: '✨ نور وهدى' },
                   { angle: 90, text: `🕌 ${prayerTimes.prayerData.nextPrayer.name} ${prayerTimes.prayerData.nextPrayer.time12}` },
