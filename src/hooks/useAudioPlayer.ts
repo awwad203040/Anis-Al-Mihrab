@@ -11,6 +11,7 @@ import {
   isSurahAvailableForReciter,
   getNextSurahForReciter,
   getPreviousSurahForReciter,
+  SURAH_METADATA,
 } from '@/lib/quran-meta';
 import { getOfflineAudioBlob, isAudioDownloaded } from '@/lib/offline-audio-manager';
 import { triggerHaptic, stopAccessibilitySpeech, announceToScreenReader, speakAccessibility, getAccessibilitySettings } from '@/lib/accessibility';
@@ -49,6 +50,9 @@ export interface AudioPlayerState {
   autoPlayNext: boolean; // Automatically transition to next Surah when current Surah ends
   currentSurah: number;
   currentVerseKey: string | null;
+  // Continuous ayah-by-ayah playback (tafsir page): advances to the next
+  // ayah automatically and only stops when the user stops it.
+  isContinuousAyahPlayback: boolean;
   currentReciter: number;
   surahName: string;
   reciterName: string;
@@ -133,6 +137,7 @@ export function useAudioPlayer() {
       autoPlayNext: initialAutoPlay,
       currentSurah: 0,
       currentVerseKey: null,
+      isContinuousAyahPlayback: false,
       currentReciter: 7,
       surahName: '',
       reciterName: '',
@@ -168,6 +173,8 @@ export function useAudioPlayer() {
     currentAyahNumber: null as number | null,
     isMultiSurahLoop: state.isMultiSurahLoop,
     selectedSurahsToLoop: state.selectedSurahsToLoop,
+    isContinuousAyahPlayback: false,
+    currentVerseKey: null as string | null,
   });
 
   // Keep ref synchronized with state
@@ -191,6 +198,8 @@ export function useAudioPlayer() {
       currentAyahNumber: state.currentAyahNumber,
       isMultiSurahLoop: state.isMultiSurahLoop,
       selectedSurahsToLoop: state.selectedSurahsToLoop,
+      isContinuousAyahPlayback: state.isContinuousAyahPlayback,
+      currentVerseKey: state.currentVerseKey,
     };
   }, [
     state.isSegmentLooping,
@@ -211,6 +220,8 @@ export function useAudioPlayer() {
     state.currentAyahNumber,
     state.isMultiSurahLoop,
     state.selectedSurahsToLoop,
+    state.isContinuousAyahPlayback,
+    state.currentVerseKey,
   ]);
 
   useEffect(() => {
@@ -281,6 +292,42 @@ export function useAudioPlayer() {
         isMultiSurahLoop,
         selectedSurahsToLoop,
       } = loopRef.current;
+
+      // =========================================================================
+      // -1) Continuous ayah playback (تشغيل القارئ في صفحة التفسير):
+      // move straight to the next ayah, across surahs/pages, and keep going
+      // until the user stops it. Only the very last ayah of the mushaf ends it.
+      // =========================================================================
+      if (loopRef.current.isContinuousAyahPlayback && loopRef.current.currentVerseKey) {
+        const [curSurahStr, curAyahStr] = loopRef.current.currentVerseKey.split(':');
+        const curSurah = parseInt(curSurahStr, 10);
+        const curAyah = parseInt(curAyahStr, 10);
+        const versesInSurah = SURAH_METADATA[curSurah]?.versesCount || 0;
+        let nextSurah = curSurah;
+        let nextAyah = curAyah + 1;
+        if (nextAyah > versesInSurah) {
+          nextSurah = curSurah + 1;
+          nextAyah = 1;
+        }
+        if (nextSurah > 114) {
+          loopRef.current.isContinuousAyahPlayback = false;
+          setState((prev) => ({ ...prev, isPlaying: false, isContinuousAyahPlayback: false, currentTime: 0 }));
+          return;
+        }
+        const lang = getActiveLang();
+        const nextKey = `${nextSurah}:${nextAyah}`;
+        loopRef.current.currentVerseKey = nextKey;
+        triggerHaptic('next');
+        loadAndPlayRef.current?.(
+          nextSurah,
+          currentReciter,
+          getLocalizedSurahName(nextSurah, lang),
+          getLocalizedReciterName(currentReciter, lang),
+          nextKey,
+          true
+        );
+        return;
+      }
 
       // =========================================================================
       // 0) Ayah Range Loop (تكرار المقطع بتحديد بداية ونهاية الآيات)
@@ -668,6 +715,7 @@ export function useAudioPlayer() {
         isPlaying: false,
         ...(!preserveRepeatState
           ? {
+              isContinuousAyahPlayback: false,
               isRepeat: false,
               repeatCount: 1,
               remainingRepeats: 1,
@@ -682,7 +730,9 @@ export function useAudioPlayer() {
       loopRef.current.currentSurah = surahNumber;
       loopRef.current.currentReciter = reciterId;
       loopRef.current.reciterName = reciterName;
+      loopRef.current.currentVerseKey = verseKey || null;
       if (!preserveRepeatState) {
+        loopRef.current.isContinuousAyahPlayback = false;
         loopRef.current.repeatCount = 1;
         loopRef.current.remainingRepeats = 1;
         loopRef.current.isRepeat = false;
@@ -831,6 +881,35 @@ export function useAudioPlayer() {
   );
 
   loadAndPlayRef.current = loadAndPlay;
+
+  // Start continuous ayah-by-ayah playback from a verse (tafsir page reader):
+  // each ayah flows into the next until the user presses stop.
+  const startContinuousAyahPlayback = useCallback(
+    (surahNumber: number, reciterId: number, surahName: string, reciterName: string, verseKey: string) => {
+      loopRef.current.isContinuousAyahPlayback = true;
+      loopRef.current.isAyahRangeLooping = false;
+      loopRef.current.ayahRangeStart = null;
+      loopRef.current.ayahRangeEnd = null;
+      loopRef.current.currentAyahNumber = null;
+      loopRef.current.repeatCount = 1;
+      loopRef.current.remainingRepeats = 1;
+      loopRef.current.isRepeat = false;
+      loopRef.current.currentVerseKey = verseKey;
+      setState((prev) => ({
+        ...prev,
+        isContinuousAyahPlayback: true,
+        isAyahRangeLooping: false,
+        ayahRangeStart: null,
+        ayahRangeEnd: null,
+        currentAyahNumber: null,
+        repeatCount: 1,
+        remainingRepeats: 1,
+        isRepeat: false,
+      }));
+      loadAndPlay(surahNumber, reciterId, surahName, reciterName, verseKey, true);
+    },
+    [loadAndPlay]
+  );
 
   const playNextSurah = useCallback(() => {
     const { currentSurah, isMultiSurahLoop, selectedSurahsToLoop, currentReciter } = loopRef.current;
@@ -1028,6 +1107,7 @@ export function useAudioPlayer() {
       const validStart = Math.max(1, startAyah);
       const validEnd = Math.max(validStart, endAyah);
 
+      loopRef.current.isContinuousAyahPlayback = false;
       loopRef.current.isAyahRangeLooping = true;
       loopRef.current.ayahRangeStart = validStart;
       loopRef.current.ayahRangeEnd = validEnd;
@@ -1042,6 +1122,7 @@ export function useAudioPlayer() {
 
       setState((prev) => ({
         ...prev,
+        isContinuousAyahPlayback: false,
         isAyahRangeLooping: true,
         ayahRangeStart: validStart,
         ayahRangeEnd: validEnd,
@@ -1100,6 +1181,8 @@ export function useAudioPlayer() {
       audioRef.current.removeAttribute('src');
     }
     dismissNativeMediaNotification();
+    loopRef.current.isContinuousAyahPlayback = false;
+    loopRef.current.currentVerseKey = null;
     loopRef.current.isAyahRangeLooping = false;
     loopRef.current.ayahRangeStart = null;
     loopRef.current.ayahRangeEnd = null;
@@ -1109,6 +1192,7 @@ export function useAudioPlayer() {
       ...prev,
       isPlaying: false,
       isLoading: false,
+      isContinuousAyahPlayback: false,
       currentTime: 0,
       duration: 0,
       currentSurah: 0,
@@ -1248,6 +1332,7 @@ export function useAudioPlayer() {
     toggleSegmentLoop,
     quickLoopLast,
     startAyahRangeLoop,
+    startContinuousAyahPlayback,
     setAyahRepeatMode,
     stopAyahRangeLoop,
     playNextSurah,

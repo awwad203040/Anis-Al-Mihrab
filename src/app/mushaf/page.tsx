@@ -921,7 +921,9 @@ function MushafReaderInner() {
     const surahName = getLocalizedSurahName(chNum, lang);
     const recId = settings.selectedReciterId || 7;
     const reciterName = getLocalizedReciterName(recId, lang);
-    audio.loadAndPlay(chNum, recId, surahName, reciterName, verse.verseKey);
+    // Tafsir-page reader: keep flowing ayah after ayah (across pages too)
+    // until the user presses stop himself.
+    audio.startContinuousAyahPlayback(chNum, recId, surahName, reciterName, verse.verseKey);
   }, [audio, settings.selectedReciterId, lang]);
 
   const handlePlayRepeatVerse = useCallback((verse: Verse, count: number = 3) => {
@@ -1493,8 +1495,8 @@ function MushafReaderInner() {
               selectedTafsirId={settings.selectedTafsirId || 16}
               onSelectTafsirId={(id) => handleUpdateSettings({ selectedTafsirId: id })}
               onPlayVerse={(v) => handleTogglePlayVerseFromDrawer(v)}
-              isPlayingAudio={audio.isPlaying}
-              playingVerseKey={audio.isPlaying ? audio.currentVerseKey : null}
+              isPlayingAudio={audio.isPlaying || audio.isLoading}
+              playingVerseKey={audio.currentVerseKey}
               nightMode={settings.nightMode}
               onNextPage={nextPage}
               onPrevPage={previousPage}

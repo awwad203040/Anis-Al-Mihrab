@@ -202,6 +202,26 @@ export default function PageVersesTafsirDrawer({
     };
   }, [selectedVerse, activeTafsirId, isOpen]);
 
+  // Follow the reciter while continuous playback runs: highlight/select the
+  // ayah being read (its tafsir shows too), and when playback crosses into
+  // the next page's first ayah, turn to that page so it stays in view.
+  useEffect(() => {
+    if (!isOpen || !isPlayingAudio || !playingVerseKey || verses.length === 0) return;
+    const idx = verses.findIndex((v) => v.verseKey === playingVerseKey);
+    if (idx >= 0) {
+      setSelectedVerseIndex((prev) => (prev === idx ? prev : idx));
+      return;
+    }
+    const last = verses[verses.length - 1];
+    const [lastSurah, lastAyah] = last.verseKey.split(':').map((n) => parseInt(n, 10));
+    const versesInSurah = SURAH_METADATA[lastSurah]?.versesCount || 0;
+    const nextKey = lastAyah < versesInSurah ? `${lastSurah}:${lastAyah + 1}` : `${lastSurah + 1}:1`;
+    if (playingVerseKey === nextKey && onNextPage && currentPage < 604) {
+      pendingSelectRef.current = 'first';
+      onNextPage();
+    }
+  }, [isOpen, isPlayingAudio, playingVerseKey, verses, currentPage, onNextPage]);
+
   // Scroll active verse card smoothly into view in the right column
   useEffect(() => {
     if (!isOpen) return;
