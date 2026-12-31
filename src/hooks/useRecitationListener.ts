@@ -39,6 +39,11 @@ interface UseRecitationListenerProps {
  * multiple acoustic alternatives (maxAlternatives = 5) segment-by-segment.
  * Preserves 100% honest error detection when the reader genuinely mispronounces or skips words.
  */
+interface AltSegment {
+  text: string;
+  confidence: number;
+}
+
 function selectBestAlternativeTranscript(
   _verseWords: QuranWord[],
   basePrefix: string,
@@ -54,6 +59,33 @@ function selectBestAlternativeTranscript(
     runningText = `${runningText} ${alts[0]}`.trim();
   }
   return runningText;
+}
+
+// STRICT (2027-01-01): the recognizer's language model often "corrects" a
+// deliberate mispronunciation into the expected word in its top alternative,
+// while a nearly-as-confident alternative still shows what was actually
+// said. Surface those strong alternatives so they can veto a false pass.
+// Weak alternatives (low confidence, or far below the top) are ignored so a
+// correct recitation is not stopped by recognizer noise.
+function strongAlternativeTranscripts(
+  basePrefix: string,
+  segments: AltSegment[][]
+): string[] {
+  const tops = segments.map((alts) => alts[0]?.text || '');
+  const out: string[] = [];
+  segments.forEach((alts, segIdx) => {
+    if (!alts || alts.length < 2) return;
+    const topConf = alts[0].confidence || 0;
+    for (const alt of alts.slice(1)) {
+      const conf = alt.confidence || 0;
+      if (conf >= 0.8 && conf >= topConf - 0.03 && alt.text && alt.text !== alts[0].text) {
+        const parts = tops.slice();
+        parts[segIdx] = alt.text;
+        out.push(`${basePrefix} ${parts.join(' ')}`.trim());
+      }
+    }
+  });
+  return out;
 }
 
 export function useRecitationListener({
@@ -198,10 +230,27 @@ export function useRecitationListener({
   }, [clearRestartTimer, cleanupNativeListeners]);
 
   const handleResult = useCallback(
-    (newTranscript: string, isFinal = false) => {
+    (newTranscript: string, isFinal = false, strongAlts: string[] = []) => {
       if (stoppedOnErrorRef.current) return;
       setTranscript(newTranscript);
-      const res = verifyRecitation(verseWordsRef.current, newTranscript);
+      let res = verifyRecitation(verseWordsRef.current, newTranscript);
+      // Strong-alternative veto: if the top transcript passes but a
+      // nearly-as-confident alternative shows a different (wrong) word in
+      // the part already counted correct, trust the alternative: the
+      // language model likely auto-corrected a real mispronunciation.
+      if (!res.hasErrors && strongAlts.length > 0) {
+        for (const altText of strongAlts) {
+          const altRes = verifyRecitation(verseWordsRef.current, altText);
+          if (
+            altRes.hasErrors &&
+            altRes.lastError &&
+            altRes.lastError.wordIndex < Math.max(res.correctCount, 1)
+          ) {
+            res = altRes;
+            break;
+          }
+        }
+      }
       setVerification(res);
 
       if (res.lastError && onErrorDetected) {
@@ -377,18 +426,22 @@ export function useRecitationListener({
           setIsSpeechActive(true);
 
           const segments: string[][] = [];
+          const altSegments: AltSegment[][] = [];
           for (let i = 0; i < event.results.length; i++) {
             const resultItem = event.results[i];
             const alts: string[] = [];
+            const altSeg: AltSegment[] = [];
             const len = Math.min(resultItem.length || 1, 5);
             for (let a = 0; a < len; a++) {
               const t = resultItem[a]?.transcript?.trim();
               if (t && !alts.includes(t)) {
                 alts.push(t);
+                altSeg.push({ text: t, confidence: resultItem[a]?.confidence || 0 });
               }
             }
             if (alts.length > 0) {
               segments.push(alts);
+              altSegments.push(altSeg);
             }
           }
 
@@ -399,7 +452,10 @@ export function useRecitationListener({
           );
           currentSessionTextRef.current = bestFull;
           const lastResult = event.results[event.results.length - 1];
-          handleResult(bestFull, Boolean(lastResult?.isFinal));
+          const strongAlts = lastResult?.isFinal
+            ? strongAlternativeTranscripts(completedSessionTextRef.current, altSegments)
+            : [];
+          handleResult(bestFull, Boolean(lastResult?.isFinal), strongAlts);
         };
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any

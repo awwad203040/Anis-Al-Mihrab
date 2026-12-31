@@ -30,8 +30,10 @@ export interface VerificationResult {
 }
 
 // Common Uthmani normalized keys (AFTER \u0670 -> 'ا' and 'ة' -> 'ه') to standard spoken/ASR Arabic
+// Uthmani spelling -> standard imla'i spelling of the SAME pronunciation only
+// (dagger alif, waw-written words). STRICT (2027-01-01): no mapping may mask a
+// genuinely different pronunciation; ة/ه, ى/ي, أ/إ/ا, ؤ/ئ stay distinct.
 const UTHMANI_MAPPINGS: Record<string, string> = {
-  // Al-Rahman & common dagger-alif words where standard Arabic omits Alif
   'الرحمان': 'الرحمن',
   'رحمان': 'رحمن',
   'هاذا': 'هذا',
@@ -40,65 +42,40 @@ const UTHMANI_MAPPINGS: Record<string, string> = {
   'كذالك': 'كذلك',
   'لذالك': 'لذلك',
   'لاكن': 'لكن',
-  'لاكنه': 'لكنه',
-  'الاه': 'اله',
-  'الاهكم': 'الهكم',
-  'الاهنا': 'الهنا',
-  'الاهي': 'الهي',
-  'اولايك': 'اولئك',
-  'اوليك': 'اولئك',
+  'لاكنه': 'لكنها',
+  'الاه': 'إله',
+  'الاهكم': 'إلهكم',
+  'الاهنا': 'إلهنا',
+  'الاهي': 'إلهي',
+  'أولائك': 'أولئك',
   'هاولاء': 'هؤلاء',
-  'هاولا': 'هؤلاء',
-  'هولاء': 'هؤلاء',
-  // Waw-written-as-Alif words in Uthmani (after \u0670 -> ا and ة -> ه)
-  'الصلواه': 'الصلاه',
-  'صلواه': 'صلاه',
-  'بالصلواه': 'بالصلاه',
-  'والصلواه': 'والصلاه',
-  'الصلوه': 'الصلاه',
-  'صلوه': 'صلاه',
-  'الزكواه': 'الزكاه',
-  'زكواه': 'زكاه',
-  'بالزكواه': 'بالزكاه',
-  'والزكواه': 'والزكاه',
-  'الزكوه': 'الزكاه',
-  'الحيواه': 'الحياه',
-  'حيواه': 'حياه',
-  'بالحيواه': 'بالحياه',
-  'والحيواه': 'والحياه',
-  'الحيوه': 'الحياه',
+  'الصلواة': 'الصلاة',
+  'صلواة': 'صلاة',
+  'بالصلواة': 'بالصلاة',
+  'والصلواة': 'والصلاة',
+  'الصلوة': 'الصلاة',
+  'صلوة': 'صلاة',
+  'الزكواة': 'الزكاة',
+  'زكواة': 'زكاة',
+  'بالزكواة': 'بالزكاة',
+  'والزكواة': 'والزكاة',
+  'الزكوة': 'الزكاة',
+  'الحيواة': 'الحياة',
+  'حيواة': 'حياة',
+  'بالحيواة': 'بالحياة',
+  'والحيواة': 'والحياة',
+  'الحيوة': 'الحياة',
   'الربوا': 'الربا',
   'ربوا': 'ربا',
-  'مشكواه': 'مشكاه',
-  'مشكوه': 'مشكاه',
-  'كمشكواه': 'كمشكاه',
-  'بالغدواه': 'بالغداه',
-  'الغدوه': 'الغداه',
-  'منواه': 'مناه',
-  'منوه': 'مناه',
-  'نجواه': 'نجاه',
-  'نجوه': 'نجاه',
-  // Prophets & proper nouns in Uthmani
-  'ابراهم': 'ابراهيم',
-  'ابرهيم': 'ابراهيم',
-  'اسمعيل': 'اسماعيل',
-  'اسحق': 'اسحاق',
-  'اسحاق': 'اسحاق',
-  'هرون': 'هارون',
-  'سليمن': 'سليمان',
-  'داوود': 'داود',
-  'يحيي': 'يحيى',
-  'عيسي': 'عيسى',
-  'موسي': 'موسى',
-  // Plurals & Uthmani spellings
-  'السموات': 'السماوات',
-  'سموات': 'سماوات',
-  'السموت': 'السماوات',
-  'ءامنوا': 'امنوا',
-  'ايت': 'ايات',
-  'ميايه': 'مائه',
-  'مايه': 'مائه',
-  'ميه': 'مائه',
+  'مشكواة': 'مشكاة',
+  'مشكوة': 'مشكاة',
+  'كمشكواة': 'كمشكاة',
+  'بالغدواة': 'بالغداة',
+  'الغدوة': 'الغداة',
+  'منواة': 'مناة',
+  'منوة': 'مناة',
+  'نجواة': 'نجاة',
+  'نجوة': 'نجاة',
 };
 
 // Reverse mapping for Muqatta'at (الحروف المقطعة) spoken expansions from Arabic ASR
@@ -130,12 +107,20 @@ const MUQATTAAT_PHRASES: { pattern: RegExp; replacement: string }[] = [
  * - Normalizes Alif variants (أ, إ, آ, ٱ -> ا) and Uthmani leading ءا -> ا
  * - Normalizes Yaa / Alif Maqsura (ى -> ي) and Taa Marbuta (ة -> ه)
  */
-export function normalizeArabicForComparison(text: string): string {
+export function normalizeArabicForComparison(
+  text: string,
+  opts?: { uthmaniSpelling?: boolean }
+): string {
   if (!text) return '';
 
   let normalized = text
+    // Dagger alif after alif-maqsura adds nothing (مُوسَىٰ -> موسى)
+    .replace(/ى\u0670/g, 'ى')
     // Replace dagger alif with standard Alif before stripping diacritics
     .replace(/\u0670/g, 'ا')
+    // Medial آ is a madd, written ا in imla'i (ٱلضَّآلِّينَ -> الضالين);
+    // word-initial آ keeps its hamza (آيات ≠ ايات)
+    .replace(/(?<=\S)آ/g, 'ا')
     // Replace small waw, small yaa, small high yaa, small high noon
     .replace(/\u06E5/g, 'و')
     .replace(/[\u06E6\u06E7]/g, 'ي')
@@ -144,17 +129,12 @@ export function normalizeArabicForComparison(text: string): string {
     .replace(/[\u06D6-\u06ED\u0610-\u061A\u0600-\u0605\uFD3E\uFD3F]/g, '')
     // Remove all Arabic tashkeel / diacritics / Maddah / Subscript Alef / Inverted Damma
     .replace(/[\u064B-\u065F]/g, '')
-    // Normalize Alif Wasla and variants to bare Alif
-    .replace(/[أإآٱ]/g, 'ا')
-    // Normalize Uthmani standalone Hamza before Alif (e.g. ءامنوا -> امنوا, ءايات -> ايات)
-    .replace(/ءا/g, 'ا')
-    // Normalize Alif Maqsura to Yaa
-    .replace(/ى/g, 'ي')
-    // Normalize Taa Marbuta to Haa for speech recognition equivalence
-    .replace(/ة/g, 'ه')
-    // Normalize Hamza on Waw / Yaa
-    .replace(/ؤ/g, 'و')
-    .replace(/ئ/g, 'ي')
+    // STRICT (2027-01-01): أ/إ/آ, ة/ه, ى/ي, ؤ/و, ئ/ي are DIFFERENT letters;
+    // merging them let deliberate mispronunciations pass as correct.
+    // Only hamzat-wasl ٱ becomes ا (it is not pronounced as a hamza).
+    .replace(/ٱ/g, 'ا')
+    // Uthmani standalone Hamza before Alif is آ in imla'i (ءامنوا -> آمنوا)
+    .replace(/ءا/g, 'آ')
     // Remove Tatweel (Kashida)
     .replace(/ـ/g, '')
     // Remove punctuation, brackets, ayah end symbols
@@ -169,7 +149,10 @@ export function normalizeArabicForComparison(text: string): string {
     normalized = normalized.replace(rule.pattern, rule.replacement).replace(/\s+/g, ' ').trim();
   }
 
-  // Apply Uthmani mapping for known normalized words
+  // Uthmani-spelling mapping applies ONLY to the expected verse text.
+  // Applying it to the spoken transcript masked deliberate errors
+  // (spoken «الرحمان» was rewritten to «الرحمن» and passed).
+  if (!opts?.uthmaniSpelling) return normalized;
   const words = normalized.split(/\s+/).filter(Boolean).map((w) => UTHMANI_MAPPINGS[w] || w);
   return words.join(' ');
 }
@@ -187,12 +170,12 @@ export function splitQuranWords(textUthmani: string): QuranWord[] {
     .trim();
 
   const rawWords = cleanedText.split(/\s+/).filter((w) => {
-    const clean = normalizeArabicForComparison(w);
+    const clean = normalizeArabicForComparison(w, { uthmaniSpelling: true });
     return w.length > 0 && clean.length > 0;
   });
 
   return rawWords.map((original, index) => {
-    const clean = normalizeArabicForComparison(original);
+    const clean = normalizeArabicForComparison(original, { uthmaniSpelling: true });
     return {
       index,
       original,
@@ -230,16 +213,6 @@ function rawEditSimilarity(a: string, b: string): number {
   return (longerLength - levenshteinDistance(a, b)) / longerLength;
 }
 
-// Collapse doubled long vowels introduced by Tajweed Madd elongation in ASR (e.g. الضاليين -> الضالين)
-function collapseLongVowels(s: string): string {
-  return s.replace(/([اوي])\1+/g, '$1');
-}
-
-// Strip trailing silent Uthmani Alif after plural Waw (e.g. قالوا vs قالو, اولوا vs اولو)
-function stripPluralWawAlif(s: string): string {
-  return s.length > 3 && s.endsWith('وا') ? s.slice(0, -1) : s;
-}
-
 function stripAlPrefix(s: string): string {
   return s.startsWith('ال') && s.length > 3 ? s.substring(2) : s;
 }
@@ -273,42 +246,10 @@ export function wordSimilarity(word1: string, word2: string, expectedOriginal?: 
     return 0.45;
   }
 
-  // 0. Tajweed Kasrah / Dammah / Tanween final-vowel ASR spellings (e.g. رَبِّ -> ربي, بِهِ -> بهي, لَهُ -> لهو)
-  if (expectedOriginal) {
-    const endsWithKasrah = /[\u0650\u064D]\u0651?|\u0651[\u0650\u064D]$/.test(expectedOriginal.slice(-3));
-    const endsWithDammah = /[\u064F\u064C]\u0651?|\u0651[\u064F\u064C]$/.test(expectedOriginal.slice(-3));
-    const hasTanween = /[\u064B\u064C\u064D]/.test(expectedOriginal);
-
-    if (endsWithKasrah && (word2 === `${word1}ي` || word1 === `${word2}ي`)) {
-      return 0.96;
-    }
-    if (endsWithDammah && (word2 === `${word1}و` || word1 === `${word2}و`)) {
-      return 0.96;
-    }
-    if (hasTanween) {
-      const stripTanweenAsr = (s: string) => (s.length > 2 && (s.endsWith('ن') || s.endsWith('ا')) ? s.slice(0, -1) : s);
-      if (stripTanweenAsr(word1) === stripTanweenAsr(word2)) {
-        return 0.93;
-      }
-    }
-  } else {
-    // Even without original diacritics, 2-letter word + trailing ي/و matches kasrah/dammah ASR spellout (رب <-> ربي)
-    if (word1.length === 2 && word2 === `${word1}ي`) {
-      return 0.95;
-    }
-  }
-
-  // 1. Plural Waw+Alif silent-Alif equivalence (قالوا <-> قالو)
-  if (stripPluralWawAlif(word1) === stripPluralWawAlif(word2)) {
-    return 0.96;
-  }
-
-  // 2. Tajweed Madd elongation vowel collapse (الضاليين <-> الضالين)
-  const col1 = collapseLongVowels(word1);
-  const col2 = collapseLongVowels(word2);
-  if (col1 === col2) {
-    return 0.94;
-  }
+  // STRICT (2027-01-01): no phonetic equivalences. A trailing ي/و added for
+  // kasrah/dammah, a stripped tanween ن/ا, a dropped plural alif (قالو for
+  // قالوا) or a doubled madd letter (الضاليين) is a different word form and
+  // must fail; only an exact letter-for-letter match is accepted below.
 
   // STRICT (2026-12-31, user order): no tolerance for a missing «ال», a
   // missing/extra conjunction letter, or look-alike letters (ذ≠ز، ث≠س،
@@ -321,7 +262,7 @@ export function wordSimilarity(word1: string, word2: string, expectedOriginal?: 
   if (word1.startsWith('ال') && word2.startsWith('ال') && w1NoAl.length >= 2 && w2NoAl.length >= 2) {
     rawSim = rawEditSimilarity(w1NoAl, w2NoAl);
   } else {
-    rawSim = rawEditSimilarity(col1, col2);
+    rawSim = rawEditSimilarity(word1, word2);
   }
 
   // No prefix/suffix boost: an incomplete or extended word is an error.
@@ -358,7 +299,7 @@ function compoundTwoToOneSimilarity(w1: string, w2: string, spoken: string): num
     return 0;
   }
 
-  return bestCombined >= 0.88 ? bestCombined : 0;
+  return bestCombined >= 0.99 ? bestCombined : 0;
 }
 
 function generateCorrectionTip(expected: QuranWord, spokenWord?: string): string {
@@ -510,7 +451,7 @@ export function verifyRecitation(
         const qWord = updatedWords[i];
         const combined = spokenWords[j] + spokenWords[j + 1];
         const sim = wordSimilarity(qWord.clean, combined, qWord.original);
-        if (sim >= 0.90) {
+        if (sim >= 0.99) {
           const score = cur + 9.5 + sim * 2;
           if (score > dp[i + 1][j + 2]) {
             dp[i + 1][j + 2] = score;
@@ -533,7 +474,7 @@ export function verifyRecitation(
           updatedWords[i + 1].clean,
           spokenWords[j]
         );
-        if (sim >= 0.88) {
+        if (sim >= 0.99) {
           const score = cur + 19.5 + sim * 2;
           if (score > dp[i + 2][j + 1]) {
             dp[i + 2][j + 1] = score;
@@ -623,6 +564,29 @@ export function verifyRecitation(
       };
     } else if (op.type === 'skip_spoken') {
       trailingUnmatchedStart = op.sIndex;
+      // STRICT (2027-01-01): a spoken word that matches no verse word is a
+      // recitation error (wrong/extra word), never silently skipped. This
+      // was the main hole: a deliberate wrong word followed by the correct
+      // one aligned as skip+match and passed as fully correct.
+      const extraWord = spokenWords[op.sIndex];
+      const atIdx = updatedWords.findIndex((w) => w.status === 'pending');
+      // Words spoken after the whole verse is already correct (reader
+      // flowing into the next verse during the 1s advance) are not errors.
+      if (atIdx === -1) continue;
+      hasErrors = true;
+      if (!lastError || op.sIndex >= M - 1) {
+        lastError = {
+          expectedWord: atIdx !== -1 ? updatedWords[atIdx].original : '—',
+          spokenWord: extraWord,
+          wordIndex: atIdx !== -1 ? atIdx : Math.max(0, updatedWords.length - 1),
+          tip: `نُطقت كلمة زائدة/خاطئة «${extraWord}» ليست في الآية — أعد التسميع من جديد`,
+        };
+      }
+      if (atIdx !== -1 && updatedWords[atIdx].status === 'pending') {
+        updatedWords[atIdx].status = 'incorrect';
+        updatedWords[atIdx].spokenText = extraWord;
+        updatedWords[atIdx].hint = lastError.tip;
+      }
     }
   }
 
