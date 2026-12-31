@@ -100,8 +100,8 @@ export function useRecitationListener({
   const [isSupported, setIsSupported] = useState(true);
   const [transcript, setTranscript] = useState('');
   const [lastErrorMsg, setLastErrorMsg] = useState<string | null>(null);
-  const [stoppedOnError, setStoppedOnError] = useState(false);
-  const stoppedOnErrorRef = useRef(false);
+  const [finishedWithErrors, setFinishedWithErrors] = useState(false);
+  const finishedWithErrorsRef = useRef(false);
 
   const verseWordsRef = useRef<QuranWord[]>([]);
   const [verification, setVerification] = useState<VerificationResult>({
@@ -126,6 +126,8 @@ export function useRecitationListener({
   const nativeSubsRef = useRef<{ remove?: () => void }[]>([]);
   const isCompleteRef = useRef(false);
   const continueAfterCompleteRef = useRef(false);
+  const verificationRef = useRef<VerificationResult | null>(null);
+  const recognitionEpochRef = useRef(0);
   const startListeningRef = useRef<(() => Promise<void>) | null>(null);
 
   const clearRestartTimer = useCallback(() => {
@@ -163,8 +165,9 @@ export function useRecitationListener({
     completedSessionTextRef.current = '';
     currentSessionTextRef.current = '';
     isCompleteRef.current = false;
-    stoppedOnErrorRef.current = false;
-    setStoppedOnError(false);
+    finishedWithErrorsRef.current = false;
+    setFinishedWithErrors(false);
+    recognitionEpochRef.current += 1;
 
     if (recognitionRef.current) {
       try {
@@ -182,7 +185,9 @@ export function useRecitationListener({
 
     const words = splitQuranWords(verseText);
     verseWordsRef.current = words;
-    setVerification(verifyRecitation(words, ''));
+    const initial = verifyRecitation(words, '');
+    verificationRef.current = initial;
+    setVerification(initial);
     setTranscript('');
     setLastErrorMsg(null);
 
@@ -190,7 +195,7 @@ export function useRecitationListener({
       // Fresh internal session for the next verse; isListening stays true
       // so the mic button never appears to close.
       restartTimerRef.current = setTimeout(() => {
-        if (shouldListenRef.current && !stoppedOnErrorRef.current) {
+        if (shouldListenRef.current && !finishedWithErrorsRef.current) {
           startListeningRef.current?.().catch(() => {});
         }
       }, 120);
@@ -209,6 +214,7 @@ export function useRecitationListener({
   }, []);
 
   const stopListening = useCallback(() => {
+    recognitionEpochRef.current += 1;
     clearRestartTimer();
     continueAfterCompleteRef.current = false;
     shouldListenRef.current = false;
@@ -230,8 +236,8 @@ export function useRecitationListener({
   }, [clearRestartTimer, cleanupNativeListeners]);
 
   const handleResult = useCallback(
-    (newTranscript: string, isFinal = false, strongAlts: string[] = []) => {
-      if (stoppedOnErrorRef.current) return;
+    (newTranscript: string, isFinal = false, strongAlts: string[] = [], allowInterimEnd = false) => {
+      if (finishedWithErrorsRef.current) return;
       setTranscript(newTranscript);
       let res = verifyRecitation(verseWordsRef.current, newTranscript);
       // Strong-alternative veto: if the top transcript passes but a
@@ -251,25 +257,31 @@ export function useRecitationListener({
           }
         }
       }
+      verificationRef.current = res;
       setVerification(res);
 
       if (res.lastError && onErrorDetected) {
         onErrorDetected(res.lastError);
       }
 
-      // STRICT: any confirmed error stops the microphone immediately so
-      // the reader restarts the tasmee' from the beginning. An error is
-      // confirmed when the recognizer finalizes the segment, or when a
-      // later word was already matched after the wrong one (so a merely
-      // half-spoken interim word never stops the mic by mistake).
-      if (res.hasErrors && !res.isComplete) {
-        const firstIncorrect = res.words.findIndex((w) => w.status === 'incorrect');
-        const confirmedByLaterWord =
-          firstIncorrect !== -1 &&
-          res.words.some((w, i) => i > firstIncorrect && w.status === 'correct');
-        if (isFinal || confirmedByLaterWord) {
-          stoppedOnErrorRef.current = true;
-          setStoppedOnError(true);
+      // FINAL BEHAVIOUR (user 2027-01-01): an error during the verse does
+      // NOT stop the microphone. The wrong word turns red immediately and
+      // listening continues to the end of the verse so every error in the
+      // verse is shown red together. Only when the verse ends with errors
+      // does the microphone stop (no advance); a fully correct verse
+      // advances after one second with the microphone still running.
+      // Verse end = every word accounted for (correct or incorrect).
+      // If the last word itself is incorrect, wait for the recognizer to
+      // finalize so a half-spoken interim word is not judged early.
+      if (res.hasErrors && res.totalWords > 0) {
+        const reachedEnd = res.words.every(
+          (w) => w.status === 'correct' || w.status === 'incorrect'
+        );
+        const lastWordIncorrect =
+          res.words[res.words.length - 1]?.status === 'incorrect';
+        if (reachedEnd && (isFinal || (allowInterimEnd && !lastWordIncorrect))) {
+          finishedWithErrorsRef.current = true;
+          setFinishedWithErrors(true);
           stopListening();
           return;
         }
@@ -326,9 +338,9 @@ export function useRecitationListener({
           handleResult(best, true);
         }
         setIsSpeechActive(false);
-        if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !stoppedOnErrorRef.current) {
+        if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !finishedWithErrorsRef.current) {
           restartTimerRef.current = setTimeout(() => {
-            if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !stoppedOnErrorRef.current) {
+            if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !finishedWithErrorsRef.current) {
               startNativeSpeechRecognition({ language: 'ar-SA', forceDialog: false }).catch(() => {});
             }
           }, 120);
@@ -355,17 +367,19 @@ export function useRecitationListener({
   const startListening = useCallback(async () => {
     if (typeof window === 'undefined') return;
 
-    // After completion or an error-stop, tapping the mic restarts the
-    // tasmee' from the beginning of the verse.
-    if (isCompleteRef.current || stoppedOnErrorRef.current) {
+    // After completion or a verse that ended with errors, tapping the
+    // mic restarts the tasmee' from the beginning of the verse.
+    if (isCompleteRef.current || finishedWithErrorsRef.current) {
       continueAfterCompleteRef.current = false;
-      stoppedOnErrorRef.current = false;
-      setStoppedOnError(false);
+      finishedWithErrorsRef.current = false;
+      setFinishedWithErrors(false);
       completedSessionTextRef.current = '';
       currentSessionTextRef.current = '';
       isCompleteRef.current = false;
       setTranscript('');
-      setVerification(verifyRecitation(verseWordsRef.current, ''));
+      const initial = verifyRecitation(verseWordsRef.current, '');
+      verificationRef.current = initial;
+      setVerification(initial);
     }
 
     if (Capacitor.isNativePlatform()) {
@@ -391,6 +405,7 @@ export function useRecitationListener({
 
     try {
       clearRestartTimer();
+      recognitionEpochRef.current += 1;
       if (recognitionRef.current) {
         try {
           recognitionRef.current.abort();
@@ -400,6 +415,7 @@ export function useRecitationListener({
       }
 
       const createAndStartRecognition = () => {
+        const epoch = recognitionEpochRef.current;
         const recognition = new SpeechClass();
         recognition.lang = 'ar-SA';
         recognition.continuous = true;
@@ -422,7 +438,7 @@ export function useRecitationListener({
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         recognition.onresult = (event: any) => {
-          if (isCompleteRef.current) return;
+          if (epoch !== recognitionEpochRef.current || isCompleteRef.current) return;
           setIsSpeechActive(true);
 
           const segments: string[][] = [];
@@ -455,11 +471,12 @@ export function useRecitationListener({
           const strongAlts = lastResult?.isFinal
             ? strongAlternativeTranscripts(completedSessionTextRef.current, altSegments)
             : [];
-          handleResult(bestFull, Boolean(lastResult?.isFinal), strongAlts);
+          handleResult(bestFull, Boolean(lastResult?.isFinal), strongAlts, true);
         };
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         recognition.onerror = (event: any) => {
+          if (epoch !== recognitionEpochRef.current) return;
           console.warn('Speech recognition event error:', event.error);
           if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
             setLastErrorMsg('يرجى السماح بالوصول إلى الميكروفون للبدء في الاستماع وتصحيح التلاوة.');
@@ -476,16 +493,32 @@ export function useRecitationListener({
         };
 
         recognition.onend = () => {
+          if (epoch !== recognitionEpochRef.current) return;
           setIsSpeechActive(false);
+          // Session ended (pause) with the whole verse accounted for and
+          // errors present: the verse is over, so the microphone stops
+          // with every error shown red (user 2027-01-01).
+          const lastRes = verificationRef.current;
+          if (
+            shouldListenRef.current &&
+            lastRes?.hasErrors &&
+            lastRes.totalWords > 0 &&
+            lastRes.words.every((w) => w.status === 'correct' || w.status === 'incorrect')
+          ) {
+            finishedWithErrorsRef.current = true;
+            setFinishedWithErrors(true);
+            stopListening();
+            return;
+          }
           // Commit the completed recognition session text cleanly so restarts never drop or duplicate words
           if (currentSessionTextRef.current) {
             completedSessionTextRef.current = currentSessionTextRef.current;
           }
 
-          if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !stoppedOnErrorRef.current) {
+          if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !finishedWithErrorsRef.current) {
             clearRestartTimer();
             restartTimerRef.current = setTimeout(() => {
-              if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !stoppedOnErrorRef.current) {
+              if (shouldListenRef.current && (!isCompleteRef.current || continueAfterCompleteRef.current) && !finishedWithErrorsRef.current) {
                 try {
                   createAndStartRecognition();
                 } catch {
@@ -521,18 +554,21 @@ export function useRecitationListener({
     completedSessionTextRef.current = '';
     currentSessionTextRef.current = '';
     isCompleteRef.current = false;
-    stoppedOnErrorRef.current = false;
-    setStoppedOnError(false);
+    finishedWithErrorsRef.current = false;
+    setFinishedWithErrors(false);
     setTranscript('');
     setLastErrorMsg(null);
     const words = splitQuranWords(verseText);
     verseWordsRef.current = words;
-    setVerification(verifyRecitation(words, ''));
+    const initial = verifyRecitation(words, '');
+    verificationRef.current = initial;
+    setVerification(initial);
   }, [verseText, stopListening]);
 
   // Clean up on unmount
   useEffect(() => {
     return () => {
+      recognitionEpochRef.current += 1;
       clearRestartTimer();
       shouldListenRef.current = false;
       if (recognitionRef.current) {
@@ -556,7 +592,7 @@ export function useRecitationListener({
     transcript,
     verification,
     lastErrorMsg,
-    stoppedOnError,
+    finishedWithErrors,
     startListening,
     stopListening,
     resetRecitation,

@@ -52,7 +52,7 @@ export default function RecitationCorrectionModal({
     transcript,
     verification,
     lastErrorMsg,
-    stoppedOnError,
+    finishedWithErrors,
     startListening,
     stopListening,
     resetRecitation,
@@ -189,7 +189,9 @@ export default function RecitationCorrectionModal({
   // Fully correct recitation: show the success mark, wait one second,
   // then move to the next verse automatically WITHOUT closing the
   // microphone, so the reader keeps reciting the next verse straight
-  // away (user clarification 2026-12-31). Only an error stops the mic.
+  // away (user clarification 2026-12-31). An error during the verse does
+  // not stop the mic; it keeps listening to the verse end showing every
+  // error red, then stops without advancing (user 2027-01-01).
   const autoAdvancedForRef = useRef<string>('');
   useEffect(() => {
     if (!isOpen || !verification.isComplete || verification.hasErrors) return;
@@ -493,9 +495,18 @@ export default function RecitationCorrectionModal({
                   🔊 استمع للنطق الصحيح
                 </button>
               </div>
-              {stoppedOnError && (
+              {verification.words.some((w) => w.status === 'incorrect') && (
                 <p className="text-[11px] font-extrabold text-red-700 leading-relaxed">
-                  ⛔ توقّف الميكروفون بسبب الخطأ — اضغط الميكروفون لبدء التسميع من جديد من أول الآية
+                  أخطاء الآية:{' '}
+                  {verification.words
+                    .filter((w) => w.status === 'incorrect')
+                    .map((w) => `«${w.original}»${w.spokenText && w.spokenText !== '—' ? ` (المسموع: ${w.spokenText})` : ''}`)
+                    .join('، ')}
+                </p>
+              )}
+              {finishedWithErrors && (
+                <p className="text-[11px] font-extrabold text-red-700 leading-relaxed">
+                  ⛔ انتهت الآية وفيها أخطاء — توقّف الميكروفون. اضغط الميكروفون لإعادة التسميع من أول الآية
                 </p>
               )}
               {verification.lastError.tip && (
