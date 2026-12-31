@@ -783,13 +783,13 @@ export default function HomePage() {
     <div className={`min-h-screen ${audio.currentSurah > 0 ? 'pb-28' : 'pb-8'}`} style={{ backgroundColor: '#FBF8EF' }} dir={isRtl ? 'rtl' : 'ltr'}>
       {/* Main Container */}
       <header
-        className="px-4 sm:px-6 pt-2.5 pb-5 shadow-md"
+        className="px-3 sm:px-6 pt-1.5 pb-2 shadow-md"
         style={{ backgroundColor: '#123B2A', color: 'white' }}
       >
-        <div className="max-w-xl mx-auto space-y-2 sm:space-y-2.5">
+        <div className="max-w-xl mx-auto space-y-1.5">
           {/* 1. TOP BANNER: صدقة جارية (تأثير فلاشي جذاب مع نجمة فلاشية يميناً وشمالاً) */}
           <div
-            className="w-full py-1.5 px-3 rounded-xl border-2 border-[#C8A85B] shadow-md text-center select-none flash-window flash-delay-1 relative overflow-hidden"
+            className="w-full py-1 px-2.5 rounded-xl border-2 border-[#C8A85B] shadow-md text-center select-none flash-window flash-delay-1 relative overflow-hidden"
             style={{
               background: 'linear-gradient(135deg, #184E38 0%, #123B2A 50%, #0A271B 100%)',
               boxShadow: '0 3px 12px -2px rgba(200, 168, 91, 0.3)',
@@ -843,7 +843,7 @@ export default function HomePage() {
                   {t('sadaqah_subtitle')}
                 </p>
                 {/* نافذة صغيرة: حمّل التطبيق + زر لغة التطبيق */}
-                <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-1.5 flex-wrap">
+                <div className="flex items-center justify-center gap-1.5 mt-0.5 flex-wrap">
                   <button
                     type="button"
                     onClick={() => setShowBarcodeModal(true)}
@@ -903,7 +903,7 @@ export default function HomePage() {
 
           {/* 2. CENTER: شعار التطبيق (تأثير فلاشي جذاب مع الحفاظ التام على حجم الشعار وحجم الخطوط) */}
           <div
-            className="w-full max-w-[320px] mx-auto py-2.5 px-3 sm:py-3 sm:px-4 rounded-2xl border-2 border-[#C8A85B]/70 shadow-lg flex flex-col items-center justify-center text-center transition-transform hover:scale-[1.01] flash-window flash-delay-2"
+            className="w-full max-w-[236px] mx-auto py-1.5 px-2 rounded-2xl border-2 border-[#C8A85B]/70 shadow-lg flex flex-col items-center justify-center text-center transition-transform hover:scale-[1.01] flash-window flash-delay-2"
             style={{
               background: 'linear-gradient(135deg, #184E38 0%, #123B2A 50%, #0A271B 100%)',
               boxShadow: '0 4px 16px -3px rgba(0, 0, 0, 0.4), 0 0 10px rgba(200, 168, 91, 0.2)',
@@ -912,18 +912,18 @@ export default function HomePage() {
             {/* Rotating golden ring around the logo (owner trial 2026-12-31):
                 «نور وهدى» + prayer timer orbit the logo; each phrase stays
                 upright while orbiting so it stays readable. To revert,
-                restore the plain <AnimatedLogo size="lg" /> + subtitle <p>
+                restore the plain <AnimatedLogo size="md" /> + subtitle <p>
                 (backup: workspace/anis-almihrab/logo-ring-check/). */}
             <div
-              className="relative w-[214px] h-[214px] sm:w-[226px] sm:h-[226px] shrink-0"
+              className="relative w-[142px] h-[142px] shrink-0"
               role="img"
               aria-label={`${t('app_subtitle', 'نور وهدى • رفيقك مع القرآن الكريم')} — ${prayerTimes.prayerData.nextPrayer.name} ${prayerTimes.prayerData.nextPrayer.time12}، ${t('remaining')} ${prayerTimes.prayerData.nextPrayer.remainingFormatted}`}
             >
-              <div className="absolute inset-[38px] rounded-full border border-dashed border-[#C8A85B]/50 pointer-events-none" aria-hidden="true" />
+              <div className="absolute inset-[26px] rounded-full border border-dashed border-[#C8A85B]/50 pointer-events-none" aria-hidden="true" />
               <div className="absolute inset-0 flex items-center justify-center">
-                <AnimatedLogo size="lg" />
+                <AnimatedLogo size="md" />
               </div>
-              <div className="logo-ring-orbit absolute inset-[10px] pointer-events-none" aria-hidden="true">
+              <div className="logo-ring-orbit absolute inset-[7px] pointer-events-none" aria-hidden="true">
                 {[
                   { angle: 0, text: '✨ نور وهدى' },
                   { angle: 90, text: `🕌 ${prayerTimes.prayerData.nextPrayer.name} ${prayerTimes.prayerData.nextPrayer.time12}` },
@@ -937,7 +937,7 @@ export default function HomePage() {
                   >
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
                       <span
-                        className="logo-ring-item block whitespace-nowrap rounded-full border border-[#C8A85B]/80 bg-[#0A271B]/95 px-2 py-0.5 text-[10.5px] font-black text-[#FFD700] shadow-md"
+                        className="logo-ring-item block whitespace-nowrap rounded-full border border-[#C8A85B]/80 bg-[#0A271B]/95 px-1.5 py-px text-[9.5px] font-black text-[#FFD700] shadow-md"
                         style={{ ['--ring-angle' as string]: `${item.angle}deg`, fontFamily: "'Tajawal', sans-serif" }}
                       >
                         {item.text}
@@ -948,7 +948,7 @@ export default function HomePage() {
               </div>
             </div>
             <h1
-              className="text-2xl sm:text-3xl font-black text-[#F7EED8] mt-0.5 tracking-wide"
+              className="text-xl font-black text-[#F7EED8] leading-tight tracking-wide"
               style={{ fontFamily: "'Amiri', serif" }}
             >
               {t('app_name', 'أنيس المحراب')}
@@ -957,13 +957,13 @@ export default function HomePage() {
 
           {/* 3. WIDE CARD: تقدمك في القراءة (بنفس نمط باقي النوافذ: العاج والذهب الملكي) */}
           <div
-            className="w-full rounded-2xl py-2.5 px-3.5 sm:py-3 sm:px-4 border-2 border-[#C8A85B] shadow-lg text-right transition-all"
+            className="w-full rounded-2xl py-1.5 px-3 border-2 border-[#C8A85B] shadow-lg text-right transition-all"
             style={{
               background: 'linear-gradient(135deg, #FFFDF8 0%, #F8F2E2 50%, #EFE4C8 100%)',
             }}
           >
             {/* Header: Title, Owner Badge, Percentage & Edit */}
-            <div className="flex justify-between items-center mb-1.5">
+            <div className="flex justify-between items-center mb-1">
               <div className="flex items-center gap-1.5">
                 <span className="text-xl shrink-0 filter drop-shadow window-icon-animated icon-delay-1">📖</span>
                 <span
@@ -991,7 +991,7 @@ export default function HomePage() {
             </div>
 
             {/* Quick Stats Line */}
-            <div className="flex items-center justify-between text-xs mb-1.5 bg-white/85 rounded-xl px-2.5 py-1.5 border border-[#C8A85B]/40 shadow-2xs">
+            <div className="flex items-center justify-between text-xs mb-1 bg-white/85 rounded-xl px-2.5 py-1 border border-[#C8A85B]/40 shadow-2xs">
               <div className="flex items-center gap-2 min-w-0 truncate">
                 <span className="text-[#123B2A] font-black text-sm sm:text-base shrink-0" style={{ fontFamily: "'Amiri', serif" }}>
                   {t('page')} {currentStoppedPage}
@@ -1010,7 +1010,7 @@ export default function HomePage() {
             </div>
 
             {/* Slim Progress Bar */}
-            <div className="h-1.5 rounded-full overflow-hidden bg-[#123B2A]/15 mb-2 relative">
+            <div className="h-1.5 rounded-full overflow-hidden bg-[#123B2A]/15 mb-1 relative">
               <div
                 className="h-full rounded-full transition-all duration-700 bg-gradient-to-r from-[#C8A85B] via-[#eed596] to-[#C8A85B]"
                 style={{ width: `${Math.max(2, percentage)}%` }}
@@ -1021,7 +1021,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={handleContinueReading}
-              className="w-full py-2 px-3.5 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-[#123B2A] via-[#1a4e39] to-[#123B2A] text-[#F7EED8] hover:brightness-110 active:scale-[0.99] transition shadow-md cursor-pointer flex items-center justify-between border border-[#C8A85B]"
+              className="w-full py-1.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-[#123B2A] via-[#1a4e39] to-[#123B2A] text-[#F7EED8] hover:brightness-110 active:scale-[0.99] transition shadow-md cursor-pointer flex items-center justify-between border border-[#C8A85B]"
               style={{ fontFamily: "'Tajawal', sans-serif" }}
             >
               <div className="flex items-center gap-2 truncate min-w-0">
@@ -1035,7 +1035,7 @@ export default function HomePage() {
           </div>
 
           {/* 4. THE 2-COLUMN GRID (8 SECTIONS EXACTLY AS IN THE DIAGRAM) */}
-          <div className="w-full grid grid-cols-2 gap-2.5 sm:gap-3">
+          <div className="w-full grid grid-cols-2 gap-1.5">
             {/* ROW 1: RIGHT = اقرأ القرآن */}
             <button
               type="button"
@@ -1043,23 +1043,23 @@ export default function HomePage() {
                 triggerHaptic('tap');
                 setShowReadQuranModal(true);
               }}
-              className={`group relative flex flex-col justify-between p-3 sm:p-3.5 rounded-2xl border-2 border-[#C8A85B] hover:scale-[1.02] active:scale-95 transition-all shadow-lg hover:shadow-2xl cursor-pointer min-h-28 sm:min-h-32 overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}
+              className={`group relative flex flex-col justify-between p-2 rounded-2xl border-2 border-[#C8A85B] hover:scale-[1.02] active:scale-95 transition-all shadow-lg hover:shadow-2xl cursor-pointer min-h-[66px] overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}
               style={{
                 background: 'linear-gradient(135deg, #FFFDF8 0%, #F8F2E2 50%, #EFE4C8 100%)',
               }}
               aria-label={t('read_quran')}
             >
               <div className="flex items-center justify-between w-full">
-                <span className="text-3xl filter drop-shadow window-icon-animated icon-delay-1">📖</span>
+                <span className="text-[22px] leading-none filter drop-shadow window-icon-animated icon-delay-1">📖</span>
                 <span className="text-[11px] font-black text-[#FFD700] bg-[#123B2A] px-2 py-0.5 rounded-full border border-[#C8A85B]/60 shadow-xs">
                   {t('index')}
                 </span>
               </div>
               <div className="mt-auto">
-                <h3 className="text-[15px] sm:text-lg md:text-xl font-black text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
+                <h3 className="text-[13px] sm:text-base font-black leading-tight text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
                   {t('read_quran')}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
+                <p className="text-[11px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                   {t('read_quran_sub')}
                 </p>
               </div>
@@ -1071,7 +1071,7 @@ export default function HomePage() {
                 triggerHaptic('tap');
                 setShowAudioModal(true);
               }}
-              className={`group relative flex flex-col justify-between p-3 sm:p-3.5 rounded-2xl border-2 transition-all shadow-lg hover:shadow-2xl hover:scale-[1.02] cursor-pointer min-h-28 sm:min-h-32 overflow-hidden ${isRtl ? 'text-right' : 'text-left'} ${
+              className={`group relative flex flex-col justify-between p-2 rounded-2xl border-2 transition-all shadow-lg hover:shadow-2xl hover:scale-[1.02] cursor-pointer min-h-[66px] overflow-hidden ${isRtl ? 'text-right' : 'text-left'} ${
                 audio.isPlaying
                   ? 'border-emerald-500 ring-2 ring-emerald-400/50'
                   : 'border-[#C8A85B]'
@@ -1086,14 +1086,14 @@ export default function HomePage() {
               aria-label={t('listen_quran')}
             >
               <div className="flex items-center justify-between w-full">
-                <span className={`text-3xl filter drop-shadow window-icon-animated icon-delay-2 ${audio.isPlaying ? 'animate-bounce' : ''}`}>🎧</span>
+                <span className={`text-[22px] leading-none filter drop-shadow window-icon-animated icon-delay-2 ${audio.isPlaying ? 'animate-bounce' : ''}`}>🎧</span>
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     handleTogglePlay();
                   }}
-                  className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm shadow-md transition active:scale-90 cursor-pointer ${
+                  className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm shadow-md transition active:scale-90 cursor-pointer ${
                     audio.isPlaying
                       ? 'bg-emerald-700 text-white hover:bg-emerald-800'
                       : 'bg-[#123B2A] hover:bg-[#0B5B43] text-[#FFD700] border border-[#C8A85B]'
@@ -1107,7 +1107,7 @@ export default function HomePage() {
               <div className="mt-auto">
                 <div className="flex items-center justify-between">
                   <h3
-                    className={`text-[15px] sm:text-lg md:text-xl font-black leading-snug ${audio.isPlaying ? 'text-[#0B5B43]' : 'text-[#123B2A]'}`}
+                    className={`text-[13px] sm:text-base font-black leading-tight leading-snug ${audio.isPlaying ? 'text-[#0B5B43]' : 'text-[#123B2A]'}`}
                     style={{ fontFamily: "'Amiri', serif" }}
                   >
                     {t('listen_quran')}
@@ -1119,7 +1119,7 @@ export default function HomePage() {
                   )}
                 </div>
                 <p
-                  className={`text-xs sm:text-[13px] font-extrabold mt-0.5 truncate ${audio.isPlaying ? 'text-[#083526]' : 'text-[#5C410D]'}`}
+                  className={`text-[11px] font-extrabold mt-0.5 truncate ${audio.isPlaying ? 'text-[#083526]' : 'text-[#5C410D]'}`}
                   style={{ fontFamily: "'Tajawal', sans-serif" }}
                 >
                   {t('reciter_prefix')} {getLocalizedReciterName(selectedReciterId, lang)}
@@ -1134,23 +1134,23 @@ export default function HomePage() {
                 triggerHaptic('tap');
                 setShowPrayerModal(true);
               }}
-              className={`group relative flex flex-col justify-between p-3 sm:p-3.5 rounded-2xl border-2 border-[#C8A85B] hover:scale-[1.02] active:scale-95 transition-all shadow-lg hover:shadow-2xl cursor-pointer min-h-28 sm:min-h-32 overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}
+              className={`group relative flex flex-col justify-between p-2 rounded-2xl border-2 border-[#C8A85B] hover:scale-[1.02] active:scale-95 transition-all shadow-lg hover:shadow-2xl cursor-pointer min-h-[66px] overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}
               style={{
                 background: 'linear-gradient(135deg, #FFFDF8 0%, #F8F2E2 50%, #EFE4C8 100%)',
               }}
               aria-label={t('prayer_times')}
             >
               <div className="flex items-center justify-between w-full">
-                <span className="text-3xl filter drop-shadow window-icon-animated icon-delay-3">🕌</span>
+                <span className="text-[22px] leading-none filter drop-shadow window-icon-animated icon-delay-3">🕌</span>
                 <span className="text-[11px] font-black text-[#FFD700] bg-[#123B2A] px-2 py-0.5 rounded-full border border-[#C8A85B]/60 truncate max-w-[105px] shadow-xs">
                   {prayerTimes.prayerData.nextPrayer.name}: {prayerTimes.prayerData.nextPrayer.time12}
                 </span>
               </div>
               <div className="mt-auto">
-                <h3 className="text-[15px] sm:text-lg md:text-xl font-black text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
+                <h3 className="text-[13px] sm:text-base font-black leading-tight text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
                   {t('prayer_times')}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
+                <p className="text-[11px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                   {t('remaining')} {prayerTimes.prayerData.nextPrayer.remainingFormatted}
                 </p>
               </div>
@@ -1163,7 +1163,7 @@ export default function HomePage() {
                 triggerHaptic('tap');
                 setShowRadiosModal(true);
               }}
-              className={`group relative flex flex-col justify-between p-3 sm:p-3.5 rounded-2xl border-2 transition-all shadow-lg hover:shadow-2xl hover:scale-[1.02] cursor-pointer min-h-28 sm:min-h-32 overflow-hidden ${isRtl ? 'text-right' : 'text-left'} ${
+              className={`group relative flex flex-col justify-between p-2 rounded-2xl border-2 transition-all shadow-lg hover:shadow-2xl hover:scale-[1.02] cursor-pointer min-h-[66px] overflow-hidden ${isRtl ? 'text-right' : 'text-left'} ${
                 quranRadio.isPlaying
                   ? 'border-amber-600 ring-2 ring-amber-400/50'
                   : 'border-[#C8A85B] active:scale-95'
@@ -1176,7 +1176,7 @@ export default function HomePage() {
               aria-label={t('quran_radios')}
             >
               <div className="flex items-center justify-between w-full">
-                <span className="text-3xl filter drop-shadow window-icon-animated icon-delay-4">📻</span>
+                <span className="text-[22px] leading-none filter drop-shadow window-icon-animated icon-delay-4">📻</span>
                 <span className={`text-[11px] font-black px-2 py-0.5 rounded-full border shadow-xs ${
                   quranRadio.isPlaying
                     ? 'bg-red-600 text-white border-red-500 animate-pulse'
@@ -1187,13 +1187,13 @@ export default function HomePage() {
               </div>
               <div className="mt-auto">
                 <h3
-                  className={`text-[17px] sm:text-lg md:text-xl font-black leading-snug ${quranRadio.isPlaying ? 'text-[#7A3E00]' : 'text-[#123B2A]'}`}
+                  className={`text-[13px] sm:text-base font-black leading-tight leading-snug ${quranRadio.isPlaying ? 'text-[#7A3E00]' : 'text-[#123B2A]'}`}
                   style={{ fontFamily: "'Amiri', serif" }}
                 >
                   {t('quran_radios')}
                 </h3>
                 <p
-                  className={`text-xs sm:text-[13px] font-extrabold mt-0.5 truncate ${quranRadio.isPlaying ? 'text-[#934800]' : 'text-[#5C410D]'}`}
+                  className={`text-[11px] font-extrabold mt-0.5 truncate ${quranRadio.isPlaying ? 'text-[#934800]' : 'text-[#5C410D]'}`}
                   style={{ fontFamily: "'Tajawal', sans-serif" }}
                 >
                   {quranRadio.isPlaying ? quranRadio.currentStation?.name : t('quran_radios_sub')}
@@ -1208,23 +1208,23 @@ export default function HomePage() {
                 triggerHaptic('tap');
                 setShowOfflineModal(true);
               }}
-              className={`group relative flex flex-col justify-between p-3 sm:p-3.5 rounded-2xl border-2 border-[#C8A85B] hover:scale-[1.02] active:scale-95 transition-all shadow-lg hover:shadow-2xl cursor-pointer min-h-28 sm:min-h-32 overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}
+              className={`group relative flex flex-col justify-between p-2 rounded-2xl border-2 border-[#C8A85B] hover:scale-[1.02] active:scale-95 transition-all shadow-lg hover:shadow-2xl cursor-pointer min-h-[66px] overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}
               style={{
                 background: 'linear-gradient(135deg, #FFFDF8 0%, #F8F2E2 50%, #EFE4C8 100%)',
               }}
               aria-label={t('download_mushaf')}
             >
               <div className="flex items-center justify-between w-full">
-                <span className="text-3xl filter drop-shadow window-icon-animated icon-delay-1">📥</span>
+                <span className="text-[22px] leading-none filter drop-shadow window-icon-animated icon-delay-1">📥</span>
                 <span className="text-[11px] font-black text-[#FFD700] bg-[#123B2A] px-2 py-0.5 rounded-full border border-[#C8A85B]/60 shadow-xs">
                   {t('offline')}
                 </span>
               </div>
               <div className="mt-auto">
-                <h3 className="text-[17px] sm:text-lg md:text-xl font-black text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
+                <h3 className="text-[13px] sm:text-base font-black leading-tight text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
                   {t('download_mushaf')}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
+                <p className="text-[11px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                   {t('download_mushaf_sub')}
                 </p>
               </div>
@@ -1237,7 +1237,7 @@ export default function HomePage() {
                 triggerHaptic('tap');
                 setShowAthkarModal(true);
               }}
-              className={`group relative flex flex-col justify-between p-3 sm:p-3.5 rounded-2xl border-2 transition-all shadow-lg hover:shadow-2xl hover:scale-[1.02] cursor-pointer min-h-28 sm:min-h-32 overflow-hidden ${isRtl ? 'text-right' : 'text-left'} ${
+              className={`group relative flex flex-col justify-between p-2 rounded-2xl border-2 transition-all shadow-lg hover:shadow-2xl hover:scale-[1.02] cursor-pointer min-h-[66px] overflow-hidden ${isRtl ? 'text-right' : 'text-left'} ${
                 autoAthkar?.settings?.enabled
                   ? 'border-emerald-500 ring-2 ring-emerald-400/40'
                   : 'border-[#C8A85B] active:scale-95'
@@ -1248,7 +1248,7 @@ export default function HomePage() {
               aria-label={t('athkar')}
             >
               <div className="flex items-center justify-between w-full">
-                <span className={`text-3xl filter drop-shadow window-icon-animated icon-delay-2 ${autoAthkar?.settings?.enabled ? 'animate-bounce' : ''}`}>🔔</span>
+                <span className={`text-[22px] leading-none filter drop-shadow window-icon-animated icon-delay-2 ${autoAthkar?.settings?.enabled ? 'animate-bounce' : ''}`}>🔔</span>
                 <span className={`text-[11px] font-black px-2 py-0.5 rounded-full border shadow-xs ${
                   autoAthkar?.settings?.enabled
                     ? 'bg-emerald-800 text-white border-emerald-600'
@@ -1258,10 +1258,10 @@ export default function HomePage() {
                 </span>
               </div>
               <div className="mt-auto">
-                <h3 className="text-[15px] sm:text-lg md:text-xl font-black text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
+                <h3 className="text-[13px] sm:text-base font-black leading-tight text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
                   {t('athkar')}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
+                <p className="text-[11px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                   {t('athkar_sub')}
                 </p>
               </div>
@@ -1275,23 +1275,23 @@ export default function HomePage() {
                 setVoiceModalAutoStart(false);
                 setShowAccessibilityModal(true);
               }}
-              className={`group relative flex flex-col justify-between p-3 sm:p-3.5 rounded-2xl border-2 border-[#C8A85B] hover:scale-[1.02] active:scale-95 transition-all shadow-lg hover:shadow-2xl cursor-pointer min-h-28 sm:min-h-32 overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}
+              className={`group relative flex flex-col justify-between p-2 rounded-2xl border-2 border-[#C8A85B] hover:scale-[1.02] active:scale-95 transition-all shadow-lg hover:shadow-2xl cursor-pointer min-h-[66px] overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}
               style={{
                 background: 'linear-gradient(135deg, #FFFDF8 0%, #F8F2E2 50%, #EFE4C8 100%)',
               }}
               aria-label={t('accessibility_voice', 'المكفوفين ونطق السورة')}
             >
               <div className="flex items-center justify-between w-full">
-                <span className="text-2xl sm:text-3xl filter drop-shadow window-icon-animated icon-delay-3">🦯🎙️</span>
+                <span className="text-[20px] leading-none filter drop-shadow window-icon-animated icon-delay-3">🦯🎙️</span>
                 <span className="text-[11px] font-black text-[#FFD700] bg-[#123B2A] px-2 py-0.5 rounded-full border border-[#C8A85B]/60 shadow-xs">
                   {t('access_voice_badge', 'وصول وصوت')}
                 </span>
               </div>
               <div className="mt-auto">
-                <h3 className="text-[15px] sm:text-lg md:text-xl font-black text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
+                <h3 className="text-[13px] sm:text-base font-black leading-tight text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
                   {t('accessibility_voice', 'المكفوفين ونطق السورة')}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
+                <p className="text-[11px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                   {t('accessibility_voice_sub', 'نطق السورة • التكرار • تسهيل الوصول')}
                 </p>
               </div>
@@ -1304,23 +1304,23 @@ export default function HomePage() {
                 triggerHaptic('tap');
                 setShowPillarsModal(true);
               }}
-              className={`group relative flex flex-col justify-between p-3 sm:p-3.5 rounded-2xl border-2 border-[#C8A85B] hover:scale-[1.02] active:scale-95 transition-all shadow-lg hover:shadow-2xl cursor-pointer min-h-28 sm:min-h-32 overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}
+              className={`group relative flex flex-col justify-between p-2 rounded-2xl border-2 border-[#C8A85B] hover:scale-[1.02] active:scale-95 transition-all shadow-lg hover:shadow-2xl cursor-pointer min-h-[66px] overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}
               style={{
                 background: 'linear-gradient(135deg, #FFFDF8 0%, #F8F2E2 50%, #EFE4C8 100%)',
               }}
               aria-label={t('pillars_of_islam', 'أركان الإسلام')}
             >
               <div className="flex items-center justify-between w-full">
-                <span className="text-3xl filter drop-shadow window-icon-animated icon-delay-4">🕋</span>
+                <span className="text-[22px] leading-none filter drop-shadow window-icon-animated icon-delay-4">🕋</span>
                 <span className="text-[11px] font-black text-[#FFD700] bg-[#123B2A] px-2 py-0.5 rounded-full border border-[#C8A85B]/60 shadow-xs">
                   {t('pillars_badge', '٥ أركان')}
                 </span>
               </div>
               <div className="mt-auto">
-                <h3 className="text-[17px] sm:text-lg md:text-xl font-black text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
+                <h3 className="text-[13px] sm:text-base font-black leading-tight text-[#123B2A] leading-snug" style={{ fontFamily: "'Amiri', serif" }}>
                   {t('pillars_of_islam', 'أركان الإسلام')}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
+                <p className="text-[11px] text-[#5C410D] font-extrabold mt-0.5 truncate" style={{ fontFamily: "'Tajawal', sans-serif" }}>
                   {t('pillars_of_islam_sub', 'الشهادتان • الصلاة • الزكاة • الصيام • الحج')}
                 </p>
               </div>
