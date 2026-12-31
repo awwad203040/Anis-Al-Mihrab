@@ -36,6 +36,9 @@ jobs:
       - name: Grant Execute Permission to Gradlew
         run: chmod +x ./android/gradlew
 
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
       - name: Install Android SDK 36
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
