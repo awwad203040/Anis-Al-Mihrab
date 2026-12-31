@@ -639,11 +639,11 @@ function MushafReaderInner() {
       // Horizontal swipe threshold: dx > 35px, horizontal dominance, within 800ms
       if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 35 && dt < 800) {
         if (dx > 0) {
-          // Swipe Left in Arabic RTL -> Next Page
-          nextPage();
-        } else {
-          // Swipe Right in Arabic RTL -> Previous Page
+          // Swipe Left -> Previous Page (user request 2026-12-31)
           previousPage();
+        } else {
+          // Swipe Right -> Next Page (user request 2026-12-31)
+          nextPage();
         }
       }
       swipeTouchRef.current = null;
@@ -811,10 +811,10 @@ function MushafReaderInner() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [nextPage, previousPage, audio]);
 
-  // Swipe navigation enabled: swipe left for next page, swipe right for previous page
+  // Swipe navigation: swipe right for next page, swipe left for previous page (user request 2026-12-31)
   const swipeRef = useSwipe({
-    onSwipeLeft: nextPage,
-    onSwipeRight: previousPage,
+    onSwipeLeft: previousPage,
+    onSwipeRight: nextPage,
     threshold: 40,
     disabled: false,
   });
