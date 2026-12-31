@@ -194,7 +194,7 @@ export async function cancelNativeAdhanAlarms() {
   }
 }
 
-export async function playTestAdhanSound(onEnded?: () => void) {
+export async function playTestAdhanSound(onEnded?: () => void, prayerKey?: string) {
   // Start web flip-to-mute detector in both web and native wrapper modes
   startWebFlipToMute(() => {
     stopAdhanSound();
@@ -217,14 +217,14 @@ export async function playTestAdhanSound(onEnded?: () => void) {
           webAdhanAudio.pause();
           webAdhanAudio.currentTime = 0;
         }
-        webAdhanAudio = new Audio('/audio/adhan.ogg?v=mohamed-jazi-trimmed-v4');
+        webAdhanAudio = new Audio(prayerKey === 'fajr' ? '/audio/adhan_fajr.ogg' : '/audio/adhan.ogg?v=mohamed-jazi-trimmed-v4');
         webAdhanAudio.volume = 1.0;
         webAdhanAudio.onended = wrappedOnEnded;
         await webAdhanAudio.play();
       } catch (e) {
         console.warn('Web Adhan playback with version failed, attempting clean url:', e);
         try {
-          webAdhanAudio = new Audio('/audio/adhan.ogg');
+          webAdhanAudio = new Audio(prayerKey === 'fajr' ? '/audio/adhan_fajr.ogg' : '/audio/adhan.ogg');
           webAdhanAudio.volume = 1.0;
           webAdhanAudio.onended = wrappedOnEnded;
           await webAdhanAudio.play();

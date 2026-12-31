@@ -167,7 +167,7 @@ public class NoorAudioService extends Service {
         isTestAdhan = "test".equals(prayerKey) || (prayerName != null && prayerName.contains("تجربة"));
 
         // Acquire WakeLock for up to 5 minutes (Azan length is ~3.7 min / 223s)
-        acquireWakeLock(300000L);
+        acquireWakeLock(360000L);
 
         // Ensure camera flashlight is completely stopped
         PrayerFlashSilentHelper.stopCameraTorch(this);
@@ -197,12 +197,16 @@ public class NoorAudioService extends Service {
         // Cancel previous timeout
         cancelTimeout();
 
-        // Timeout watchdog (240 seconds) in case of unexpected lock (adhan audio is 223s)
+        // Timeout watchdog (300 seconds) in case of unexpected lock (fajr adhan audio is 264s)
         timeoutRunnable = this::stopPlaybackAndService;
-        handler.postDelayed(timeoutRunnable, 240000L);
+        handler.postDelayed(timeoutRunnable, 300000L);
 
-        // Play Mohamed Jazi Azan audio
-        int soundResId = getResources().getIdentifier("adhan", "raw", getPackageName());
+        // Play Mohamed Jazi Azan audio (Fajr version includes "الصلاة خير من النوم" twice after حي على الفلاح)
+        String adhanResName = "fajr".equals(prayerKey) ? "adhan_fajr" : "adhan";
+        int soundResId = getResources().getIdentifier(adhanResName, "raw", getPackageName());
+        if (soundResId == 0) {
+            soundResId = getResources().getIdentifier("adhan", "raw", getPackageName());
+        }
         if (soundResId == 0) {
             Log.w(TAG, "adhan.ogg not found in raw resources!");
             stopPlaybackAndService();

@@ -185,7 +185,7 @@ public class AdhanAlarmReceiver extends BroadcastReceiver {
             try {
                 if (activeCpuLock != null && activeCpuLock.isHeld()) activeCpuLock.release();
                 activeCpuLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "NoorAlQuran:AdhanDirectFallbackCpuLock");
-                activeCpuLock.acquire(300000L); // 300s safety timeout (adhan is 246s)
+                activeCpuLock.acquire(360000L); // 360s safety timeout (fajr adhan is 264s)
             } catch (Exception ignored) {}
 
             // Screen bright wake lock removed per user request to prevent screen flash during Adhan
@@ -225,7 +225,7 @@ public class AdhanAlarmReceiver extends BroadcastReceiver {
             }
         };
 
-        new Handler(Looper.getMainLooper()).postDelayed(cleanup, 240000L); // 240s watchdog timeout (adhan audio is 223s)
+        new Handler(Looper.getMainLooper()).postDelayed(cleanup, 300000L); // 300s watchdog timeout (fajr adhan audio is 264s)
 
         boolean isTest = isTestInit;
         try {
@@ -244,7 +244,11 @@ public class AdhanAlarmReceiver extends BroadcastReceiver {
 
             showAdhanHeadsUpNotification(context, prayerName, cityName, prayerTime12, hijriDate);
 
-            int soundResId = context.getResources().getIdentifier("adhan", "raw", context.getPackageName());
+            String adhanResName = "fajr".equals(prayerKey) ? "adhan_fajr" : "adhan";
+            int soundResId = context.getResources().getIdentifier(adhanResName, "raw", context.getPackageName());
+            if (soundResId == 0) {
+                soundResId = context.getResources().getIdentifier("adhan", "raw", context.getPackageName());
+            }
             if (soundResId == 0) {
                 cleanup.run();
                 return;
