@@ -108,6 +108,7 @@ export default function PageNavigator({
     const nextVal = Math.max(1, Math.min(604, currentVal + step));
     setInputPage(nextVal.toString());
     setErrorMsg('');
+    handleNavigate(nextVal);
   };
 
   // Surahs filtered for Tab 2
@@ -299,7 +300,7 @@ export default function PageNavigator({
               {/* TAB 1: By Page Number */}
               {activeTab === 'number' && (
                 <div className="space-y-4">
-                  <form onSubmit={handleInputSubmit} className="space-y-3">
+                  <form onSubmit={handleInputSubmit} noValidate className="space-y-3">
                     <label
                       className="block text-xs font-bold text-[#123B2A]"
                       style={{ fontFamily: "'Tajawal', sans-serif" }}
@@ -311,21 +312,21 @@ export default function PageNavigator({
                       <input
                         type="text"
                         inputMode="numeric"
-                        pattern="[0-9]*"
+                        enterKeyHint="go"
                         value={inputPage}
                         onChange={(e) => {
                           setInputPage(e.target.value);
                           setErrorMsg('');
                         }}
                         placeholder="1 - 604"
-                        className="flex-1 px-4 py-3 rounded-2xl border-2 text-center text-xl font-bold focus:outline-none focus:ring-2 focus:ring-[#C8A85B] bg-white text-[#17231D] shadow-inner"
+                        className="flex-1 min-w-0 px-4 py-3 rounded-2xl border-2 text-center text-xl font-bold focus:outline-none focus:ring-2 focus:ring-[#C8A85B] bg-white text-[#17231D] shadow-inner"
                         style={{ borderColor: '#C8A85B' }}
                         autoFocus
                       />
 
                       <button
                         type="submit"
-                        className="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-[#123B2A] to-[#0B5B43] hover:brightness-110 active:scale-95 transition shadow-md cursor-pointer border border-[#C8A85B]/60"
+                        className="shrink-0 px-5 py-3 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-[#123B2A] to-[#0B5B43] hover:brightness-110 active:scale-95 transition shadow-md cursor-pointer border border-[#C8A85B]/60"
                         style={{ fontFamily: "'Tajawal', sans-serif" }}
                       >
                         {t('navigate_btn')} {isRtl ? '◀' : '▶'}
@@ -435,14 +436,24 @@ export default function PageNavigator({
               {/* TAB 2: By Surah */}
               {activeTab === 'surah' && (
                 <div className="space-y-3">
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const exact = filteredSurahs.find((m) => m.number === parseArabicOrWesternNumber(surahSearch));
+                      const target = exact || filteredSurahs[0];
+                      if (target) handleNavigate(target.startPage);
+                    }}
+                  >
                   <input
                     type="search"
+                    enterKeyHint="go"
                     value={surahSearch}
                     onChange={(e) => setSurahSearch(e.target.value)}
                     placeholder={t('search_surahs_placeholder')}
                     className="w-full px-3.5 py-2 rounded-xl border border-[#C8A85B]/60 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#C8A85B]"
                     style={{ fontFamily: "'Tajawal', sans-serif" }}
                   />
+                  </form>
 
                   <div className="divide-y divide-[#123B2A]/8 max-h-72 overflow-y-auto rounded-xl border border-[#123B2A]/10 bg-white">
                     {filteredSurahs.map((meta) => {

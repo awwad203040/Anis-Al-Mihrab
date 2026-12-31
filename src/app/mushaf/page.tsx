@@ -109,10 +109,15 @@ function MushafReaderInner() {
   const audio = useAudioPlayer();
   const autoAthkar = useAutoAthkar();
   const lastSyncedParamRef = useRef<string | null>(pageParam);
+  const suppressPopStateRef = useRef(false);
+
 
   // Synchronize page when user clicks browser Back/Forward history
   useEffect(() => {
     const handlePopState = () => {
+      // Closing a modal calls history.back(); that must not revert the page
+      // the user just navigated to (e.g. via «تنقل الصفحات»).
+      if (suppressPopStateRef.current) return;
       const url = new URL(window.location.href);
       const p = url.searchParams.get('page');
       if (p) {
@@ -320,7 +325,6 @@ function MushafReaderInner() {
   }, []);
 
   const mushafHistoryPushedRef = useRef(false);
-  const suppressPopStateRef = useRef(false);
 
   // Push state to browser history whenever any sub-modal opens so phone back button pops it cleanly
   useEffect(() => {
@@ -334,9 +338,13 @@ function MushafReaderInner() {
     } else {
       if (mushafHistoryPushedRef.current) {
         mushafHistoryPushedRef.current = false;
+        // Do NOT history.back() here: it restores the old ?page= URL and
+        // undoes navigation made inside the modal (e.g. «تنقل الصفحات»).
+        // The pushed entry is harmless; phone back still goes home below.
         if (window.history.state && window.history.state.noorMushafModal) {
-          suppressPopStateRef.current = true;
-          window.history.back();
+          const state = { ...window.history.state };
+          delete state.noorMushafModal;
+          window.history.replaceState(state, '');
         }
       }
     }
