@@ -1415,7 +1415,7 @@ function MushafReaderInner() {
                   }}
                   className={`${
                     currentPage <= 2 ? 'w-[138%]' : 'w-[113%]'
-                  } max-w-none flex-none h-auto contrast-[1.08] object-contain transition-all duration-200 pointer-events-none ${
+                  } max-w-none flex-none h-auto contrast-[1.32] brightness-[0.93] saturate-[1.06] object-contain transition-all duration-200 pointer-events-none ${
                     settings.nightMode ? 'invert-[0.92] hue-rotate-180 brightness-95 contrast-125' : ''
                   }`}
                   loading="eager"
@@ -1426,7 +1426,7 @@ function MushafReaderInner() {
             {/* Bottom Page Navigation Controls */}
             <div
               className="fixed inset-x-1 sm:inset-x-2 z-30 flex items-center justify-between gap-1.5 text-[11px] font-bold"
-              style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 6px)' }}
+              style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 56px)' }}
             >
               {/* Next Page Button */}
               <button
@@ -1478,7 +1478,7 @@ function MushafReaderInner() {
             </div>
 
             {/* Spacer so the fixed bottom controls never cover the page end */}
-            <div className="h-14" aria-hidden="true" />
+            <div className="h-32" aria-hidden="true" />
 
             {/* نافذة آيات وتفسير الصفحة مع قائمة التفاسير على اليسار واختيار المفسر المباشر */}
             <PageVersesTafsirDrawer
