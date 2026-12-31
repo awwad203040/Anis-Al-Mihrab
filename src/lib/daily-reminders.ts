@@ -33,7 +33,7 @@ export async function setDailyRemindersEnabled(on: boolean): Promise<void> {
   else await cancelDailyReminders();
 }
 
-async function cancelDailyReminders(): Promise<void> {
+export async function cancelDailyReminders(): Promise<void> {
   if (!Capacitor.isNativePlatform()) return;
   try {
     const { LocalNotifications } = await import('@capacitor/local-notifications');
@@ -43,62 +43,8 @@ async function cancelDailyReminders(): Promise<void> {
   } catch {}
 }
 
-export async function scheduleDailyReminders(force = false): Promise<void> {
-  if (typeof window === 'undefined' || !dailyRemindersEnabled()) return;
-  if (!Capacitor.isNativePlatform()) return;
-  try {
-    let start = 0;
-    try { start = Number(localStorage.getItem(KEY_START) || 0); } catch {}
-    if (!start) {
-      start = Date.now();
-      try { localStorage.setItem(KEY_START, String(start)); } catch {}
-    }
-    const dayMs = 24 * 60 * 60 * 1000;
-    if (Date.now() - start > 14 * dayMs) return;
-    const { LocalNotifications } = await import('@capacitor/local-notifications');
-    const perm = await LocalNotifications.checkPermissions();
-    if (perm.display !== 'granted') {
-      const req = await LocalNotifications.requestPermissions();
-      if (req.display !== 'granted') return;
-    }
-    await LocalNotifications.createChannel({
-      id: 'anis_daily_reminders_v3',
-      name: 'تذكيرات أنيس المحراب اليومية',
-      description: 'تذكير يومي مؤقت بمميزات التطبيق',
-      importance: 5,
-      visibility: 1,
-      sound: 'tasbeeh_azeem',
-      vibration: true,
-      lights: true,
-      lightColor: '#C8A85B',
-    });
-    if (!force) {
-      const pending = await LocalNotifications.getPending();
-      if ((pending.notifications || []).some(n => n.id >= DAILY_ID_START && n.id <= DAILY_ID_END)) return;
-    } else {
-      await cancelDailyReminders();
-    }
-    const notifications = [];
-    for (let d = 0; d < 14; d++) {
-      for (const [slot, hour] of [[0, 10], [1, 20]] as const) {
-        const at = new Date(start + d * dayMs);
-        at.setHours(hour, 0, 0, 0);
-        if (at.getTime() <= Date.now()) continue;
-        notifications.push({
-          id: DAILY_ID_START + d * 2 + slot,
-          title: 'أنيس المحراب 🌿',
-          body: `${FEATURES[d]} تفاعلك مع معظم أيقونات التطبيق لمدة 14 يومًا يساعد على قبول التطبيق في Google Play وانتشاره، جزاك الله خيرًا. هذه الإشعارات مؤقتة حتى ينتشر التطبيق، ويمكنك إيقافها من بطاقة «الإشعارات اليومية» في الصفحة الرئيسية.`,
-          channelId: 'anis_daily_reminders_v3',
-          sound: 'tasbeeh_azeem',
-          smallIcon: 'ic_launcher',
-          iconColor: '#C8A85B',
-          autoCancel: true,
-          schedule: { at, allowWhileIdle: true },
-        });
-      }
-    }
-    if (notifications.length) await LocalNotifications.schedule({ notifications });
-  } catch (err) {
-    console.warn('daily reminders', err);
-  }
+export async function scheduleDailyReminders(_force = false): Promise<void> {
+  // Removed 2026-12-31 at the owner's request: the temporary 14-day
+  // daily-reminders frame/notifications are gone from the app.
+  await cancelDailyReminders();
 }

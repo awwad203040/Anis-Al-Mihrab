@@ -41,7 +41,7 @@ import { forcePwaUpdate } from '@/components/PwaRegister';
 import { downloadAndInstallNativeUpdate } from '@/lib/adhan-native-bridge';
 import { requestNativePermissions } from '@/lib/athkar-native-bridge';
 import { requestNotificationPermission } from '@/lib/athkar-notifications';
-import DailyRemindersCard from '@/components/home/DailyRemindersCard';
+import { cancelDailyReminders } from '@/lib/daily-reminders';
 import { Capacitor } from '@capacitor/core';
 import { useTranslation } from '@/lib/i18n';
 import LanguageModal from '@/components/common/LanguageModal';
@@ -124,6 +124,10 @@ export default function HomePage() {
   useEffect(() => {
     // Silent PWA service worker update
     forcePwaUpdate().catch(() => {});
+
+    // The temporary 14-day daily-reminders frame was removed at the owner's
+    // request (2026-12-31); cancel any of its already-scheduled notifications.
+    cancelDailyReminders().catch(() => {});
 
     // Automatically request all permissions as soon as app is installed/opened
     if (Capacitor.isNativePlatform()) {
@@ -1293,7 +1297,6 @@ export default function HomePage() {
           </div>
         </div>
       </header>
-      <DailyRemindersCard />
 
       {/* Audio Control & Repetition Modal */}
       <AudioControlModal
