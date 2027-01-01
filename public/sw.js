@@ -1,5 +1,5 @@
-// Anis Al-Mihrab - Noor & Huda Service Worker (PWA Offline Support & Instant Updates v72)
-const CACHE_NAME = 'anis-almihrab-v72';
+// Anis Al-Mihrab - Noor & Huda Service Worker (PWA Offline Support & Instant Updates v73)
+const CACHE_NAME = 'anis-almihrab-v73';
 // v2: coloured Madinah pages (2026-12-31). Activating deletes the old v1
 // cache so black-and-white pages stored on the phone are never shown again.
 const PAGES_CACHE_NAME = 'noor-mushaf-pages-v2';

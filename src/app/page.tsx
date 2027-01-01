@@ -928,8 +928,8 @@ export default function HomePage() {
               <div className="logo-ring-orbit absolute inset-[7px] z-10 pointer-events-none" aria-hidden="true">
                 {[
                   { angle: 0, text: '✨ نور وهدى' },
-                  { angle: 90, text: `🕌 ${prayerTimes.prayerData.nextPrayer.name} ${prayerTimes.prayerData.nextPrayer.time12}` },
-                  { angle: 180, text: '📖 رفيقك مع القرآن الكريم' },
+                  { angle: 90, text: '📖 رفيقك مع القرآن الكريم' },
+                  { angle: 180, text: `🕌 ${prayerTimes.prayerData.nextPrayer.name} ${prayerTimes.prayerData.nextPrayer.time12}` },
                   { angle: 270, text: `⏳ ${(prayerTimes.prayerData.nextPrayer.remainingFormatted.match(/\d+/g) || []).map((n, i) => (i === 0 ? n : n.padStart(2, '0'))).join(':')}` },
                 ].map((item) => (
                   <div
