@@ -6,6 +6,8 @@ import {
   checkOfflineProgress,
   downloadAllPages,
   clearOfflinePages,
+  setPagesAutoDownloadOptedOut,
+  setPagesAutoDownloadPaused,
   TOTAL_QURAN_PAGES,
   DownloadProgress,
 } from '@/lib/offline-manager';
@@ -58,6 +60,8 @@ export default function OfflineDownloadModal({
     setErrorMessage(null);
     setIsCleared(false);
     setIsDownloading(true);
+    setPagesAutoDownloadOptedOut(false);
+    setPagesAutoDownloadPaused(false);
 
     try {
       router.prefetch('/mushaf');
@@ -227,7 +231,7 @@ export default function OfflineDownloadModal({
             <span className="font-bold text-sm" style={{ color: '#123B2A' }}>
               {percentage}%
             </span>
-            <span>~48 MB</span>
+            <span>~102 MB</span>
           </div>
         </div>
 

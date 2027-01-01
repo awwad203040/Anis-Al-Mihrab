@@ -1,6 +1,11 @@
 'use client';
 
-import { checkOfflineProgress, downloadAllPages } from '@/lib/offline-manager';
+import {
+  checkOfflineProgress,
+  downloadAllPages,
+  isPagesAutoDownloadOptedOut,
+  isPagesAutoDownloadPaused,
+} from '@/lib/offline-manager';
 import { downloadSurahAudio, isAudioKeyDownloaded } from '@/lib/offline-audio-manager';
 
 const SYNC_STORAGE_KEY = 'noor_auto_offline_sync_v1';
@@ -98,35 +103,69 @@ export async function startAutomaticOfflineSync(): Promise<void> {
   try {
     // 1. Check Readable Mushaf Pages
     const pagesProgress = await checkOfflineProgress();
+    const optedOut = isPagesAutoDownloadOptedOut();
     saveAutoSyncStatus({
       mushafPagesCached: pagesProgress.cachedCount,
       mushafPagesTotal: 604,
       mushafComplete: pagesProgress.isComplete,
-      isSyncing: true,
-      currentTask: pagesProgress.isComplete ? 'اكتملت المزامنة' : 'صفحات المصحف متاحة للتحميل اليدوي',
+      isSyncing: !pagesProgress.isComplete && !optedOut,
+      currentTask: pagesProgress.isComplete
+        ? 'اكتملت صفحات المصحف'
+        : optedOut
+          ? 'حذف المستخدم الصفحات — لا تحميل تلقائي'
+          : 'تحميل صفحات المصحف في الخلفية',
     });
 
-    // Mushaf pages are NOT auto-downloaded at startup either.
-    // 2026-12-31 user report: app opens very slowly and the readable
-    // Mushaf would not open. Cause: 5s after every open this sync
-    // re-downloaded every missing one of the 604 page images through
-    // the same host (3 concurrent proxy fetches + IndexedDB writes),
-    // starving navigation/API/page-image requests on the phone; if
-    // storage was full it never completed, so it repeated every open.
-    // Manual download in the offline screen remains unchanged.
-    const AUTO_DOWNLOAD_PAGES = false;
-    if (AUTO_DOWNLOAD_PAGES && !pagesProgress.isComplete && !signal.aborted) {
-      console.log(`NoorAlQuran: Auto-syncing readable Mushaf (${pagesProgress.cachedCount}/604)...`);
+    // Mushaf pages auto-download after install/first open, at the user's
+    // explicit request 2027-01-01 — but gently, unlike the old sync that
+    // froze his phone on 2026-12-31 (5s after open, 3 concurrent proxy
+    // fetches + IndexedDB writes, repeated every open when storage was
+    // full). Now: starts only after the UI settles (component delay),
+    // one page at a time with pauses, direct source first, low fetch
+    // priority, IndexedDB only (no duplicate copy), pauses while the
+    // mushaf is open for reading or the user pressed pause, resumes
+    // where it stopped, never re-downloads a stored page, and never
+    // restarts after the user deliberately deleted the pages.
+    if (!pagesProgress.isComplete && !optedOut && !signal.aborted) {
+      // Do not fill a nearly-full phone: need room for the remaining
+      // pages (~170KB each) plus a safety margin.
+      let hasRoom = true;
       try {
-        await downloadAllPages((progress) => {
-          saveAutoSyncStatus({
-            mushafPagesCached: progress.current,
-            mushafComplete: progress.isCompleted,
-            currentTask: `تحميل المصحف المقروء (${progress.percentage}%)...`,
-          });
-        }, signal);
-      } catch (err) {
-        console.warn('Auto-sync Mushaf pages notice:', err);
+        const estimate = await navigator.storage?.estimate?.();
+        if (estimate?.quota && estimate?.usage !== undefined) {
+          const remainingBytes = (604 - pagesProgress.cachedCount) * 175 * 1024;
+          hasRoom = estimate.quota - estimate.usage > remainingBytes + 30 * 1024 * 1024;
+        }
+      } catch {}
+      if (!hasRoom) {
+        saveAutoSyncStatus({
+          isSyncing: false,
+          currentTask: 'مساحة الهاتف لا تكفي لتحميل صفحات المصحف تلقائيًا',
+        });
+      } else {
+        try {
+          await downloadAllPages(
+            (progress) => {
+              saveAutoSyncStatus({
+                mushafPagesCached: progress.current,
+                mushafComplete: progress.isCompleted,
+                isSyncing: !progress.isCompleted,
+                currentTask: progress.isCompleted
+                  ? 'اكتملت صفحات المصحف'
+                  : `تحميل صفحات المصحف في الخلفية (${progress.percentage}%)`,
+              });
+            },
+            signal,
+            {
+              gentle: true,
+              shouldPause: () =>
+                isPagesAutoDownloadPaused() ||
+                window.location.pathname.startsWith('/mushaf'),
+            }
+          );
+        } catch (err) {
+          console.warn('Auto-sync Mushaf pages notice:', err);
+        }
       }
     }
 

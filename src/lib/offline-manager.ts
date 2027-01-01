@@ -6,6 +6,32 @@ const IDB_NAME = 'NoorQuranPagesDB';
 const IDB_VERSION = 1;
 const IDB_STORE_NAME = 'pages';
 
+// Set when the user deliberately deletes the downloaded pages: the
+// automatic background download must then never restart on its own.
+// A manual download from the offline screen clears it again.
+const PAGES_AUTO_OPTOUT_KEY = 'noor_pages_auto_optout_v1';
+const PAGES_AUTO_PAUSED_KEY = 'noor_pages_auto_paused_v1';
+
+export function isPagesAutoDownloadOptedOut(): boolean {
+  try { return localStorage.getItem(PAGES_AUTO_OPTOUT_KEY) === '1'; } catch { return false; }
+}
+export function setPagesAutoDownloadOptedOut(value: boolean): void {
+  try {
+    if (value) localStorage.setItem(PAGES_AUTO_OPTOUT_KEY, '1');
+    else localStorage.removeItem(PAGES_AUTO_OPTOUT_KEY);
+  } catch {}
+}
+export function isPagesAutoDownloadPaused(): boolean {
+  try { return localStorage.getItem(PAGES_AUTO_PAUSED_KEY) === '1'; } catch { return false; }
+}
+export function setPagesAutoDownloadPaused(value: boolean): void {
+  try {
+    if (value) localStorage.setItem(PAGES_AUTO_PAUSED_KEY, '1');
+    else localStorage.removeItem(PAGES_AUTO_PAUSED_KEY);
+  } catch {}
+  try { window.dispatchEvent(new CustomEvent('noor-pages-auto-paused-changed')); } catch {}
+}
+
 export interface DownloadProgress {
   current: number;
   total: number;
@@ -208,21 +234,34 @@ export async function preCacheAppShell(): Promise<void> {
 
 /**
  * Universal download engine that works on ALL mobile systems (iOS, Android, Capacitor WebViews).
- * - Saves each page as a compact PNG Blob (~35KB) in IndexedDB (Total: ~21 MB for all 604 pages).
+ * - Saves each coloured WebP page (~170KB) in IndexedDB (Total: ~102 MB for all 604 pages, measured 2027-01-01).
  * - Avoids the 7MB per opaque response padding penalty that exhausts storage quota on phones.
  * - Also stores in CacheStorage for ServiceWorker acceleration where supported.
  * - Paced concurrency prevents device freeze and network throttling.
  */
+export interface DownloadPagesOptions {
+  // Gentle background mode (automatic download after install): one page
+  // at a time with pauses, direct source first (never loads our server),
+  // coloured WebP only, IndexedDB only (no duplicate CacheStorage copy,
+  // which would double the ~102 MB to ~204 MB on the phone).
+  gentle?: boolean;
+  // Checked before every page; while true the download waits (e.g. the
+  // user is reading the mushaf, or pressed pause) and then resumes.
+  shouldPause?: () => boolean;
+}
+
 export async function downloadAllPages(
   onProgress: (progress: DownloadProgress) => void,
-  abortSignal?: AbortSignal
+  abortSignal?: AbortSignal,
+  options?: DownloadPagesOptions
 ): Promise<boolean> {
+  const gentle = options?.gentle === true;
   if (typeof window === 'undefined') {
     throw new Error('بيئة غير صالحة للتحميل.');
   }
 
-  // Pre-cache app shell
-  preCacheAppShell().catch(() => {});
+  // Pre-cache app shell (manual download only; background mode stays light)
+  if (!gentle) preCacheAppShell().catch(() => {});
 
   // 1. Identify which pages are already in IndexedDB
   const cachedPages = await getCachedPageNumbersFromIDB();
@@ -250,20 +289,30 @@ export async function downloadAllPages(
 
   let index = 0;
   const failedPages: number[] = [];
-  const CONCURRENCY = 3;
+  const CONCURRENCY = gentle ? 1 : 3;
+
+  async function waitWhilePaused(): Promise<void> {
+    while (!abortSignal?.aborted && options?.shouldPause?.()) {
+      await new Promise((res) => setTimeout(res, 1000));
+    }
+    // Offline: wait for the connection instead of failing every page.
+    while (!abortSignal?.aborted && typeof navigator !== 'undefined' && !navigator.onLine) {
+      await new Promise((res) => setTimeout(res, 2000));
+    }
+  }
 
   async function fetchAndStoreSinglePage(pageNum: number): Promise<boolean> {
     const proxyUrl = getProxyPageImageUrl(pageNum);
     const directUrl = getPageImageUrl(pageNum);
     const fallbackUrl = `https://android.quran.com/data/width_1024/page${pageNum.toString().padStart(3, '0')}.png`;
 
-    const candidates = [proxyUrl, directUrl, fallbackUrl];
+    const candidates = gentle ? [directUrl, proxyUrl] : [proxyUrl, directUrl, fallbackUrl];
 
     for (const url of candidates) {
       if (abortSignal?.aborted) return false;
 
       const timeoutController = new AbortController();
-      const timeoutTimer = setTimeout(() => timeoutController.abort(), 7000);
+      const timeoutTimer = setTimeout(() => timeoutController.abort(), gentle ? 20000 : 7000);
 
       const abortHandler = () => timeoutController.abort();
       if (abortSignal) {
@@ -274,6 +323,8 @@ export async function downloadAllPages(
         const response = await fetch(url, {
           signal: timeoutController.signal,
           mode: url.startsWith('/') ? 'same-origin' : 'cors',
+          // Background pages must never compete with what the user is doing.
+          ...(gentle ? { priority: 'low' as RequestPriority } : {}),
         });
         clearTimeout(timeoutTimer);
         if (abortSignal) {
@@ -282,12 +333,17 @@ export async function downloadAllPages(
 
         if (response.ok) {
           const blob = await response.blob();
-          if (blob && blob.size > 1000) {
-            // 1. Save to IndexedDB (safe, permanent, ~35KB)
-            await savePageToIDB(pageNum, blob);
+          // Gentle mode accepts only the coloured WebP pages; a PNG here
+          // would be the old black-and-white fallback, which does not
+          // count as downloaded and would be re-fetched every open.
+          if (blob && blob.size > 1000 && (!gentle || blob.type.includes('webp'))) {
+            // 1. Save to IndexedDB (safe, permanent)
+            const saved = await savePageToIDB(pageNum, blob);
+            if (!saved) return false;
 
-            // 2. Also cache in CacheStorage if supported
-            if ('caches' in window) {
+            // 2. Also cache in CacheStorage if supported (manual only:
+            // duplicating 604 coloured pages would double ~102 MB)
+            if (!gentle && 'caches' in window) {
               try {
                 const cache = await caches.open(PAGES_CACHE_NAME);
                 const cacheRes = new Response(blob, {
@@ -316,6 +372,8 @@ export async function downloadAllPages(
 
   async function worker(): Promise<void> {
     while (index < pagesToDownload.length) {
+      if (abortSignal?.aborted) return;
+      await waitWhilePaused();
       if (abortSignal?.aborted) return;
 
       const currentIndex = index++;
@@ -349,8 +407,9 @@ export async function downloadAllPages(
         failedPages.push(pageNum);
       }
 
-      // Small throttle to keep UI ultra responsive
-      await new Promise((res) => setTimeout(res, 25));
+      // Throttle to keep UI ultra responsive (gentle: a real breathing
+      // pause between pages so reading/navigation always win)
+      await new Promise((res) => setTimeout(res, gentle ? 400 : 25));
     }
   }
 
@@ -364,6 +423,8 @@ export async function downloadAllPages(
   // Second pass for failed pages
   if (failedPages.length > 0 && !abortSignal?.aborted) {
     for (const pageNum of failedPages) {
+      if (abortSignal?.aborted) break;
+      await waitWhilePaused();
       if (abortSignal?.aborted) break;
 
       onProgress({
@@ -400,6 +461,8 @@ export async function downloadAllPages(
  */
 export async function clearOfflinePages(): Promise<void> {
   if (typeof window === 'undefined') return;
+  // Deliberate deletion: automatic download must not undo the user's choice.
+  setPagesAutoDownloadOptedOut(true);
 
   try {
     if ('indexedDB' in window) {
